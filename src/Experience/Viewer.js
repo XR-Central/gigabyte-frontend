@@ -5,6 +5,7 @@ import "babylonjs-loaders";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 import { SceneLoader } from "babylonjs";
+import { joinChat } from "../Agora/AgoraChatService/agoraChat";
 
 type Props = {};
 
@@ -28,7 +29,7 @@ class Viewer extends Component<Props, {}> {
     this.setupCamera();
     this.setupLights();
     engine.hideLoadingUI();
-
+    joinChat();
     engine.runRenderLoop(() => {
       if (scene) {
         scene.render();
