@@ -1,32 +1,60 @@
 import AgoraRTM from "agora-rtm-sdk";
-import { getChatToken } from "./chatToken";
+import { getchatToken } from "../../API/API";
+import {
+  CHAT_USER_ADDED,
+  CHAT_USER_LEFT,
+  MESSAGE_RECIEVED,
+  MESSAGE_SENT,
+} from "../../redux/action";
+import { store } from "../../redux/redux";
 
 let options = {
   uid: "",
   token: "",
-  Channel: "Temp",
+  ChannelName: "hell",
+  Channel: "",
+  APP_ID: "",
 };
 
-//certificate: de9359650da74da9b8aafbafadb6ed22
-const APP_ID = "9f69e17e20fd417fb068187410e509fe";
-const client = AgoraRTM.createInstance(APP_ID);
+let client = null;
 
-export const joinChat = () => {
-  options.uid = Math.random(0, 1) * 100000;
-  const Channel = client.createChannel(options.Channel);
-  options.token = getChatToken(options.uid);
-  client.on("MessageFromPeer", (msg, id) => {
-    console.log(`${msg} from ${id}`);
+export const joinChat = async () => {
+  options.uid = (Math.random(0, 1) * 10000).toString();
+  await getchatToken(options.uid).then((result) => {
+    options.token = result.token;
+    options.APP_ID = result.app_id;
+    client = AgoraRTM.createInstance(options.APP_ID);
+    options.Channel = client.createChannel(options.ChannelName);
+    registerListeners();
+    client.login({ uid: options.uid, token: options.token }).then((e) => {
+      options.Channel.join();
+    });
   });
-  Channel.on("MemberJoined", (id) => {
-    console.log(`${id} Joined`);
+};
+
+const registerListeners = () => {
+  client.on("ConnectionStateChanged", (e) => {
+    console.log(e);
   });
-  Channel.on("ChannelMessage", (msg, id) => {
-    console.log(`${msg} from ${id}`);
+  options.Channel.on("MemberJoined", (id) => {
+    store.dispatch(CHAT_USER_ADDED({ id: id }));
   });
-  Channel.on("MemberLeft", (id) => {
-    console.log(`${id} left`);
+  options.Channel.on("ChannelMessage", (msg, id) => {
+    store.dispatch(MESSAGE_RECIEVED({ id: id, message: msg.text }));
   });
-  client.login({ uid: options.uid, token: options.token });
-  Channel.join();
+  options.Channel.on("MemberLeft", (id) => {
+    store.dispatch(CHAT_USER_LEFT({ id: id }));
+  });
+};
+
+export const sendMessage = (msg) => {
+  if (msg != "") {
+    options.Channel.sendMessage({ text: msg }).then(() => {
+      store.dispatch(MESSAGE_SENT({ id: options.uid, message: msg }));
+    });
+  }
+};
+
+export const Leave = () => {
+  client.logout();
 };
