@@ -2,7 +2,6 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import ReticleTexture from "../assets/Reticle.png";
 import Stadium from "../assets/Stadium_Outer2.glb";
 import Lounge from "../assets/Gigabyte Experience Lounge_Baked.glb";
 import FanZone from "../assets/MeetGreet.glb";
@@ -10,12 +9,8 @@ import FanZone from "../assets/MeetGreet.glb";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 
-import {
-  enableNavigation,
-  loadReticle,
-  pointerEvents,
-  reticle,
-} from "./Navigation";
+import { enableNavigation } from "./Navigation";
+import { joinRoom } from "./Network";
 
 type Props = {};
 
@@ -111,6 +106,7 @@ class Viewer extends Component<Props, {}> {
       });
       enableNavigation(assetContainer);
       assetContainer.addAllToScene();
+      joinRoom(this.camera, this.scene, {});
       this.setupLounge();
       this.setupFanZone();
     });
