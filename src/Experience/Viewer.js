@@ -3,7 +3,9 @@ import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
 import ReticleTexture from "../assets/Reticle.png";
-import mainModel from "../assets/Stadium_Outer2.glb";
+import Stadium from "../assets/Stadium_Outer2.glb";
+import Lounge from "../assets/Gigabyte Experience Lounge_Baked.glb";
+import FanZone from "../assets/MeetGreet.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
@@ -39,13 +41,22 @@ class Viewer extends Component<Props, {}> {
 
     this.setupCamera();
     this.setupLights();
-    this.setupAssetContainer();
     this.setupStudio();
     engine.hideLoadingUI();
 
-    // scene.debugLayer.show();
+    document.addEventListener("keypress", (e) => {
+      if (e.key === "f") {
+        this.switchZone("FanZone");
+      }
+      if (e.key === "l") {
+        this.switchZone("Lounge");
+      }
+      if (e.key === "s") {
+        this.switchZone("Stadium");
+      }
+    });
 
-    // pointerEvents(scene, this.camera, reticle);
+    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -88,22 +99,69 @@ class Viewer extends Component<Props, {}> {
     this.scene.createDefaultSkybox(envTex, true, 10000);
   };
 
-  setupAssetContainer = () => {
-    this.assetContainer = new BABYLON.AssetContainer(this.scene);
+  setupStudio = () => {
+    BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
+      console.log("loading");
+    }).then((assetContainer) => {
+      this.assetContainer.push({
+        name: "Stadium",
+        assetContainer: assetContainer,
+        cameraPosition: new BABYLON.Vector3(-5, 10, 250),
+        cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
+      });
+      enableNavigation(assetContainer);
+      assetContainer.addAllToScene();
+      this.setupLounge();
+      this.setupFanZone();
+    });
   };
 
-  setupStudio = () => {
+  setupLounge = () => {
     BABYLON.SceneLoader.LoadAssetContainerAsync(
-      mainModel,
+      Lounge,
       "",
       this.scene,
-      () => {
-        console.log("loading");
-      }
-    ).then((assetContainer) => {
-      console.log(assetContainer);
-      assetContainer.addAllToScene();
+      () => {}
+    ).then((loungeAssetContainer) => {
+      this.assetContainer.push({
+        name: "Lounge",
+        assetContainer: loungeAssetContainer,
+        cameraPosition: new BABYLON.Vector3(0, 3, 15),
+        cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
+      });
     });
+  };
+
+  setupFanZone = () => {
+    BABYLON.SceneLoader.LoadAssetContainerAsync(
+      FanZone,
+      "",
+      this.scene,
+      () => {}
+    ).then((fanzoneAssetContainer) => {
+      this.assetContainer.push({
+        name: "FanZone",
+        assetContainer: fanzoneAssetContainer,
+        cameraPosition: new BABYLON.Vector3(0, 3, 0),
+        cameraRotation: new BABYLON.Vector3(0, Math.PI / 2, 0),
+      });
+      console.log(this.assetContainer);
+    });
+  };
+
+  switchZone = (zoneName) => {
+    for (let index = 0; index < this.assetContainer.length; index++) {
+      const element = this.assetContainer[index];
+      if (element.name === zoneName) {
+        element.assetContainer.addAllToScene();
+        element.assetContainer.scene.cameras[0].position =
+          element.cameraPosition;
+        element.assetContainer.scene.cameras[0].rotation =
+          element.cameraRotation;
+      } else {
+        element.assetContainer.removeAllFromScene();
+      }
+    }
   };
 
   render() {
