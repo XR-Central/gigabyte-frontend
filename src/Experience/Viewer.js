@@ -16,6 +16,7 @@ import {
   pointerEvents,
   reticle,
 } from "./Navigation";
+import { spawnLocalPlayer } from "./Player";
 
 type Props = {};
 
@@ -110,6 +111,7 @@ class Viewer extends Component<Props, {}> {
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
       });
       enableNavigation(assetContainer);
+      spawnLocalPlayer("Me", this.camera, this.scene);
       assetContainer.addAllToScene();
       this.setupLounge();
       this.setupFanZone();
