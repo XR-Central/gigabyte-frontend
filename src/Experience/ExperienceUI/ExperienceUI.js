@@ -5,7 +5,11 @@ import {
   sendMessage,
 } from "../../Agora/AgoraChatService/agoraChat";
 import { useSelector } from "react-redux";
-import { joinCall } from "../../Agora/AgoraVideoService/agoraVideoService";
+import {
+  joinCall,
+  toggleAudio,
+  toggleVideo,
+} from "../../Agora/AgoraVideoService/agoraVideoService";
 import { store } from "../../redux/redux";
 import { ADD_USER_INFO } from "../../redux/actions/userDataAction";
 
@@ -92,6 +96,20 @@ function ExperienceUI() {
         }}
       >
         LOGUT
+      </button>
+      <button
+        onClick={() => {
+          toggleAudio();
+        }}
+      >
+        audio
+      </button>
+      <button
+        onClick={() => {
+          toggleVideo();
+        }}
+      >
+        VIDEO
       </button>
     </div>
   );

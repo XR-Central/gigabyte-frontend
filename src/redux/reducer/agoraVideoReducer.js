@@ -1,28 +1,17 @@
-const videoInitialState = {
+const initialState = {
   localAgoraData: {},
   remoteUsers: {},
 };
-
-export const videoReducer = (state = videoInitialState, action) => {
+export const videoReducer = (state = initialState, action) => {
   switch (action.type) {
     case "UPDATE_LOCAL_AGORA_DATA": {
-      console.log(state);
-      let temp = state;
-      if (state) {
-        temp = {
-          localAgoraData: {
-            ...temp["localAgoraData"],
-            ...action.data,
-          },
-        };
-      } else {
-        temp = {
-          localAgoraData: {
-            ...action.data,
-          },
-        };
-      }
-
+      const temp = {
+        ...state,
+        localAgoraData: {
+          ...state["localAgoraData"],
+          ...action.data,
+        },
+      };
       return temp;
     }
     case "REMOTE_USER": {
@@ -47,7 +36,7 @@ export const videoReducer = (state = videoInitialState, action) => {
       return temp;
     }
     default: {
-      return null;
+      return state;
     }
   }
 };

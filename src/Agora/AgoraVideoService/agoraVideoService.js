@@ -6,11 +6,6 @@ import {
   REMOTE_USER_LEFT,
 } from "../../redux/actions/agoraVideoAction";
 import { store } from "../../redux/redux";
-// import {
-//   disableVideo,
-//   setAudioVolumeIndicator,
-//   setMicStatus,
-// } from "../Containers/experience/scene/Multiplayer/Network";
 
 let APP_ID = null;
 let TOKEN = null;
@@ -34,11 +29,7 @@ export const joinCall = async () => {
     APP_ID = data.app_id;
     TOKEN = data.token;
   });
-  client.enableAudioVolumeIndicator();
-  client.on("user-published", handleUserjoined);
-  client.on("user-left", handleUserLeft);
-  client.on("user-unpublished", handleUnpublished);
-  //   client.on("volume-indicator", handleAudioIndicator);
+
   AgoraRTC.onMicrophoneChanged = (info) => {
     AgoraRTC.getMicrophones().then((e) => {
       localTracks.audioTrack
@@ -51,8 +42,10 @@ export const joinCall = async () => {
         });
     });
   };
-
   await client.join(APP_ID, CHANNEL, TOKEN, uid).catch(handleErr);
+  client.on("user-published", handleUserjoined);
+  client.on("user-left", handleUserLeft);
+  client.on("user-unpublished", handleUnpublished);
   await AgoraRTC.createMicrophoneAudioTrack({ AEC: true, ANS: true })
     .then(async (e) => {
       localTracks.audioTrack = e;
@@ -63,7 +56,7 @@ export const joinCall = async () => {
           MicPermission: true,
         })
       );
-      await client.publish(e).then(async () => {
+      client.publish(e).then(async () => {
         await toggleAudio();
       });
     })
@@ -76,7 +69,7 @@ export const joinCall = async () => {
         })
       );
     });
-  localTracks[1] = await AgoraRTC.createCameraVideoTrack()
+  await AgoraRTC.createCameraVideoTrack()
     .then(async (e) => {
       e.play(document.getElementById("video"));
       localTracks.videoTrack = e;
@@ -87,7 +80,7 @@ export const joinCall = async () => {
           CamPermission: true,
         })
       );
-      await client.publish(e).then(async () => {
+      client.publish(e).then(async () => {
         await localTracks.videoTrack.setEnabled(false);
         store.dispatch(
           UPDATE_LOCAL_AGORA_DATA({
@@ -122,7 +115,6 @@ const handleUserjoined = async (user, mediatype) => {
           videoMuted: false,
         })
       );
-      //   addAgoraVideo(user.uid, user?.videoTrack);
     } else if (mediatype == "audio") {
       store.dispatch(
         REMOTE_USER({
@@ -131,8 +123,6 @@ const handleUserjoined = async (user, mediatype) => {
           audioMuted: false,
         })
       );
-      // user.audioTrack.play();
-      //   addAgoraAudio(user.uid, user.audioTrack);
     }
   }
 };
@@ -147,7 +137,6 @@ const handleUnpublished = (user, mediaType) => {
           videoMuted: true,
         })
       );
-      //   disableVideo(user.uid);
     } else {
       store.dispatch(
         REMOTE_USER({
@@ -155,8 +144,6 @@ const handleUnpublished = (user, mediaType) => {
           audioMuted: true,
         })
       );
-
-      //   setMicStatus(user.uid, false);
     }
   }
 };
@@ -167,27 +154,12 @@ const handleUserLeft = (user) => {
   }
 };
 
-const handleAudioIndicator = (volumes) => {
-  volumes.forEach((volume) => {
-    if (store.getState().remoteUsers[volume.uid]?.audioMuted) {
-      return;
-    }
-    if (volume.level > 12) {
-      //   setAudioVolumeIndicator(volume.uid, true);
-    } else {
-      //   setAudioVolumeIndicator(volume.uid, false);
-    }
-  });
-};
-
 async function toggleAudio() {
   if (store.getState().VideoReducer.localAgoraData.MicPermission) {
     if (localTracks.audioTrack.enabled) {
       await localTracks.audioTrack.setEnabled(false);
-      // setMicStatus(store.getState().userData.user_id, false);
     } else {
       await localTracks.audioTrack.setEnabled(true);
-      // setMicStatus(store.getState().userData.user_id, true);
     }
     store.dispatch(
       UPDATE_LOCAL_AGORA_DATA({
