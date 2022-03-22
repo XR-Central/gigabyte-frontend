@@ -30,11 +30,19 @@ export const spawnLocalPlayer = (name, parent, scene) => {
 
 function switchAnimation(skeleton, animIndex) {
   console.log(animIndex);
+  if (skeleton["animPlaying"]) {
+    console.log("disposing old anim", skeleton["animPlaying"]);
+    skeleton["animPlaying"].stop();
+    skeleton["animPlaying"].dispose();
+  }
+
   let cloneAnim = loadedAnimations[animIndex].clone("clonedAnim", (target) => {
     let idx = skeleton.getBoneIndexByName(target.name);
     return skeleton.bones[idx];
   });
   cloneAnim.play(false);
+  skeleton["animPlaying"] = cloneAnim;
+
   cloneAnim.onAnimationGroupEndObservable.add(() => {
     cloneAnim.dispose();
   });

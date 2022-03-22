@@ -58,7 +58,7 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    // scene.debugLayer.show();
+    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
