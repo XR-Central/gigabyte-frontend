@@ -2,6 +2,8 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
+import Avatar from "../assets/Animated.glb";
+
 import ReticleTexture from "../assets/Reticle.png";
 import Stadium from "../assets/Stadium_Outer2.glb";
 import Lounge from "../assets/Gigabyte Experience Lounge_Baked.glb";
@@ -17,6 +19,8 @@ import {
   reticle,
 } from "./Navigation";
 import { spawnLocalPlayer } from "./Player";
+
+export let loadedAnimations;
 
 type Props = {};
 
@@ -43,6 +47,7 @@ class Viewer extends Component<Props, {}> {
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
+    this.extractAnimations();
     engine.hideLoadingUI();
 
     document.addEventListener("keypress", (e) => {
@@ -164,6 +169,18 @@ class Viewer extends Component<Props, {}> {
         element.assetContainer.removeAllFromScene();
       }
     }
+  };
+
+  extractAnimations = () => {
+    BABYLON.SceneLoader.ImportMesh(
+      "",
+      Avatar,
+      "",
+      this.scene,
+      (loadedMeshes, undefined, skeleton, animationGroup) => {
+        loadedAnimations = animationGroup;
+      }
+    );
   };
 
   render() {
