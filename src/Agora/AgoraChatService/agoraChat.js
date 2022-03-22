@@ -5,7 +5,7 @@ import {
   CHAT_USER_LEFT,
   MESSAGE_RECIEVED,
   MESSAGE_SENT,
-} from "../../redux/action";
+} from "../../redux/actions/agoraChatAction";
 import { store } from "../../redux/redux";
 
 let options = {
@@ -19,7 +19,7 @@ let options = {
 let client = null;
 
 export const joinChat = async () => {
-  options.uid = (Math.random(0, 1) * 10000).toString();
+  options.uid = store.getState().UserReducer.userData.uid;
   await getchatToken(options.uid).then((result) => {
     options.token = result.token;
     options.APP_ID = result.app_id;
