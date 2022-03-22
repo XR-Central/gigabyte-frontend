@@ -6,7 +6,6 @@
     "@testing-library/jest-dom": "^5.16.2",
     "@testing-library/react": "^12.1.4",
     "@testing-library/user-event": "^13.5.0",
-    "agora-rtc-sdk-ng": "^4.10.1",
     "agora-rtm-sdk": "^1.4.4",
     "babylonjs": "^4.2.2",
     "babylonjs-loaders": "^4.2.2",

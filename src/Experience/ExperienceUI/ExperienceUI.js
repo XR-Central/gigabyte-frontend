@@ -5,9 +5,6 @@ import {
   sendMessage,
 } from "../../Agora/AgoraChatService/agoraChat";
 import { useSelector } from "react-redux";
-import { joinCall } from "../../Agora/AgoraVideoService/agoraVideoService";
-import { store } from "../../redux/redux";
-import { ADD_USER_INFO } from "../../redux/actions/userDataAction";
 
 function ExperienceUI() {
   const [message, setmessage] = useState("");
@@ -23,12 +20,6 @@ function ExperienceUI() {
   }, [messages]);
 
   useEffect(() => {
-    store.dispatch(
-      ADD_USER_INFO({
-        uid: (Math.random(0, 1) * 10000).toString(),
-      })
-    );
-    joinCall();
     joinChat();
   }, []);
   return (
