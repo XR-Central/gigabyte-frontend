@@ -10,12 +10,8 @@ import FanZone from "../assets/MeetGreet.glb";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 
-import {
-  enableNavigation,
-  loadReticle,
-  pointerEvents,
-  reticle,
-} from "./Navigation";
+import { enableNavigation, pointerEvents } from "./Navigation";
+import { addWaterShader } from "./MaterialCustomizer";
 
 type Props = {};
 
@@ -111,6 +107,8 @@ class Viewer extends Component<Props, {}> {
       });
       enableNavigation(assetContainer);
       assetContainer.addAllToScene();
+      pointerEvents(this.scene, this.camera);
+      addWaterShader(this.scene);
       this.setupLounge();
       this.setupFanZone();
     });
