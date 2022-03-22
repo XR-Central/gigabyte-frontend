@@ -12,12 +12,8 @@ import FanZone from "../assets/MeetGreet.glb";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 
-import {
-  enableNavigation,
-  loadReticle,
-  pointerEvents,
-  reticle,
-} from "./Navigation";
+import { enableNavigation, pointerEvents } from "./Navigation";
+import { addWaterShader } from "./MaterialCustomizer";
 import { spawnLocalPlayer } from "./Player";
 
 export let loadedAnimations;
@@ -57,12 +53,12 @@ class Viewer extends Component<Props, {}> {
       if (e.key === "l") {
         this.switchZone("Lounge");
       }
-      if (e.key === "s") {
+      if (e.key === "q") {
         this.switchZone("Stadium");
       }
     });
 
-    scene.debugLayer.show();
+    // scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -118,6 +114,8 @@ class Viewer extends Component<Props, {}> {
       enableNavigation(assetContainer);
       spawnLocalPlayer("Me", this.camera, this.scene);
       assetContainer.addAllToScene();
+      pointerEvents(this.scene, this.camera);
+      addWaterShader(this.scene);
       this.setupLounge();
       this.setupFanZone();
     });

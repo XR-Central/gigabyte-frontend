@@ -1,6 +1,5 @@
 import * as BABYLON from "babylonjs";
-
-export let reticle = null;
+import reticleImg from "../assets/Reticle.png";
 
 export const enableNavigation = (assetContainer) => {
   for (
@@ -19,42 +18,42 @@ export const enableNavigation = (assetContainer) => {
   }
 };
 
-export const loadReticle = (assetManager, reticleTexture, scene, camera) => {
+const loadReticle = (scene, camera) => {
   // const textureTask = assetManager.addTextureTask(
   //   "reticle",
   //   reticleTexture,
   //   ""
   // );
   // textureTask.onSuccess = (task) => {
-  //   reticle = new BABYLON.MeshBuilder.CreateDisc(
-  //     "reticle",
-  //     {
-  //       radius: 0.5,
-  //       sideOrientation: BABYLON.Mesh.DOUBLESIDE,
-  //     },
-  //     scene
-  //   );
-  //   reticle.isPickable = false;
-  //   reticle.rotation.set(Math.PI / 2, camera.rotation.y, Math.PI);
-  //   const reticleMat = new BABYLON.StandardMaterial("reticleMat", scene);
-  //   reticleMat.diffuseTexture = task.texture;
-  //   reticleMat.emissiveTexture = task.texture;
-  //   reticleMat.opacityTexture = task.texture;
-  //   reticle.material = reticleMat;
-  // };
-  // textureTask.onError = (task) => {
-  //   console.log(task);
-  // };
+  const reticle = new BABYLON.MeshBuilder.CreateDisc(
+    "reticle",
+    {
+      radius: 0.5,
+      sideOrientation: BABYLON.Mesh.DOUBLESIDE,
+    },
+    scene
+  );
+  reticle.isPickable = false;
+  reticle.rotation.set(Math.PI / 2, camera.rotation.y, Math.PI);
+  const reticleMat = new BABYLON.StandardMaterial("reticleMat", scene);
+  const tex = new BABYLON.Texture(reticleImg, scene);
+  reticleMat.diffuseTexture = tex;
+  reticleMat.emissiveTexture = tex;
+  reticleMat.opacityTexture = tex;
+  reticle.material = reticleMat;
+
+  return reticle;
 };
 
-export const pointerEvents = (scene, camera, reticle) => {
+export const pointerEvents = (scene, camera) => {
+  const reticle = loadReticle(scene, camera);
   scene.onPointerObservable.add((pointerInfo) => {
     switch (pointerInfo.type) {
       case BABYLON.PointerEventTypes.POINTERMOVE:
         reticle.isVisible = false;
         if (pointerInfo.pickInfo.pickedMesh) {
           switch (pointerInfo.pickInfo.pickedMesh.name) {
-            case "navigationFloor": {
+            case "navmesh": {
               if (reticle) {
                 reticle.isVisible = true;
                 reticle.position = new BABYLON.Vector3(
@@ -72,7 +71,7 @@ export const pointerEvents = (scene, camera, reticle) => {
       case BABYLON.PointerEventTypes.POINTERTAP:
         if (pointerInfo.pickInfo.pickedMesh) {
           switch (pointerInfo.pickInfo.pickedMesh.name) {
-            case "navigationFloor": {
+            case "navmesh": {
               const targetLocation = new BABYLON.Vector3(
                 pointerInfo.pickInfo.pickedPoint.x,
                 camera.position.y,
