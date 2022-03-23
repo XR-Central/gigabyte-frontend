@@ -51,7 +51,8 @@ function ExperienceUI() {
       <div
         style={{
           backgroundColor: "white",
-          width: openChat ? "400px" : "0px",
+          transform: openChat ? "translate(0px)" : "translate(500px)",
+          width: "500px",
           height: "100vh",
           position: "fixed",
           right: 0,
