@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   joinChat,
   Leave,
+  sendActionMessage,
   sendMessage,
 } from "../../Agora/AgoraChatService/agoraChat";
 import { useSelector } from "react-redux";
@@ -16,6 +17,9 @@ import { ADD_USER_INFO } from "../../redux/actions/userDataAction";
 function ExperienceUI() {
   const [message, setmessage] = useState("");
   const messages = useSelector((state) => state.MessageReducer.Messages);
+  const videoReducer = useSelector(
+    (state) => state.VideoReducer.localAgoraData
+  );
   const [displayMessages, setdisplayMessages] = useState([]);
   const [openChat, setopenChat] = useState(false);
 
@@ -90,6 +94,37 @@ function ExperienceUI() {
                       }}
                     >
                       {e?.isLocal ? "me" : e?.id}
+                      <button
+                        onClick={() => {
+                          if (!e.isLocal) {
+                            sendActionMessage({
+                              type: "MUTE_USER",
+                              id: e.id,
+                              audioMuted: !videoReducer.audioMuted,
+                            });
+                            return;
+                          }
+                          toggleAudio();
+                        }}
+                      >
+                        Mute Audio
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (!e.isLocal) {
+                            sendActionMessage({
+                              type: "CAMERA_OFF_USER",
+                              id: e.id,
+                              videoMuted: !videoReducer.videoMuted,
+                            });
+                            return;
+                          }
+                          toggleVideo();
+                        }}
+                      >
+                        Mute Video
+                      </button>
+                      <button>Kick</button>
                     </div>
                     <div
                       style={{

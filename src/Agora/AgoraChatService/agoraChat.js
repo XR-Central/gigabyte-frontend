@@ -6,7 +6,12 @@ import {
   MESSAGE_RECIEVED,
   MESSAGE_SENT,
 } from "../../redux/actions/agoraChatAction";
+import { UPDATE_LOCAL_AGORA_DATA } from "../../redux/actions/agoraVideoAction";
 import { store } from "../../redux/redux";
+import {
+  toggleAudio,
+  toggleVideo,
+} from "../AgoraVideoService/agoraVideoService";
 
 let options = {
   uid: "",
@@ -40,7 +45,38 @@ const registerListeners = () => {
     store.dispatch(CHAT_USER_ADDED({ id: id }));
   });
   options.Channel.on("ChannelMessage", (msg, id) => {
-    store.dispatch(MESSAGE_RECIEVED({ id: id, message: msg.text }));
+    const messageData = JSON.parse(msg.text);
+    switch (messageData.type) {
+      case "TEXT_MESSAGE": {
+        store.dispatch(MESSAGE_RECIEVED({ id: id, message: messageData.Data }));
+        break;
+      }
+
+      case "MUTE_USER": {
+        store.dispatch(
+          UPDATE_LOCAL_AGORA_DATA({
+            id: messageData.id,
+            audioMuted: messageData.audioMuted,
+          })
+        );
+        if (options.uid === messageData.id) {
+          toggleAudio();
+        }
+        break;
+      }
+      case "CAMERA_OFF_USER": {
+        store.dispatch(
+          UPDATE_LOCAL_AGORA_DATA({
+            id: messageData.id,
+            videoMuted: messageData.videoMuted,
+          })
+        );
+        if (options.uid === messageData.id) {
+          toggleVideo();
+        }
+        break;
+      }
+    }
   });
   options.Channel.on("MemberLeft", (id) => {
     store.dispatch(CHAT_USER_LEFT({ id: id }));
@@ -49,10 +85,20 @@ const registerListeners = () => {
 
 export const sendMessage = (msg) => {
   if (msg != "") {
-    options.Channel.sendMessage({ text: msg }).then(() => {
+    const message = JSON.stringify({
+      type: "TEXT_MESSAGE",
+      Data: msg,
+    });
+    options.Channel.sendMessage({ text: message }).then(() => {
       store.dispatch(MESSAGE_SENT({ id: options.uid, message: msg }));
     });
   }
+};
+
+export const sendActionMessage = async (msg) => {
+  options.Channel.sendMessage({ text: JSON.stringify(msg) }).then((e) => {
+    console.log(e);
+  });
 };
 
 export const Leave = () => {
