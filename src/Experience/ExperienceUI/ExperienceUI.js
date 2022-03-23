@@ -17,9 +17,7 @@ import { ADD_USER_INFO } from "../../redux/actions/userDataAction";
 function ExperienceUI() {
   const [message, setmessage] = useState("");
   const messages = useSelector((state) => state.MessageReducer.Messages);
-  const videoReducer = useSelector(
-    (state) => state.VideoReducer.localAgoraData
-  );
+  const role = "admin";
   const [displayMessages, setdisplayMessages] = useState([]);
   const [openChat, setopenChat] = useState(false);
 
@@ -95,6 +93,7 @@ function ExperienceUI() {
                     >
                       {e?.isLocal ? "me" : e?.id}
                       <button
+                        disabled={role != "admin" && !e.isLocal}
                         onClick={() => {
                           if (!e.isLocal) {
                             sendActionMessage({
@@ -110,6 +109,7 @@ function ExperienceUI() {
                         Mute Audio
                       </button>
                       <button
+                        disabled={role != "admin" && !e.isLocal}
                         onClick={() => {
                           if (!e.isLocal) {
                             sendActionMessage({
@@ -124,7 +124,21 @@ function ExperienceUI() {
                       >
                         Mute Video
                       </button>
-                      <button>Kick</button>
+                      {!e.isLocal && (
+                        <button
+                          disabled={role != "admin"}
+                          onClick={() => {
+                            if (!e.isLocal) {
+                              sendActionMessage({
+                                type: "KICK_USER",
+                                id: e.id,
+                              });
+                            }
+                          }}
+                        >
+                          Kick
+                        </button>
+                      )}
                     </div>
                     <div
                       style={{

@@ -8,10 +8,12 @@ import {
 } from "../../redux/actions/agoraChatAction";
 import {
   REMOTE_USER,
+  REMOTE_USER_LEFT,
   UPDATE_LOCAL_AGORA_DATA,
 } from "../../redux/actions/agoraVideoAction";
 import { store } from "../../redux/redux";
 import {
+  leaveCall,
   toggleAudio,
   toggleVideo,
 } from "../AgoraVideoService/agoraVideoService";
@@ -85,6 +87,16 @@ const registerListeners = () => {
         }
         break;
       }
+      case "KICK_USER": {
+        if (messageData.id === options.uid) {
+          leaveCall().then(async () => {
+            Leave().then(() => {
+              alert("You have been Kicked");
+            });
+          });
+        }
+        break;
+      }
     }
   });
   options.Channel.on("MemberLeft", (id) => {
@@ -108,6 +120,6 @@ export const sendActionMessage = async (msg) => {
   options.Channel.sendMessage({ text: JSON.stringify(msg) });
 };
 
-export const Leave = () => {
-  client.logout();
+export const Leave = async () => {
+  await client.logout();
 };

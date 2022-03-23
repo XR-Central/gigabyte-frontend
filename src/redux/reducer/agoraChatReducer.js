@@ -56,7 +56,11 @@ export const messageReducer = (state = MessageInitialState, action) => {
       const chatUsers = state["Messages"];
       if (chatUsers[action.data.id]) {
         delete chatUsers[action.data.id];
-        return chatUsers;
+
+        return {
+          ...state,
+          Messages: { ...chatUsers },
+        };
       }
     }
     default: {
