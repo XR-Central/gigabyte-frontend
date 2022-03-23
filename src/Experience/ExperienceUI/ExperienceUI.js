@@ -128,12 +128,10 @@ function ExperienceUI() {
                         <button
                           disabled={role != "admin"}
                           onClick={() => {
-                            if (!e.isLocal) {
-                              sendActionMessage({
-                                type: "KICK_USER",
-                                id: e.id,
-                              });
-                            }
+                            sendActionMessage({
+                              type: "KICK_USER",
+                              id: e.id,
+                            });
                           }}
                         >
                           Kick
