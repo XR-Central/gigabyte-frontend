@@ -3,6 +3,7 @@ import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
 import Avatar from "../assets/Animated.glb";
+import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
 import Stadium from "../assets/Stadium_Outer2.glb";
@@ -116,6 +117,7 @@ class Viewer extends Component<Props, {}> {
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
+      joinRoom(this.camera, this.scene, {});
       this.setupLounge();
       this.setupFanZone();
     });
