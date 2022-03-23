@@ -100,11 +100,11 @@ function ExperienceUI() {
                             sendActionMessage({
                               type: "MUTE_USER",
                               id: e.id,
-                              audioMuted: !videoReducer.audioMuted,
+                              audioMuted: false,
                             });
-                            return;
+                          } else {
+                            toggleAudio();
                           }
-                          toggleAudio();
                         }}
                       >
                         Mute Audio
@@ -115,11 +115,11 @@ function ExperienceUI() {
                             sendActionMessage({
                               type: "CAMERA_OFF_USER",
                               id: e.id,
-                              videoMuted: !videoReducer.videoMuted,
+                              videoMuted: false,
                             });
-                            return;
+                          } else {
+                            toggleVideo();
                           }
-                          toggleVideo();
                         }}
                       >
                         Mute Video

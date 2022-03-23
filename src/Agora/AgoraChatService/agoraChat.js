@@ -6,7 +6,10 @@ import {
   MESSAGE_RECIEVED,
   MESSAGE_SENT,
 } from "../../redux/actions/agoraChatAction";
-import { UPDATE_LOCAL_AGORA_DATA } from "../../redux/actions/agoraVideoAction";
+import {
+  REMOTE_USER,
+  UPDATE_LOCAL_AGORA_DATA,
+} from "../../redux/actions/agoraVideoAction";
 import { store } from "../../redux/redux";
 import {
   toggleAudio,
@@ -53,26 +56,32 @@ const registerListeners = () => {
       }
 
       case "MUTE_USER": {
-        store.dispatch(
-          UPDATE_LOCAL_AGORA_DATA({
-            id: messageData.id,
-            audioMuted: messageData.audioMuted,
-          })
-        );
-        if (options.uid === messageData.id) {
-          toggleAudio();
+        if (messageData.id != options.uid) {
+          store.dispatch(
+            REMOTE_USER({
+              userID: messageData.id,
+              audioMuted: messageData.audioMuted,
+            })
+          );
+        } else {
+          if (!store.getState().VideoReducer.localAgoraData.audioMuted) {
+            toggleAudio();
+          }
         }
         break;
       }
       case "CAMERA_OFF_USER": {
-        store.dispatch(
-          UPDATE_LOCAL_AGORA_DATA({
-            id: messageData.id,
-            videoMuted: messageData.videoMuted,
-          })
-        );
-        if (options.uid === messageData.id) {
-          toggleVideo();
+        if (messageData.id != options.uid) {
+          store.dispatch(
+            REMOTE_USER({
+              userID: messageData.id,
+              videoMuted: messageData.videoMuted,
+            })
+          );
+        } else {
+          if (!store.getState().VideoReducer.localAgoraData.videoMuted) {
+            toggleVideo();
+          }
         }
         break;
       }
@@ -96,9 +105,7 @@ export const sendMessage = (msg) => {
 };
 
 export const sendActionMessage = async (msg) => {
-  options.Channel.sendMessage({ text: JSON.stringify(msg) }).then((e) => {
-    console.log(e);
-  });
+  options.Channel.sendMessage({ text: JSON.stringify(msg) });
 };
 
 export const Leave = () => {
