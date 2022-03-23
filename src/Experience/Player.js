@@ -1,24 +1,54 @@
 import * as BABYLON from "babylonjs";
-import StaticAvatar from "../assets/Mail_Suit.glb";
+import StaticAvatar from "../assets/02.glb";
 import { loadedAnimations } from "./Viewer";
+
+var inputMap = {};
+export let localPlayer;
 
 export const spawnLocalPlayer = (name, parent, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", StaticAvatar, "", scene, null).then(
     (loadedMesh) => {
       let secondSkeleton = loadedMesh.skeletons[0];
 
-      let rootMesh = loadedMesh.meshes[0];
-      console.log(loadedMesh);
-      rootMesh.parent = parent;
-      rootMesh.name = "em";
-      rootMesh.position = new BABYLON.Vector3(-2, 0, 5);
+      localPlayer = loadedMesh.meshes[0];
+      localPlayer.parent = parent;
+      localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
+      localPlayer.name = name;
+      localPlayer.position = new BABYLON.Vector3(-2, 0, 5);
       let i = -1;
+
+      if (loadedAnimations) {
+        const idleAnim = scene
+          .getAnimationGroupByName("Idle Animation")
+          .clone("localPlayerIdleAnim", (target) => {
+            let idx = secondSkeleton.getBoneIndexByName(target.name);
+            return secondSkeleton.bones[idx];
+          });
+        const runningAnim = scene
+          .getAnimationGroupByName("Running")
+          .clone("localPlayerRunningAnim", (target) => {
+            let idx = secondSkeleton.getBoneIndexByName(target.name);
+            return secondSkeleton.bones[idx];
+          });
+        if (idleAnim && runningAnim) {
+          idleAnim.play(true);
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "w")
+            startRunning(localPlayer, runningAnim, idleAnim, scene);
+        });
+        document.addEventListener("keyup", (e) => {
+          if (e.key === "w") stopRunning(localPlayer, runningAnim, idleAnim);
+        });
+      }
+      applyJerseyToLocalPlayer(localPlayer, scene);
 
       //onkeyPressChangeAnium
       document.addEventListener("keypress", (e) => {
         if (e.key === "i") {
           i++;
-          if (i >= 5) {
+          if (i >= 2) {
             i = 0;
           }
           switchAnimation(secondSkeleton, i);
@@ -26,6 +56,51 @@ export const spawnLocalPlayer = (name, parent, scene) => {
       });
     }
   );
+};
+
+const startRunning = (player, runningAnim, idleAnim) => {
+  runningAnim.play(false);
+  idleAnim.stop();
+};
+
+const stopRunning = (player, runningAnim, idleAnim) => {
+  idleAnim.play(false);
+  runningAnim.stop();
+};
+
+export const keyboardEvents = (scene) => {
+  scene.actionManager = new BABYLON.ActionManager(scene);
+  scene.actionManager.registerAction(
+    new BABYLON.ExecuteCodeAction(
+      BABYLON.ActionManager.OnKeyDownTrigger,
+      function (evt) {
+        inputMap[evt.sourceEvent.key] = evt.sourceEvent.type == "keydown";
+      }
+    )
+  );
+  scene.actionManager.registerAction(
+    new BABYLON.ExecuteCodeAction(
+      BABYLON.ActionManager.OnKeyUpTrigger,
+      function (evt) {
+        inputMap[evt.sourceEvent.key] = "";
+      }
+    )
+  );
+};
+
+export const inputController = (camera) => {
+  if (inputMap["s"]) {
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.03));
+  }
+  if (inputMap["w"]) {
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.01));
+  }
+  if (inputMap["a"]) {
+    localPlayer.addRotation(0, -0.01, 0);
+  }
+  if (inputMap["d"]) {
+    localPlayer.addRotation(0, 0.01, 0);
+  }
 };
 
 function switchAnimation(skeleton, animIndex) {
@@ -47,3 +122,22 @@ function switchAnimation(skeleton, animIndex) {
     cloneAnim.dispose();
   });
 }
+
+const applyJerseyToLocalPlayer = (localPlayer, scene) => {
+  const jerseyMesh = scene.getMeshByName("Player_Jersey");
+  jerseyMesh.actionManager = new BABYLON.ActionManager(scene);
+  jerseyMesh.actionManager.registerAction(
+    new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, (e) => {
+      console.log(e.meshUnderPointer);
+      console.log(localPlayer);
+      let childMeshes = localPlayer.getChildMeshes();
+      console.log(childMeshes);
+      for (let index = 0; index < childMeshes.length; index++) {
+        const element = childMeshes[index];
+        if (element.name === "Body_primitive1") {
+          element.material.albedoColor = BABYLON.Color3.White();
+        }
+      }
+    })
+  );
+};

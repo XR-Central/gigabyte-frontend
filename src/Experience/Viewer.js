@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Avatar from "../assets/Animated.glb";
+import Avatar from "../assets/2 in 1 animation.glb";
 import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
@@ -15,7 +15,12 @@ import type { SceneEventArgs } from "./Scene";
 
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
-import { spawnLocalPlayer } from "./Player";
+import {
+  inputController,
+  keyboardEvents,
+  localPlayer,
+  spawnLocalPlayer,
+} from "./Player";
 
 export let loadedAnimations;
 
@@ -59,10 +64,11 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    scene.debugLayer.show();
+    // scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
+        inputController(this.camera);
         scene.render();
       }
     });
@@ -81,10 +87,10 @@ class Viewer extends Component<Props, {}> {
     this.camera.minZ = 0;
 
     //Enable WASD keys for Free Camera
-    this.camera.keysUp.push(87); // "w"
-    this.camera.keysLeft.push(65); // "a"
-    this.camera.keysDown.push(83); // "s"
-    this.camera.keysRight.push(68); // "d"
+    // this.camera.keysUp.push(87); // "w"
+    // this.camera.keysLeft.push(65); // "a"
+    // this.camera.keysDown.push(83); // "s"
+    // this.camera.keysRight.push(68); // "d"
   };
 
   setupLights = () => {
@@ -118,6 +124,7 @@ class Viewer extends Component<Props, {}> {
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
       joinRoom(this.camera, this.scene, {});
+      keyboardEvents(this.scene);
       this.setupLounge();
       this.setupFanZone();
     });
