@@ -7,19 +7,22 @@ import {
 } from "../../redux/actions/agoraVideoAction";
 import { store } from "../../redux/redux";
 
-let APP_ID = null;
-let TOKEN = null;
-let CHANNEL = null;
-let uid = null;
 let localTracks = { audioTrack: "", videoTrack: "" };
-
+const options = {
+  APP_ID: null,
+  TOKEN: null,
+  CHANNEL: null,
+  uid: null,
+  container: null,
+};
 const client = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
-let container = null;
 
 AgoraRTC.setLogLevel(3);
 const handleErr = (err) => {
   console.log(err);
 };
+
+let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 
 export const joinCall = async () => {
   container = document.getElementById("container");
@@ -29,7 +32,13 @@ export const joinCall = async () => {
     APP_ID = data.app_id;
     TOKEN = data.token;
   });
+  await client.join(APP_ID, CHANNEL, TOKEN, uid).catch(handleErr);
+  registerListeners();
+  await initialiseAudio();
+  await initialiseVideo();
+};
 
+const registerListeners = () => {
   AgoraRTC.onMicrophoneChanged = (info) => {
     AgoraRTC.getMicrophones().then((e) => {
       localTracks.audioTrack
@@ -42,10 +51,12 @@ export const joinCall = async () => {
         });
     });
   };
-  await client.join(APP_ID, CHANNEL, TOKEN, uid).catch(handleErr);
   client.on("user-published", handleUserjoined);
   client.on("user-left", handleUserLeft);
   client.on("user-unpublished", handleUnpublished);
+};
+
+const initialiseAudio = async () => {
   await AgoraRTC.createMicrophoneAudioTrack({ AEC: true, ANS: true })
     .then(async (e) => {
       localTracks.audioTrack = e;
@@ -69,6 +80,9 @@ export const joinCall = async () => {
         })
       );
     });
+};
+
+const initialiseVideo = async () => {
   await AgoraRTC.createCameraVideoTrack()
     .then(async (e) => {
       e.play(document.getElementById("video"));
@@ -102,59 +116,53 @@ export const joinCall = async () => {
 
 const handleUserjoined = async (user, mediatype) => {
   await client.subscribe(user, mediatype);
-  if (user.uid != uid) {
-    if (mediatype == "video") {
-      const temp = document.createElement("div");
-      temp.id = user.uid;
-      container.append(temp);
-      user?.videoTrack?.play(temp);
-      store.dispatch(
-        REMOTE_USER({
-          userID: user.uid,
-          videoTrack: user.videoTrack,
-          videoMuted: false,
-        })
-      );
-    } else if (mediatype == "audio") {
-      store.dispatch(
-        REMOTE_USER({
-          userID: user.uid,
-          audioTrack: user.audioTrack,
-          audioMuted: false,
-        })
-      );
-    }
+  if (mediatype == "video") {
+    const temp = document.createElement("div");
+    temp.id = user.uid;
+    container.append(temp);
+    user?.videoTrack?.play(temp);
+    store.dispatch(
+      REMOTE_USER({
+        userID: user.uid,
+        videoTrack: user.videoTrack,
+        videoMuted: false,
+      })
+    );
+  } else if (mediatype == "audio") {
+    store.dispatch(
+      REMOTE_USER({
+        userID: user.uid,
+        audioTrack: user.audioTrack,
+        audioMuted: false,
+      })
+    );
   }
 };
 
 const handleUnpublished = (user, mediaType) => {
-  if (user.uid != uid) {
-    if (mediaType == "video") {
-      document.getElementById(user.uid)?.remove();
-      store.dispatch(
-        REMOTE_USER({
-          userID: user.uid,
-          videoMuted: true,
-        })
-      );
-    } else {
-      store.dispatch(
-        REMOTE_USER({
-          userID: user.uid,
-          audioMuted: true,
-        })
-      );
-    }
+  if (mediaType == "video") {
+    document.getElementById(user.uid)?.remove();
+    store.dispatch(
+      REMOTE_USER({
+        userID: user.uid,
+        videoMuted: true,
+      })
+    );
+  } else {
+    store.dispatch(
+      REMOTE_USER({
+        userID: user.uid,
+        audioMuted: true,
+      })
+    );
   }
 };
 
 const handleUserLeft = (user) => {
-  if (user.uid != uid) {
-    store.dispatch(REMOTE_USER_LEFT({ id: user.uid }));
-  }
+  store.dispatch(REMOTE_USER_LEFT({ id: user.uid }));
 };
 
-async function toggleAudio() {
+const toggleAudio = async () => {
   if (store.getState().VideoReducer.localAgoraData.MicPermission) {
     if (localTracks.audioTrack.enabled) {
       await localTracks.audioTrack.setEnabled(false);
@@ -167,7 +175,7 @@ async function toggleAudio() {
       })
     );
   }
-}
+};
 
 const toggleVideo = async () => {
   if (store.getState().VideoReducer.localAgoraData.CamPermission) {

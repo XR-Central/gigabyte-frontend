@@ -5,8 +5,8 @@ import Viewer from "./Viewer";
 function Experience() {
   return (
     <div>
-      <ExperienceUI />
       <Viewer />
+      <ExperienceUI />
     </div>
   );
 }
