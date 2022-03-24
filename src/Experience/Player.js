@@ -1,5 +1,6 @@
 import * as BABYLON from "babylonjs";
 import StaticAvatar from "../assets/02.glb";
+import { joinRoom } from "./Network";
 import { loadedAnimations } from "./Viewer";
 
 var inputMap = {};
@@ -9,12 +10,14 @@ export const spawnLocalPlayer = (name, parent, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", StaticAvatar, "", scene, null).then(
     (loadedMesh) => {
       let secondSkeleton = loadedMesh.skeletons[0];
+      let camera = scene.cameras[0];
 
       localPlayer = loadedMesh.meshes[0];
-      localPlayer.parent = parent;
+      localPlayer.position = new BABYLON.Vector3(-4.0, 6, 210);
+      camera.lockedTarget = localPlayer;
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
-      localPlayer.position = new BABYLON.Vector3(-2, 0, 5);
+
       let i = -1;
 
       if (loadedAnimations) {
@@ -43,6 +46,7 @@ export const spawnLocalPlayer = (name, parent, scene) => {
         });
       }
       applyJerseyToLocalPlayer(localPlayer, scene);
+      // joinRoom(scene.camers[0], scene, {});
 
       //onkeyPressChangeAnium
       document.addEventListener("keypress", (e) => {
@@ -90,10 +94,10 @@ export const keyboardEvents = (scene) => {
 
 export const inputController = (camera) => {
   if (inputMap["s"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.03));
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.01));
   }
   if (inputMap["w"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.01));
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.03));
   }
   if (inputMap["a"]) {
     localPlayer.addRotation(0, -0.01, 0);

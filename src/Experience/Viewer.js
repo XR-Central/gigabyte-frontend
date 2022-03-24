@@ -3,7 +3,6 @@ import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
 import Avatar from "../assets/2 in 1 animation.glb";
-import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
 import Stadium from "../assets/Stadium_Outer2.glb";
@@ -75,22 +74,33 @@ class Viewer extends Component<Props, {}> {
   };
 
   setupCamera = () => {
-    this.camera = new BABYLON.FreeCamera(
+    this.camera = new BABYLON.FollowCamera(
       "Camera",
-      new BABYLON.Vector3(-5, 10, 250),
+      new BABYLON.Vector3(0, 0, 0),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
-    this.camera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
-    // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
     this.camera.fov = 1;
-    this.camera.minZ = 0;
+    this.camera.radius = 5;
 
-    //Enable WASD keys for Free Camera
-    // this.camera.keysUp.push(87); // "w"
-    // this.camera.keysLeft.push(65); // "a"
-    // this.camera.keysDown.push(83); // "s"
-    // this.camera.keysRight.push(68); // "d"
+    // The goal height of camera above local origin (centre) of target
+    this.camera.heightOffset = 2;
+
+    // The goal rotation of camera around local origin (centre) of target in x y plane
+    this.camera.rotationOffset = 0;
+
+    //Acceleration of camera in moving from current to goal position
+    this.camera.cameraAcceleration = 0.1;
+
+    //The speed at which acceleration is halted
+    this.camera.maxCameraSpeed = 10;
+    this.camera.lowerRadiusLimit = 5;
+    this.camera.upperRadiusLimit = 5;
+    this.camera.lowerRotationOffsetLimit = 0;
+    this.camera.upperRotationOffsetLimit = 0;
+    this.camera.lowerHeightOffsetLimit = 2;
+    this.camera.upperHeightOffsetLimit = 2;
+    // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
   };
 
   setupLights = () => {
@@ -123,7 +133,6 @@ class Viewer extends Component<Props, {}> {
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
-      joinRoom(this.camera, this.scene, {});
       keyboardEvents(this.scene);
       this.setupLounge();
       this.setupFanZone();

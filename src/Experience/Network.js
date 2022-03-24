@@ -2,7 +2,11 @@ import * as BABYLON from "babylonjs";
 import { io } from "socket.io-client";
 import "babylonjs-loaders";
 
+import StaticAvatar from "../assets/02.glb";
+
 const EndPoint = "http://localhost:5000/";
+
+export let remotePlayer;
 
 export const socket = io(EndPoint, {
   transports: ["websocket"],
@@ -12,14 +16,20 @@ export const socket = io(EndPoint, {
 let AllUsers = [];
 let currentScene = null;
 
-export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
-  const player = BABYLON.MeshBuilder.CreateBox(
-    name,
-    { size: 1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
-    scene
-  );
+const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
+  BABYLON.SceneLoader.ImportMeshAsync("", StaticAvatar, "", scene, null).then(
+    (loadedMesh) => {
+      let secondSkeleton = loadedMesh.skeletons[0];
 
-  return player;
+      remotePlayer = loadedMesh.meshes[0];
+      remotePlayer.isPickable = false;
+      remotePlayer.enableCollisions = true;
+      scene.cameras[0].lockedTarget = remotePlayer;
+      remotePlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
+      remotePlayer.name = name;
+      remotePlayer.position = new BABYLON.Vector3(-2, 0, 5);
+    }
+  );
 };
 
 export const joinRoom = (camera, scene, avatarConfig) => {
