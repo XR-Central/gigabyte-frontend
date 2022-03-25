@@ -45,6 +45,10 @@ class Viewer extends Component<Props, {}> {
     this.engine = engine;
     this.scene = scene;
 
+    engine.preserveDrawingBuffer = true;
+    engine.stencil = true;
+    console.log(engine);
+
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
@@ -64,6 +68,10 @@ class Viewer extends Component<Props, {}> {
     });
 
     // scene.debugLayer.show();
+
+    document.addEventListener("keypress", (e) => {
+      if (e.code === "Space") this.takeSelfie();
+    });
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -197,6 +205,39 @@ class Viewer extends Component<Props, {}> {
         loadedAnimations = animationGroup;
       }
     );
+  };
+
+  takeSelfie = () => {
+    BABYLON.ScreenshotTools.CreateScreenshot(
+      this.engine,
+      this.camera,
+      {
+        width: this.engine.getRenderWidth(),
+        height: this.engine.getRenderHeight(),
+      },
+      (selfie) => {
+        this.download(selfie, "selfie.png");
+      }
+    );
+    // }).then((selfie) => {
+    //   console.log(selfie);
+    //   const blob = selfie.substr(selfie.indexOf(", ") + 1);
+    //   var img = document.createElement("img");
+    //   img.src = selfie;
+    //   BABYLON.Tools.ToBlob(img, (blob) => {
+    //     console.log(blob);
+    //     // BABYLON.Tools.Download(blob, "selfie.png");
+    //   });
+
+    //   document.body.appendChild(img);
+    // });
+  };
+
+  download = (dataurl, filename) => {
+    const link = document.createElement("a");
+    link.href = dataurl;
+    link.download = filename;
+    link.click();
   };
 
   render() {
