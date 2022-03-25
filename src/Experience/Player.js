@@ -97,7 +97,7 @@ export const inputController = (camera) => {
     localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.01));
   }
   if (inputMap["w"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.03));
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.5));
   }
   if (inputMap["a"]) {
     localPlayer.addRotation(0, -0.01, 0);

@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
+import * as GUI from "babylonjs-gui";
 
 import Avatar from "../assets/2 in 1 animation.glb";
 
@@ -44,7 +45,6 @@ class Viewer extends Component<Props, {}> {
     this.canvas = canvas;
     this.engine = engine;
     this.scene = scene;
-    console.log(engine);
 
     this.setupCamera();
     this.setupLights();
@@ -65,10 +65,6 @@ class Viewer extends Component<Props, {}> {
     });
 
     // scene.debugLayer.show();
-
-    document.addEventListener("keypress", (e) => {
-      if (e.code === "Space") this.takeSelfie();
-    });
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -124,9 +120,12 @@ class Viewer extends Component<Props, {}> {
   };
 
   setupStudio = () => {
-    BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
-      console.log("loading");
-    }).then((assetContainer) => {
+    BABYLON.SceneLoader.LoadAssetContainerAsync(
+      Stadium,
+      "",
+      this.scene,
+      () => {}
+    ).then((assetContainer) => {
       this.assetContainer.push({
         name: "Stadium",
         assetContainer: assetContainer,
@@ -141,6 +140,7 @@ class Viewer extends Component<Props, {}> {
       keyboardEvents(this.scene);
       this.setupLounge();
       this.setupFanZone();
+      this.createSelfieButton();
     });
   };
 
@@ -199,12 +199,13 @@ class Viewer extends Component<Props, {}> {
       "",
       this.scene,
       (loadedMeshes, undefined, skeleton, animationGroup) => {
+        loadedMeshes[0].setEnabled(false);
         loadedAnimations = animationGroup;
       }
     );
   };
 
-  takeSelfie = () => {
+  takeSelfie = (selfieBTN) => {
     BABYLON.ScreenshotTools.CreateScreenshot(
       this.engine,
       this.camera,
@@ -214,6 +215,7 @@ class Viewer extends Component<Props, {}> {
       },
       (selfie) => {
         this.download(selfie, "selfie.png");
+        selfieBTN.isVisible = true;
       }
     );
     // }).then((selfie) => {
@@ -228,6 +230,25 @@ class Viewer extends Component<Props, {}> {
 
     //   document.body.appendChild(img);
     // });
+  };
+
+  createSelfieButton = () => {
+    var advancedTexture = GUI.AdvancedDynamicTexture.CreateFullscreenUI("UI");
+    var selfieBTN = GUI.Button.CreateSimpleButton("selfieBTN", "Take Selfie");
+    selfieBTN.width = "150px";
+    selfieBTN.height = "40px";
+    selfieBTN.color = "white";
+    selfieBTN.cornerRadius = 20;
+    selfieBTN.background = "green";
+    selfieBTN.verticalAlignment = GUI.Control.VERTICAL_ALIGNMENT_TOP;
+    selfieBTN.horizontalAlignment = GUI.Control.HORIZONTAL_ALIGNMENT_LEFT;
+    selfieBTN.onPointerUpObservable.add(() => {
+      selfieBTN.isVisible = false;
+      setTimeout(() => {
+        this.takeSelfie(selfieBTN);
+      }, 2000);
+    });
+    advancedTexture.addControl(selfieBTN);
   };
 
   download = (dataurl, filename) => {
