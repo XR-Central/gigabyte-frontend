@@ -1,7 +1,10 @@
-import Viewer from "./Experience/Viewer";
-
+import Experience from "./Experience/Experience";
 function App() {
-  return <Viewer />;
+  return (
+    <>
+      <Experience />
+    </>
+  );
 }
 
 export default App;

@@ -16,7 +16,7 @@ import type { SceneEventArgs } from "./Scene";
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
 import { spawnLocalPlayer } from "./Player";
-
+import { SceneLoader } from "babylonjs";
 export let loadedAnimations;
 
 type Props = {};
