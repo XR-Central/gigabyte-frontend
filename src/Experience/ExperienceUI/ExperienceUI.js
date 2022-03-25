@@ -79,6 +79,7 @@ function ExperienceUI() {
               (e) =>
                 e.message != "" && (
                   <div
+                    key={e.message}
                     style={{
                       padding: "1rem",
                       display: "flex",
