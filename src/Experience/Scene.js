@@ -20,7 +20,7 @@ export default class BabylonScene extends Component<
     this.engine = new BABYLON.Engine(
       this.canvas,
       true,
-      engineOptions,
+      { preserveDrawingBuffer: true, stencil: true },
       adaptToDeviceRatio
     );
 

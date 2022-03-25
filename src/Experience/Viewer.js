@@ -44,9 +44,6 @@ class Viewer extends Component<Props, {}> {
     this.canvas = canvas;
     this.engine = engine;
     this.scene = scene;
-
-    engine.preserveDrawingBuffer = true;
-    engine.stencil = true;
     console.log(engine);
 
     this.setupCamera();
