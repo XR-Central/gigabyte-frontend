@@ -11,8 +11,6 @@ import {
   toggleAudio,
   toggleVideo,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
-import { store } from "../../redux/redux";
-import { ADD_USER_INFO } from "../../redux/actions/userDataAction";
 
 function ExperienceUI() {
   const [message, setmessage] = useState("");

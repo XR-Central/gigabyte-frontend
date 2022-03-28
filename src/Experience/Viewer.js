@@ -12,6 +12,7 @@ import FanZone from "../assets/MeetGreet.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
+import { SceneLoader } from "babylonjs";
 
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
