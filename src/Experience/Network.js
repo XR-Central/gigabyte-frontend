@@ -1,6 +1,7 @@
 import * as BABYLON from "babylonjs";
 import { io } from "socket.io-client";
 import "babylonjs-loaders";
+import { store } from "../redux/redux";
 
 const EndPoint = "http://localhost:5000/";
 
@@ -24,7 +25,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 
 export const joinRoom = (camera, scene, avatarConfig) => {
   currentScene = scene;
-  const user_ID = Math.random(1, 2).toString();
+  const user_ID = store.getState().UserReducer.userData.UUID;
   const user_Name = Math.random(1, 2).toString();
   const room_ID = "FirstRoom";
   currentScene = scene;
@@ -55,7 +56,12 @@ export const joinRoom = (camera, scene, avatarConfig) => {
       room: room_ID,
       avatarConfig: avatarConfig,
     },
-    ({ users }) => {
+    ({ responseCode, users }) => {
+      if (responseCode == "DP_SESSION") {
+        console.log("Session Already Exists");
+        window.location.href = "http://localhost:3000";
+        return;
+      }
       AllUsers = users;
       AllUsers.forEach((element) => {
         if (element.userId !== user_ID) {
