@@ -1,6 +1,5 @@
 import * as BABYLON from "babylonjs";
 import StaticAvatar from "../assets/Mail_Suit.glb";
-import { animPlayed } from "./Network";
 import { loadedAnimations } from "./Viewer";
 
 export const spawnLocalPlayer = (name, parent, scene) => {
@@ -42,7 +41,6 @@ function switchAnimation(skeleton, animIndex) {
     return skeleton.bones[idx];
   });
   cloneAnim.play(false);
-  animPlayed("testid", "FirstRoom", animIndex);
   skeleton["animPlaying"] = cloneAnim;
 
   cloneAnim.onAnimationGroupEndObservable.add(() => {

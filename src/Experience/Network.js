@@ -125,20 +125,7 @@ export const joinRoom = (camera, scene, avatarConfig) => {
       mesh.rotation = new BABYLON.Vector3(0, changeRot.y, 0);
     }
   });
-
-  //anim played
-  socket.on("emoteUsed", ({ userId, animIndex }) => {
-    const mesh = scene.getMeshByName(userId);
-    if (mesh) {
-      console.log(animIndex);
-    }
-  });
 };
-
-export const animPlayed = (uid, roomid, animIndex) => {
-  socket.emit("emote", { userId: uid, animIndex: animIndex, room_ID: roomid });
-};
-
 export const localUserLeave = () => {
   socket.emit("leaveroom");
 };
