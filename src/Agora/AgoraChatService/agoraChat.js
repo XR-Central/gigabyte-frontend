@@ -29,7 +29,7 @@ let options = {
 let client = null;
 
 export const joinChat = async () => {
-  options.uid = store.getState().UserReducer.userData.uid;
+  options.uid = store.getState().UserReducer.userData.UUID;
   await getchatToken(options.uid).then((result) => {
     options.token = result.token;
     options.APP_ID = result.app_id;

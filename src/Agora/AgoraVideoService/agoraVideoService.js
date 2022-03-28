@@ -26,7 +26,7 @@ let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 
 export const joinCall = async () => {
   container = document.getElementById("container");
-  uid = store.getState().UserReducer.userData.uid;
+  uid = store.getState().UserReducer.userData.UUID;
   CHANNEL = "hell";
   await getVideoToken(uid, CHANNEL).then((data) => {
     APP_ID = data.app_id;

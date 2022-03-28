@@ -1,8 +1,8 @@
-import Experience from "./Experience/Experience";
+import CustomRoutes from "./Routes/Routes";
 function App() {
   return (
     <>
-      <Experience />
+      <CustomRoutes />
     </>
   );
 }

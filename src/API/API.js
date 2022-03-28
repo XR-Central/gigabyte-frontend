@@ -42,3 +42,42 @@ export const getVideoToken = async (uid, channelName) => {
   const jsonResult = await result.json();
   return jsonResult;
 };
+
+export const sendOTP = async (number) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    number: number,
+  });
+
+  const result = await fetch(
+    "https://j0rb2hog58.execute-api.ap-south-1.amazonaws.com/default/SendOTP",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};
+
+export const authenticateOTP = async (number, OTP) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    number: number,
+    OTP: OTP,
+  });
+
+  const result = await fetch(
+    "https://j0rb2hog58.execute-api.ap-south-1.amazonaws.com/default/GIGABYTE_Authentication",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};
