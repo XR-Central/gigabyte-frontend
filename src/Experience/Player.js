@@ -14,7 +14,8 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       camera.lockedTarget = localPlayer;
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
-      localPlayer.position = new BABYLON.Vector3(-2, 5, 5);
+      localPlayer.position = new BABYLON.Vector3(-5, 6, 250);
+      localPlayer.rotation = new BABYLON.Vector3.Zero();
       let i = -1;
 
       if (loadedAnimations) {
@@ -147,10 +148,7 @@ const applyJerseyToLocalPlayer = (localPlayer, scene) => {
   jerseyMesh.actionManager = new BABYLON.ActionManager(scene);
   jerseyMesh.actionManager.registerAction(
     new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, (e) => {
-      console.log(e.meshUnderPointer);
-      console.log(localPlayer);
       let childMeshes = localPlayer.getChildMeshes();
-      console.log(childMeshes);
       for (let index = 0; index < childMeshes.length; index++) {
         const element = childMeshes[index];
         if (element.name === "Body_primitive1") {

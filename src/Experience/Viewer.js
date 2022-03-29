@@ -78,8 +78,8 @@ class Viewer extends Component<Props, {}> {
   setupCamera = () => {
     this.camera = new BABYLON.ArcRotateCamera(
       "Camera",
-      4.5,
-      1.201,
+      1.52,
+      1.204,
       5,
       BABYLON.Vector3.Zero(),
       this.scene
@@ -163,7 +163,6 @@ class Viewer extends Component<Props, {}> {
         cameraPosition: new BABYLON.Vector3(0, 3, 0),
         cameraRotation: new BABYLON.Vector3(0, Math.PI / 2, 0),
       });
-      console.log(this.assetContainer);
     });
   };
 
