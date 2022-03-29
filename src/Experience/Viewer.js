@@ -64,10 +64,11 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    // scene.debugLayer.show();
+    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
+        this.camera.radius = 5;
         inputController(this.camera);
         scene.render();
       }
@@ -75,13 +76,16 @@ class Viewer extends Component<Props, {}> {
   };
 
   setupCamera = () => {
-    this.camera = new BABYLON.FreeCamera(
+    this.camera = new BABYLON.ArcRotateCamera(
       "Camera",
-      new BABYLON.Vector3(-5, 10, 250),
+      4.5,
+      1.201,
+      5,
+      BABYLON.Vector3.Zero(),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
-    this.camera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
+    this.camera.checkCollisions = true;
     // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
     this.camera.fov = 1;
     this.camera.minZ = 0;
@@ -184,7 +188,8 @@ class Viewer extends Component<Props, {}> {
       Avatar,
       "",
       this.scene,
-      (loadedMeshes, undefined, skeleton, animationGroup) => {
+      (loadedMeshes, particleSystem, skeleton, animationGroup) => {
+        loadedMeshes[0].setEnabled(false);
         loadedAnimations = animationGroup;
       }
     );

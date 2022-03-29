@@ -5,16 +5,16 @@ import { loadedAnimations } from "./Viewer";
 var inputMap = {};
 export let localPlayer;
 
-export const spawnLocalPlayer = (name, parent, scene) => {
+export const spawnLocalPlayer = (name, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", StaticAvatar, "", scene, null).then(
     (loadedMesh) => {
       let secondSkeleton = loadedMesh.skeletons[0];
 
       localPlayer = loadedMesh.meshes[0];
-      localPlayer.parent = parent;
+      camera.lockedTarget = localPlayer;
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
-      localPlayer.position = new BABYLON.Vector3(-2, 0, 5);
+      localPlayer.position = new BABYLON.Vector3(-2, 5, 5);
       let i = -1;
 
       if (loadedAnimations) {
@@ -89,11 +89,11 @@ export const keyboardEvents = (scene) => {
 };
 
 export const inputController = (camera) => {
-  if (inputMap["s"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.03));
-  }
   if (inputMap["w"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.01));
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.1));
+  }
+  if (inputMap["s"]) {
+    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.1));
   }
   if (inputMap["a"]) {
     localPlayer.addRotation(0, -0.01, 0);
