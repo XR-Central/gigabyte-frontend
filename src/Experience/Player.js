@@ -89,8 +89,27 @@ export const keyboardEvents = (scene) => {
 };
 
 export const inputController = (camera) => {
+  var cameraForwardRayPosition = camera.getForwardRay().direction;
+  var cameraForwardRayPositionWithoutY = new BABYLON.Vector3(
+    -cameraForwardRayPosition.x,
+    0,
+    -cameraForwardRayPosition.z
+  );
   if (inputMap["w"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.1));
+    // localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.1));
+    localPlayer.lookAt(
+      localPlayer.position.add(cameraForwardRayPositionWithoutY),
+      0,
+      0,
+      0
+    );
+    localPlayer.moveWithCollisions(
+      new BABYLON.Vector3(
+        cameraForwardRayPosition.x * 0.1,
+        0,
+        cameraForwardRayPosition.z * 0.1
+      )
+    );
   }
   if (inputMap["s"]) {
     localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.1));
