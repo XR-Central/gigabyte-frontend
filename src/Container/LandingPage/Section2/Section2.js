@@ -8,7 +8,9 @@ function Section2() {
     <div className="root container">
       <header>What to Expect/Features</header>
       <div className="stats-container">
-        <img src={playerStats} />
+        <div className="img_Holder">
+          <img src={playerStats} />
+        </div>
         <div className="statsHolder">
           <div
             className={"data-container"}
