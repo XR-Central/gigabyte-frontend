@@ -1,0 +1,43 @@
+:root {
+  --outline_Color: #eb5a02;
+  --BG_Color: white;
+}
+
+.outlined-Btn {
+  background: transparent;
+}
+.filled-Btn {
+  background-color: var(--BG_Color);
+}
+
+.outlined-Btn:hover {
+  background-color: var(--BG_Color);
+}
+.filled-Btn:hover {
+  background-color: var(--outline_Color);
+  color: var(--BG_Color);
+  border-color: var(--BG_Color);
+}
+
+.BTN {
+  outline: 0;
+  border: 2px solid var(--outline_Color);
+  color: var(--outline_Color);
+  padding: 1em;
+  font-weight: bold;
+  width: 20%;
+  transition: 0.2s;
+}
+.BTN:hover {
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 1200px) {
+  [data-disableonmobile="true"] {
+    display: none;
+  }
+  .BTN {
+    width: 30%;
+    padding: 0.7em;
+  }
+}

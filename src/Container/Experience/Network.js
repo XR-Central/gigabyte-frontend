@@ -1,7 +1,7 @@
 import * as BABYLON from "babylonjs";
 import { io } from "socket.io-client";
 import "babylonjs-loaders";
-import { store } from "../redux/redux";
+import { store } from "../../redux/redux";
 
 const EndPoint = "http://localhost:5000/";
 

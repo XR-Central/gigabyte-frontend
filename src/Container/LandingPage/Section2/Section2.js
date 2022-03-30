@@ -1,0 +1,76 @@
+import React, { useState } from "react";
+import "./Section2.css";
+import playerStats from "../Assets/PlayerStats.png";
+
+function Section2() {
+  const [selected, setselected] = useState(0);
+  return (
+    <div className="root container">
+      <header>What to Expect/Features</header>
+      <div className="stats-container">
+        <img src={playerStats} />
+        <div className="statsHolder">
+          <div
+            className={"data-container"}
+            onClick={() => {
+              setselected(0);
+            }}
+          >
+            <h1>Experience layout</h1>
+
+            <h4 className={selected == 0 ? "increaseHeight" : "decreaseHeight"}>
+              A circle of panels highlighting different players lines the
+              stadium space. Visitors can get information on detailed player
+              stats and virtually try on official player jerseys for an added
+              unique experience.
+            </h4>
+          </div>
+          <div
+            className="data-container"
+            onClick={() => {
+              setselected(1);
+            }}
+          >
+            <h1>Fan Zone</h1>
+            <h4 className={selected == 1 ? "increaseHeight" : "decreaseHeight"}>
+              A circle of panels highlighting different players lines the
+              stadium space. Visitors can get information on detailed player
+              stats and virtually try on official player jerseys for an added
+              unique experience.
+            </h4>
+          </div>
+          <div
+            className="data-container"
+            onClick={() => {
+              setselected(2);
+            }}
+          >
+            <h1>Product experience Lounge</h1>
+            <h4 className={selected == 2 ? "increaseHeight" : "decreaseHeight"}>
+              A circle of panels highlighting different players lines the
+              stadium space. Visitors can get information on detailed player
+              stats and virtually try on official player jerseys for an added
+              unique experience.
+            </h4>
+          </div>
+          <div
+            className="data-container"
+            onClick={() => {
+              setselected(3);
+            }}
+          >
+            <h1>Chance to win a PC</h1>
+            <h4 className={selected == 3 ? "increaseHeight" : "decreaseHeight"}>
+              A circle of panels highlighting different players lines the
+              stadium space. Visitors can get information on detailed player
+              stats and virtually try on official player jerseys for an added
+              unique experience.
+            </h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Section2;

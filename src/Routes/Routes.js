@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Experience from "../Experience/Experience";
-import LandingPage from "../LandingPage/LandingPage";
+import Experience from "../Container/Experience/Experience";
+import LandingPage from "../Container/LandingPage/LandingPage";
 
 function CustomRoutes() {
   return (
