@@ -9,6 +9,7 @@ export const enableNavigation = (assetContainer) => {
   ) {
     const element = assetContainer.meshes[0]._children[index];
     if (element.name === "navmesh") {
+      element.checkCollisions = true;
       element.metadata.tag = "navigationFloor";
       element.enablePointerMoveEvents = true;
     } else if (element.name === "collider") {

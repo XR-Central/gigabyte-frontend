@@ -6,7 +6,7 @@ import Avatar from "../assets/2 in 1 animation.glb";
 import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
-import Stadium from "../assets/Stadium_Outer2.glb";
+import Stadium from "../assets/Stadium_Outer3.glb";
 import Lounge from "../assets/Gigabyte Experience Lounge_Baked.glb";
 import FanZone from "../assets/MeetGreet.glb";
 
@@ -68,7 +68,7 @@ class Viewer extends Component<Props, {}> {
 
     engine.runRenderLoop(() => {
       if (scene) {
-        this.camera.radius = 5;
+        // this.camera.radius = 5;
         inputController(this.camera);
         scene.render();
       }
@@ -89,6 +89,9 @@ class Viewer extends Component<Props, {}> {
     // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
     this.camera.fov = 1;
     this.camera.minZ = 0;
+
+    this.camera.upperRadiusLimit = 5;
+    this.camera.lowerRadiusLimit = 0;
 
     //Enable WASD keys for Free Camera
     // this.camera.keysUp.push(87); // "w"
