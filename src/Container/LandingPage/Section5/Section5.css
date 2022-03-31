@@ -1,0 +1,57 @@
+.section5_root {
+  height: 100vh;
+  width: inherit;
+  background-image: url(../Assets/PCBuildBG.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: space-around;
+}
+
+.img {
+  background-color: #ebebeb;
+  height: 500px;
+  width: 500px;
+}
+.section5_container_1 {
+  width: 40%;
+  height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2em;
+}
+.section5_container_2 {
+  width: 40%;
+  height: inherit;
+  color: #757575;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  margin-top: 2em;
+}
+.section5_container_2 header {
+  color: #eb5a02;
+  font-size: var(--fontSize_Heading_PC);
+  font-weight: bold;
+}
+.section5_container_2 text {
+  font-size: var(--stats-Content_PC);
+}
+.input_container {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.input_container textarea,
+.input_container input {
+  padding: 1em;
+  outline: 0;
+  border: 0;
+  background: transparent;
+  border: 2px solid #757575;
+  border-radius: 1em;
+  color: #757575;
+}
