@@ -20,13 +20,20 @@
   padding: 2em;
   scroll-behavior: smooth;
 }
-
+.section4_root .custom-BTN {
+  width: 284px;
+  background: transparent;
+  border-color: #eb5a02;
+  color: #eb5a02;
+}
+.section4_root .custom-BTN:hover {
+  background-color: white;
+}
 .brand_Container {
   display: flex;
   gap: 2em;
   padding: 4em;
 }
-
 .merch {
   width: 200px;
   height: 200px;
@@ -91,5 +98,8 @@
   }
   .merch_child {
     width: 80%;
+  }
+  .section4_root .custom-BTN {
+    width: 150px;
   }
 }

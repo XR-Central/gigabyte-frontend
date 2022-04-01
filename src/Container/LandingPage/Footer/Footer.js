@@ -19,11 +19,21 @@ function FooterComponent() {
             Haryana 122002 Phone Number 1800 XXXXX
           </text>
           <div className="logo_Container">
-            <img src={linkedinLogo} />
-            <img src={twitterLogo} />
-            <img src={dicordLogo} />
-            <img src={instaLogo} />
-            <img src={youtubeLogo} />
+            <a href="/">
+              <img src={linkedinLogo} />
+            </a>
+            <a href="/">
+              <img src={twitterLogo} />
+            </a>
+            <a href="/">
+              <img src={dicordLogo} />
+            </a>
+            <a href="/">
+              <img src={instaLogo} />
+            </a>
+            <a href="https://www.youtube.com">
+              <img src={youtubeLogo} />
+            </a>
           </div>
         </div>
         <div className="right_Container">
@@ -31,17 +41,17 @@ function FooterComponent() {
             <text style={{ fontWeight: "bold", fontSize: "1.2rem" }}>
               Resources
             </text>
-            <text>News and Insights</text>
-            <text>FAQs</text>
-            <text>Community</text>
+            <a href="/">News and Insights</a>
+            <a href="/">FAQs</a>
+            <a href="/">Community</a>
           </div>
           <div className="resource_container">
             <text style={{ fontWeight: "bold", fontSize: "1.2rem" }}>
               Company
             </text>
-            <text>About us</text>
-            <text>Contact us</text>
-            <text>Careers</text>
+            <a href="/">About us</a>
+            <a href="/">Contact us</a>
+            <a href="/">Careers</a>
           </div>
           <div className="resource_container" style={{ width: "350px" }}>
             <text style={{ fontWeight: "bold", fontSize: "1.2rem" }}>

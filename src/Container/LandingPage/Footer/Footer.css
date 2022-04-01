@@ -28,11 +28,8 @@
 }
 .logo_Container {
   display: flex;
-  justify-content: space-evenly;
+  justify-content: space-between;
   max-width: 248px;
-}
-.logo_Container > * + * {
-  margin-left: 1em;
 }
 .resource_container {
   display: flex;
@@ -70,6 +67,35 @@
 .subscribe_container button:hover {
   cursor: pointer;
 }
-.resource_container text:hover {
+
+.resource_container a {
+  text-decoration: none;
+  color: white;
+}
+
+.resource_container a:hover {
   cursor: pointer;
+}
+
+@media only screen and (max-width: 1200px) {
+  .root_Container {
+    flex-direction: column;
+    align-items: center;
+    padding: 2em;
+    gap: 2em;
+  }
+  .left_Container {
+    width: 100%;
+    justify-content: center;
+  }
+  .right_Container {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2em;
+  }
+
+  .resource_container {
+    gap: 0.5em;
+  }
 }

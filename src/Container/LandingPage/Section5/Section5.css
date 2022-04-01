@@ -1,7 +1,7 @@
 .section5_root {
   height: 100vh;
   width: inherit;
-  background-image: url(../Assets/PCBuildBG.png);
+  background-image: url(../../assets/PCBuildBG.png);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -54,4 +54,16 @@
   border: 2px solid #757575;
   border-radius: 1em;
   color: #757575;
+}
+.input_container .custom-btn {
+  width: 100%;
+  background-color: #eb5a02;
+  color: white;
+  border-color: #eb5a02;
+}
+
+.input_container .custom-btn:hover {
+  background-color: white;
+  border-color: #eb5a02;
+  color: #eb5a02;
 }

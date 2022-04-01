@@ -1,6 +1,5 @@
 import React from "react";
 import "./Section5.css";
-import Button from "../../../Components/Button/Button";
 
 function Section5() {
   return (
@@ -22,16 +21,7 @@ function Section5() {
           <input placeholder="Your Email Address" type={"text"}></input>
           <input placeholder="Select subject" type={"text"}></input>
           <textarea rows={5} placeholder="Message"></textarea>
-          <Button
-            btnText={"Send Message"}
-            style={{
-              width: "100%",
-              borderRadius: "1em",
-              backgroundColor: "#EB5A02",
-              color: "white",
-            }}
-            type="filled"
-          ></Button>
+          <button className="filled-Btn BTN custom-btn">Send Message</button>
         </div>
       </div>
     </div>

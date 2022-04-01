@@ -1,5 +1,4 @@
 import React from "react";
-import Button from "../../../Components/Button/Button";
 import "./Section4.css";
 import leftArrow from "../Assets/leftArrow.png";
 import rightArrow from "../Assets/rightArrow.png";
@@ -42,7 +41,7 @@ function Section4() {
           <img src={rightArrow} />
         </button>
       </div>
-      <Button btnText={"Visit Shop"} type="outlined" />
+      <button className="BTN outlined-Btn custom-BTN">Go To Shop</button>
       <header>Brand Partners</header>
       <div className="brand_Container">
         <div className="partner"></div>

@@ -1,8 +1,9 @@
 import React from "react";
-import Button from "../../../Components/Button/Button";
+import { useNavigate } from "react-router-dom";
 import "./Section1.css";
 
 function Section1() {
+  const navigate = useNavigate();
   return (
     <>
       <div className="section1-container">
@@ -12,11 +13,14 @@ function Section1() {
           <div>X</div>
           <div>Gigabyte Experience</div>
         </h1>
-        <Button
-          btnText={"Lets Begin"}
-          type={"filled"}
-          disableonMobile={false}
-        />
+        <button
+          className="BTN"
+          onClick={() => {
+            navigate("/login");
+          }}
+        >
+          Lets Begin
+        </button>
       </div>
     </>
   );
