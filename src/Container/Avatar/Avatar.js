@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Circle from "react-color/lib/components/circle/Circle";
 import "./Avatar.css";
 
@@ -10,58 +10,224 @@ import Trousers from "./assets/Trousers.png";
 import Tshirt from "./assets/Tshirt.png";
 import rightBTN from "./assets/rightBTN.png";
 import lefttBTN from "./assets/leftBTN.png";
-import Body from "./assets/Body.png";
+import AvatarCustomiser from "../Experience/AvatarCustomiser";
+import { store } from "../../redux/redux";
+import { AVATAR_DATA } from "../../redux/actions/avatarAction";
 
+let indexes = {
+  Gender: 0,
+  Beard: 0,
+  Glasses: 0,
+  Hair: 0,
+  Tshirt: 0,
+  Trousers: 0,
+};
+
+const setindexes = (data) => {
+  indexes = { ...indexes, ...data };
+};
+const resetIndexes = () => {
+  indexes = {
+    Gender: 0,
+    Beard: 0,
+    Glasses: 0,
+    Hair: 0,
+    Tshirt: 0,
+    Trousers: 0,
+  };
+};
 export default function Avatar() {
-  return (
-    <div className="Avatar_container">
-      <div className="Avatar_Box">
-        <div className="customiser">
-          <header>UserName</header>
-          <div className="Render_Container">
-            <div style={{ display: "flex" }}>
-              <button className="change_btn">
-                <img src={lefttBTN} />
-              </button>
-            </div>
+  const [data, setdata] = useState();
+  const [selectedProperty, setselectedProperty] = useState("");
+  useEffect(() => {
+    fetch("/avatarData.json", {})
+      .then((res) => res.json())
+      .then((data) => {
+        setdata(data);
+      });
+  }, []);
 
-            <div id="model_Render">
-              <img style={{ margin: "auto" }} src={Body} />
+  const onNext_Click = () => {
+    let index = indexes[selectedProperty];
+    if (selectedProperty == "Gender") {
+      resetIndexes();
+      if (index < Object.keys(data[selectedProperty]).length - 1) {
+        index++;
+      } else {
+        index = 0;
+      }
+      setindexes({ ...indexes, [selectedProperty]: index });
+    } else {
+      if (
+        selectedProperty in
+        data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]]
+      ) {
+        const arr =
+          data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]][
+            selectedProperty
+          ];
+        if (index < arr.length - 1) {
+          index++;
+        } else {
+          index = 0;
+        }
+        setindexes({ ...indexes, [selectedProperty]: index });
+      }
+    }
+    console.log(indexes);
+  };
+  const onPrev_Click = () => {
+    let index = indexes[selectedProperty];
+    if (selectedProperty == "Gender") {
+      resetIndexes();
+      if (index > 0) {
+        index--;
+      } else {
+        index = Object.keys(data[selectedProperty]).length - 1;
+      }
+      setindexes({ ...indexes, [selectedProperty]: index });
+    } else {
+      if (
+        selectedProperty in
+        data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]]
+      ) {
+        const arr =
+          data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]][
+            selectedProperty
+          ];
+        if (index > 0) {
+          index--;
+        } else {
+          index = arr.length - 1;
+        }
+        setindexes({ ...indexes, [selectedProperty]: index });
+      }
+    }
+    console.log(indexes);
+  };
+  return (
+    <>
+      <div className="Avatar_container">
+        <div className="Avatar_Box">
+          <div className="customiser">
+            <header>UserName</header>
+            <div className="Render_Container">
+              <div style={{ display: "flex" }}>
+                <button className="change_btn" onClick={onPrev_Click}>
+                  <img src={lefttBTN} />
+                </button>
+              </div>
+              <AvatarCustomiser />
+              <div style={{ display: "flex" }}>
+                <button className="change_btn" onClick={onNext_Click}>
+                  <img src={rightBTN} />
+                </button>
+              </div>
             </div>
-            <div style={{ display: "flex" }}>
-              <button className="change_btn">
-                <img src={rightBTN} />
+            <Circle className="color-picker" />
+            <div className="property_Holder">
+              <button
+                onClick={() => {
+                  setselectedProperty("Gender");
+                }}
+              >
+                <img
+                  style={{
+                    outline:
+                      selectedProperty == "Gender"
+                        ? "2px solid #eb5a02"
+                        : "none",
+                  }}
+                  src={Gender}
+                />
+              </button>
+              <button
+                onClick={() => {
+                  setselectedProperty("Glasses");
+                }}
+              >
+                <img
+                  style={{
+                    outline:
+                      selectedProperty == "Glasses"
+                        ? "2px solid #eb5a02"
+                        : "none",
+                  }}
+                  src={Glasses}
+                />
+              </button>
+              <button
+                onClick={() => {
+                  setselectedProperty("Hair");
+                }}
+              >
+                <img
+                  style={{
+                    outline:
+                      selectedProperty == "Hair" ? "2px solid #eb5a02" : "none",
+                  }}
+                  src={Hair}
+                />
+              </button>
+              <button
+                onClick={() => {
+                  setselectedProperty("Beard");
+                }}
+              >
+                <img
+                  style={{
+                    outline:
+                      selectedProperty == "Beard"
+                        ? "2px solid #eb5a02"
+                        : "none",
+                  }}
+                  src={Moustache}
+                />
+              </button>
+              <button
+                onClick={() => {
+                  setselectedProperty("Tshirt");
+                }}
+              >
+                <img
+                  style={{
+                    outline:
+                      selectedProperty == "Tshirt"
+                        ? "2px solid #eb5a02"
+                        : "none",
+                  }}
+                  src={Tshirt}
+                />
+              </button>
+              <button
+                onClick={() => {
+                  setselectedProperty("Trousers");
+                }}
+              >
+                <img
+                  style={{
+                    outline:
+                      selectedProperty == "Trousers"
+                        ? "2px solid #eb5a02"
+                        : "none",
+                  }}
+                  src={Trousers}
+                />
               </button>
             </div>
+            <button
+              className="BTN customiser-btn"
+              onClick={() => {
+                console.log(indexes);
+                store.dispatch(AVATAR_DATA({ ...indexes }));
+              }}
+            >
+              Proceed
+            </button>
+            <img className="bottom_logo" />
           </div>
-          <Circle
-            colors={["black", "red", "#ff00ff"]}
-            className="color-picker"
-          />
-          <div className="property_Holder">
-            <button>
-              <img src={Gender} />
-            </button>
-            <button>
-              <img src={Glasses} />
-            </button>
-            <button>
-              <img src={Hair} />
-            </button>
-            <button>
-              <img src={Moustache} />
-            </button>
-            <button>
-              <img src={Tshirt} />
-            </button>
-            <button>
-              <img src={Trousers} />
-            </button>
-          </div>
-          <button className="BTN customiser-btn">Proceed</button>
-          <img className="bottom_logo" />
         </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -60,6 +60,7 @@
   }
   .bottom_logo {
     content: url(../LandingPage/Assets/blackLogo.png);
+    position: static;
   }
   .login_data_container {
     padding: 1em;

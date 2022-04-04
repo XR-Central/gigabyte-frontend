@@ -8,6 +8,7 @@ export type SceneProps = {
   adaptToDeviceRatio?: boolean,
   // eslint-disable-next-line react/require-default-props
   onSceneMount?: (args: SceneEventArgs) => void,
+  id?: any,
 };
 
 export default class BabylonScene extends Component<
@@ -57,10 +58,6 @@ export default class BabylonScene extends Component<
   };
 
   render() {
-    return (
-      <div>
-        <canvas id="studio" ref={this.onCanvasLoaded} />
-      </div>
-    );
+    return <canvas id={this.props.id} ref={this.onCanvasLoaded} />;
   }
 }

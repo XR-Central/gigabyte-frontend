@@ -1,0 +1,14 @@
+{
+  "Gender": {
+    "Male": {
+      "Beard": [
+        { "Name": "Beard1", "Path": "/Assets/Beard.glb" },
+        { "Name": "Beard2", "Path": "/Assets/Beard.glb" },
+        { "Name": "Beard3", "Path": "/Assets/Beard.glb" }
+      ],
+      "Glasses": [{ "Name": "Specs1", "Path": "/Assets/Specs.glb" }],
+      "Hair": [{ "Name": "Hair1", "Path": "/Assets/Hair.glb" }]
+    },
+    "Female": {}
+  }
+}

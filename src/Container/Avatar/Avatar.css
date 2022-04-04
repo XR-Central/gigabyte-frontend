@@ -64,9 +64,14 @@
   border: 0;
   cursor: pointer;
   background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .property_Holder button img {
   width: 90%;
+  object-fit: cover;
+  border-radius: 100%;
 }
 .customiser-btn {
   background-color: #eb5a02;
@@ -82,10 +87,13 @@
     background: none;
   }
   .Avatar_Box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
     height: inherit;
-    text-align: center;
-    padding-block: 0em;
-    padding-inline: 2em;
+    padding: 0;
+    width: 100%;
   }
   .property_Holder {
     display: grid;
@@ -97,9 +105,11 @@
   .Render_Container {
     width: 100%;
     justify-content: center;
+    gap: 0.3em;
   }
   #model_Render {
-    width: auto;
+    width: 250px;
+    height: 300px;
   }
   .customiser {
     margin-top: 1em;

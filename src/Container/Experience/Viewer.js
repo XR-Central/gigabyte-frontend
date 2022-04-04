@@ -187,7 +187,7 @@ class Viewer extends Component<Props, {}> {
   render() {
     return (
       <>
-        <BabylonScene onSceneMount={this.onSceneMount} />
+        <BabylonScene id="studio" onSceneMount={this.onSceneMount} />
       </>
     );
   }
