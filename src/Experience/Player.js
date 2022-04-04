@@ -16,6 +16,13 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer.name = name;
       localPlayer.position = new BABYLON.Vector3(-5, 6, 250);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
+      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("collider");
+      colliderMesh.checkCollisions = true;
+      colliderMesh.isVisible = false;
+      colliderMesh.position = new BABYLON.Vector3(-5, 7.3, 250);
+      colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
+      colliderMesh.addChild(localPlayer);
+
       let i = -1;
 
       scene.getAnimationGroupByName("idle").play(true);
@@ -99,19 +106,21 @@ export const inputController = (camera, scene) => {
     -cameraForwardRayPosition.z
   );
   if (inputMap["w"]) {
-    localPlayer.lookAt(
-      localPlayer.position.add(cameraForwardRayPositionWithoutY),
+    localPlayer.parent.lookAt(
+      localPlayer.parent.position.add(cameraForwardRayPositionWithoutY),
       0,
       0,
       0
     );
+    // localPlayer.parent.position = localPlayer.parent.position.add(
+    //   new BABYLON.Vector3(
+    //     cameraForwardRayPosition.x * 0.1,
+    //     0,
+    //     cameraForwardRayPosition.z * 0.1
+    //   )
+    // );
 
-    var forward = new BABYLON.Vector3(
-      parseFloat(Math.sin(parseFloat(localPlayer.rotation.y))) / 2,
-      0.5,
-      parseFloat(Math.cos(parseFloat(localPlayer.rotation.y))) / 2
-    );
-    localPlayer.moveWithCollisions(
+    localPlayer.parent.moveWithCollisions(
       new BABYLON.Vector3(
         cameraForwardRayPosition.x * 0.1,
         0,
@@ -122,14 +131,16 @@ export const inputController = (camera, scene) => {
     runningAnim.play(false);
   }
   if (inputMap["s"]) {
-    localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.1));
+    localPlayer.parent.moveWithCollisions(
+      localPlayer.forward.scaleInPlace(-0.1)
+    );
   }
-  if (inputMap["a"]) {
-    localPlayer.addRotation(0, -0.01, 0);
-  }
-  if (inputMap["d"]) {
-    localPlayer.addRotation(0, 0.01, 0);
-  }
+  // if (inputMap["a"]) {
+  //   localPlayer.addRotation(0, -0.01, 0);
+  // }
+  // if (inputMap["d"]) {
+  //   localPlayer.addRotation(0, 0.01, 0);
+  // }
 };
 
 function switchAnimation(skeleton, animIndex) {
