@@ -28,38 +28,12 @@
   padding: 3em;
   color: #8c8c8c;
   gap: 2em;
+  width: 100%;
 }
 .login_data_container header {
   font-weight: bold;
   font-size: 1.5rem;
   color: black;
-}
-
-.input_Holder {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-.input_Holder div {
-  border: 1px solid #cacad1;
-  border-top-left-radius: 1em;
-  border-bottom-left-radius: 1em;
-  height: inherit;
-  padding: 1em;
-}
-.input_Holder input {
-  border-right: 1px solid #cacad1;
-  border-top: 1px solid #cacad1;
-  border-bottom: 1px solid #cacad1;
-  border-left: 0;
-  border-top-right-radius: 1em;
-  border-bottom-right-radius: 1em;
-  width: 100%;
-  color: grey;
-  font-weight: 500;
-  font-size: 1em;
-  text-align: center;
-  letter-spacing: 0.5em;
 }
 
 .bottom_logo {
@@ -79,29 +53,6 @@
   color: #eb5a02;
 }
 
-.otp_input {
-  display: flex;
-  gap: 1em;
-}
-.otp_input input {
-  height: 48px;
-  width: 46.52px;
-  border: 2px solid #cacad1;
-  border-radius: 0.5em;
-  text-decoration: underline;
-  color: grey;
-  text-align: center;
-  font-size: large;
-}
-
-.ResendOTP {
-  color: #eb5a02;
-  font-weight: 500;
-}
-.ResendOTP:hover {
-  cursor: pointer;
-}
-
 @media only screen and (max-width: 1200px) {
   .login_Box {
     width: 100%;
@@ -109,13 +60,6 @@
   }
   .bottom_logo {
     content: url(../LandingPage/Assets/blackLogo.png);
-  }
-  .otp_input {
-    gap: 0.5em;
-  }
-  .otp_input input {
-    height: 48px;
-    width: 40px;
   }
   .login_data_container {
     padding: 1em;

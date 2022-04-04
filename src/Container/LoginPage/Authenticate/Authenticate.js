@@ -1,4 +1,5 @@
 import React from "react";
+import "./Authenticate.css";
 
 function Authenticate({ number }) {
   return (

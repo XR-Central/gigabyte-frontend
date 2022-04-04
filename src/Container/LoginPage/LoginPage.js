@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import Authenticate from "./Authenticate";
-import Login from "./Login";
+import Authenticate from "./Authenticate/Authenticate";
+import Login from "./Login/Login";
 import "./LoginPage.css";
+import UserDetails from "./UserDetails/UserDetails";
 
 function LoginPage() {
   const [otpsent, setotpresent] = useState(false);
@@ -18,8 +19,9 @@ function LoginPage() {
               <Authenticate number={number} />
             </>
           )}
-          <img className="bottom_logo" />
+          {/* <UserDetails /> */}
         </div>
+        <img className="bottom_logo" />
       </div>
     </div>
   );
