@@ -19,9 +19,9 @@ function LoginPage() {
               <Authenticate number={number} />
             </>
           )}
+          <img className="bottom_logo" />
           {/* <UserDetails /> */}
         </div>
-        <img className="bottom_logo" />
       </div>
     </div>
   );
