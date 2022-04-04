@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Avatar from "../assets/2 in 1 animation.glb";
+import Avatar from "../assets/Male_Avatar_Rig.glb";
 import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
@@ -49,7 +49,7 @@ class Viewer extends Component<Props, {}> {
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
-    this.extractAnimations();
+    // this.extractAnimations();
     engine.hideLoadingUI();
 
     document.addEventListener("keypress", (e) => {
@@ -69,7 +69,7 @@ class Viewer extends Component<Props, {}> {
     engine.runRenderLoop(() => {
       if (scene) {
         // this.camera.radius = 5;
-        inputController(this.camera);
+        inputController(this.camera, scene);
         scene.render();
       }
     });

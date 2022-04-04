@@ -1,5 +1,5 @@
 import * as BABYLON from "babylonjs";
-import StaticAvatar from "../assets/02.glb";
+import StaticAvatar from "../assets/untitled.glb";
 import { loadedAnimations } from "./Viewer";
 
 var inputMap = {};
@@ -18,15 +18,17 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer.rotation = new BABYLON.Vector3.Zero();
       let i = -1;
 
+      scene.getAnimationGroupByName("idle").play(true);
+
       if (loadedAnimations) {
         const idleAnim = scene
-          .getAnimationGroupByName("Idle Animation")
+          .getAnimationGroupByName("idle")
           .clone("localPlayerIdleAnim", (target) => {
             let idx = secondSkeleton.getBoneIndexByName(target.name);
             return secondSkeleton.bones[idx];
           });
         const runningAnim = scene
-          .getAnimationGroupByName("Running")
+          .getAnimationGroupByName("running")
           .clone("localPlayerRunningAnim", (target) => {
             let idx = secondSkeleton.getBoneIndexByName(target.name);
             return secondSkeleton.bones[idx];
@@ -89,7 +91,7 @@ export const keyboardEvents = (scene) => {
   );
 };
 
-export const inputController = (camera) => {
+export const inputController = (camera, scene) => {
   var cameraForwardRayPosition = camera.getForwardRay().direction;
   var cameraForwardRayPositionWithoutY = new BABYLON.Vector3(
     -cameraForwardRayPosition.x,
@@ -97,12 +99,17 @@ export const inputController = (camera) => {
     -cameraForwardRayPosition.z
   );
   if (inputMap["w"]) {
-    // localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(0.1));
     localPlayer.lookAt(
       localPlayer.position.add(cameraForwardRayPositionWithoutY),
       0,
       0,
       0
+    );
+
+    var forward = new BABYLON.Vector3(
+      parseFloat(Math.sin(parseFloat(localPlayer.rotation.y))) / 2,
+      0.5,
+      parseFloat(Math.cos(parseFloat(localPlayer.rotation.y))) / 2
     );
     localPlayer.moveWithCollisions(
       new BABYLON.Vector3(
@@ -111,6 +118,8 @@ export const inputController = (camera) => {
         cameraForwardRayPosition.z * 0.1
       )
     );
+    const runningAnim = scene.getAnimationGroupByName("running");
+    runningAnim.play(false);
   }
   if (inputMap["s"]) {
     localPlayer.moveWithCollisions(localPlayer.forward.scaleInPlace(-0.1));
