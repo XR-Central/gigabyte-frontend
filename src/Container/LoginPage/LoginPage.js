@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Authenticate from "./Authenticate/Authenticate";
 import Login from "./Login/Login";
 import "./LoginPage.css";
-import UserDetails from "./UserDetails/UserDetails";
 
 function LoginPage() {
   const [otpsent, setotpresent] = useState(false);
