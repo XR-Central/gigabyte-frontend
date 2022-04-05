@@ -5,9 +5,9 @@ import "babylonjs-loaders";
 import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
-import Stadium from "../assets/Stadium_Outer3.glb";
-import Lounge from "../assets/Gigabyte Experience Lounge_Baked.glb";
-import FanZone from "../assets/MeetGreet.glb";
+import Stadium from "../../assets/Stadium_Outer3.glb";
+import Lounge from "../../assets/Gigabyte Experience Lounge_Baked.glb";
+import FanZone from "../../assets/MeetGreet.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
