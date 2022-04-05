@@ -89,6 +89,7 @@ class Viewer extends Component<Props, {}> {
 
     this.camera.upperRadiusLimit = 5;
     this.camera.lowerRadiusLimit = 0;
+    // this.scene.enablePhysics(null, new BABYLON.CannonJSPlugin());
 
     //Enable WASD keys for Free Camera
     // this.camera.keysUp.push(87); // "w"

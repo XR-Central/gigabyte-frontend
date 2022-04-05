@@ -4,7 +4,7 @@ import Avatar from "../assets/animatedModel1.glb";
 
 import { loadedAnimations } from "./Viewer";
 
-import * as CANNON from "cannon";
+// import * as CANNON from "cannon";
 
 var inputMap = {};
 export let localPlayer;
@@ -31,6 +31,14 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       colliderMesh.position = new BABYLON.Vector3(-5, 8.4, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
+      // colliderMesh.physicsImpostor = new BABYLON.PhysicsImpostor(
+      //   colliderMesh,
+      //   BABYLON.PhysicsImpostor.BoxImpostor,
+      //   { mass: 1, restitution: 0.9 },
+      //   scene
+      // );
+
+      console.log(colliderMesh);
 
       // window.CANNON = CANNON;
       // scene.enablePhysics();
