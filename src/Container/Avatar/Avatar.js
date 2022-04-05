@@ -13,6 +13,7 @@ import lefttBTN from "./assets/leftBTN.png";
 import AvatarCustomiser from "../Experience/AvatarCustomiser";
 import { store } from "../../redux/redux";
 import { AVATAR_DATA } from "../../redux/actions/avatarAction";
+import { useNavigate } from "react-router-dom";
 
 let indexes = {
   Gender: 0,
@@ -39,6 +40,7 @@ const resetIndexes = () => {
 export default function Avatar() {
   const [data, setdata] = useState();
   const [selectedProperty, setselectedProperty] = useState("");
+  const navigate = useNavigate();
   useEffect(() => {
     fetch("/avatarData.json", {})
       .then((res) => res.json())
@@ -218,8 +220,8 @@ export default function Avatar() {
             <button
               className="BTN customiser-btn"
               onClick={() => {
-                console.log(indexes);
                 store.dispatch(AVATAR_DATA({ ...indexes }));
+                navigate("/experience");
               }}
             >
               Proceed

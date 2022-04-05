@@ -27,6 +27,7 @@ let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 export const joinCall = async () => {
   container = document.getElementById("container");
   uid = store.getState().UserReducer.userData.UUID;
+  options.CHANNEL = store.getState().UserReducer.userData.Room_Id;
   CHANNEL = "hell";
   await getVideoToken(uid, CHANNEL).then((data) => {
     APP_ID = data.app_id;
@@ -57,61 +58,61 @@ const registerListeners = () => {
 };
 
 const initialiseAudio = async () => {
-  await AgoraRTC.createMicrophoneAudioTrack({ AEC: true, ANS: true })
-    .then(async (e) => {
-      localTracks.audioTrack = e;
-      store.dispatch(
-        UPDATE_LOCAL_AGORA_DATA({
-          audioMuted: false,
-          audioTrack: e,
-          MicPermission: true,
-        })
-      );
-      client.publish(e).then(async () => {
-        await toggleAudio();
-      });
-    })
-    .catch((e) => {
-      store.dispatch(
-        UPDATE_LOCAL_AGORA_DATA({
-          audioMuted: true,
-          audioTrack: undefined,
-          MicPermission: false,
-        })
-      );
+  try {
+    localTracks.audioTrack = await AgoraRTC.createMicrophoneAudioTrack({
+      AEC: true,
+      ANS: true,
     });
+    store.dispatch(
+      UPDATE_LOCAL_AGORA_DATA({
+        audioMuted: false,
+        audioTrack: localTracks.audioTrack,
+        MicPermission: true,
+      })
+    );
+    client.publish(localTracks.audioTrack).then(async () => {
+      await toggleAudio();
+    });
+  } catch {
+    store.dispatch(
+      UPDATE_LOCAL_AGORA_DATA({
+        audioMuted: true,
+        audioTrack: undefined,
+        MicPermission: false,
+      })
+    );
+  }
 };
 
 const initialiseVideo = async () => {
-  await AgoraRTC.createCameraVideoTrack()
-    .then(async (e) => {
-      e.play(document.getElementById("video"));
-      localTracks.videoTrack = e;
-      store.dispatch(
-        UPDATE_LOCAL_AGORA_DATA({
-          videoMuted: false,
-          videoTrack: e,
-          CamPermission: true,
-        })
-      );
-      client.publish(e).then(async () => {
-        await localTracks.videoTrack.setEnabled(false);
-        store.dispatch(
-          UPDATE_LOCAL_AGORA_DATA({
-            videoMuted: true,
-          })
-        );
-      });
-    })
-    .catch((e) => {
+  try {
+    localTracks.videoTrack = await AgoraRTC.createCameraVideoTrack();
+    localTracks.videoTrack.play(document.getElementById("video"));
+    store.dispatch(
+      UPDATE_LOCAL_AGORA_DATA({
+        videoMuted: false,
+        videoTrack: localTracks.videoTrack,
+        CamPermission: true,
+      })
+    );
+    client.publish(localTracks.videoTrack).then(async () => {
+      await localTracks.videoTrack.setEnabled(false);
       store.dispatch(
         UPDATE_LOCAL_AGORA_DATA({
           videoMuted: true,
-          videoTrack: undefined,
-          CamPermission: false,
         })
       );
     });
+  } catch (e) {
+    console.log(e);
+    store.dispatch(
+      UPDATE_LOCAL_AGORA_DATA({
+        videoMuted: true,
+        videoTrack: undefined,
+        CamPermission: false,
+      })
+    );
+  }
 };
 
 const handleUserjoined = async (user, mediatype) => {

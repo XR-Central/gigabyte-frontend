@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
+import { sendOTP } from "../../../API/API";
 import "./Login.css";
 
-function Login({ setnumber, setotpresent }) {
+function Login({ setnumber, setotpresent, number }) {
+  const [error, seterror] = useState("");
   return (
     <>
       <header>Enter your mobile number</header>
@@ -22,10 +24,18 @@ function Login({ setnumber, setotpresent }) {
           }}
         />
       </div>
+      {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
         className="BTN custom-btn"
         onClick={() => {
-          setotpresent(true);
+          sendOTP("+91" + number).then((e) => {
+            if (e.responseCode == "OTP_SUCCESS_01") {
+              alert(e.message);
+              setotpresent(true);
+            } else {
+              seterror(e.message);
+            }
+          });
         }}
       >
         Send OTP
