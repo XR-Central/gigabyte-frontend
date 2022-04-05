@@ -11,7 +11,6 @@ import FanZone from "../../assets/MeetGreet.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
-import { SceneLoader } from "babylonjs";
 
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
@@ -45,7 +44,6 @@ class Viewer extends Component<Props, {}> {
     this.canvas = canvas;
     this.engine = engine;
     this.scene = scene;
-
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
@@ -63,7 +61,7 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    scene.debugLayer.show();
+    // scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {

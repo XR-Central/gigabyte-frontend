@@ -12,6 +12,7 @@ export const enableNavigation = (assetContainer) => {
       element.checkCollisions = true;
       element.metadata.tag = "navigationFloor";
       element.enablePointerMoveEvents = true;
+      element.isVisible = false;
     } else if (element.name === "collider") {
       element.checkCollisions = true;
       element.isPickable = false;

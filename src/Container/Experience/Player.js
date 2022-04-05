@@ -1,7 +1,10 @@
 import * as BABYLON from "babylonjs";
+import { store } from "../../redux/redux";
 import Avatar from "../assets/animatedModel1.glb";
 
 import { loadedAnimations } from "./Viewer";
+
+import * as CANNON from "cannon";
 
 var inputMap = {};
 export let localPlayer;
@@ -9,9 +12,13 @@ export let localPlayer;
 export const spawnLocalPlayer = (name, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
+      //set config
+      const avatarConfig = store.getState().AvatarReducer;
+
       let secondSkeleton = loadedMesh.skeletons[0];
 
       localPlayer = loadedMesh.meshes[0];
+      setCharacter(localPlayer, avatarConfig);
 
       camera.lockedTarget = localPlayer;
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
@@ -21,10 +28,29 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("collider");
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
-      colliderMesh.position = new BABYLON.Vector3(-5, 7.4, 250);
+      colliderMesh.position = new BABYLON.Vector3(-5, 8.4, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
 
+      // window.CANNON = CANNON;
+      // scene.enablePhysics();
+
+      // // const physicsEngine = scene.getPhysicsEngine();
+      // colliderMesh.physicsImpostor = new BABYLON.PhysicsImpostor(
+      //   colliderMesh,
+      //   BABYLON.PhysicsImpostor.CylinderImpostor,
+      //   { mass: 1, friction: 0, restitution: 0.3 },
+      //   scene
+      // );
+      // const navMesh = scene.getMeshByName("navmesh");
+      // navMesh.physicsImpostor = new BABYLON.PhysicsImpostor(
+      //   navMesh,
+      //   BABYLON.PhysicsImpostor.BoxImpostor,
+      //   { mass: 0, friction: 0, restitution: 0.7 },
+      //   scene
+      // );
+
+      scene.getMaterialByName("transparentMat").alpha = 0;
       let i = -1;
 
       scene.getAnimationGroupByName("idle").play(true);
@@ -98,6 +124,51 @@ export const keyboardEvents = (scene) => {
       }
     )
   );
+};
+
+const setCharacter = (rootMesh, avatarConfig) => {
+  console.log(rootMesh);
+  const meshes = rootMesh._children[0].getChildren();
+  meshes.forEach((ch_mesh) => {
+    switch (ch_mesh.name.split("_")[0]) {
+      case "Hair":
+        ch_mesh.setEnabled(false);
+        if (ch_mesh.name.split("_")[1] == avatarConfig.Hair) {
+          console.log("hello");
+          ch_mesh.setEnabled(true);
+        }
+        break;
+      case "Top":
+        ch_mesh.setEnabled(false);
+        if (ch_mesh.name.split("_")[1] == avatarConfig.Top) {
+          ch_mesh.setEnabled(true);
+        }
+        break;
+      case "Bottom":
+        ch_mesh.setEnabled(false);
+        if (ch_mesh.name.split("_")[1] == avatarConfig.Bottom) {
+          ch_mesh.setEnabled(true);
+        }
+        break;
+      case "Eyeglass":
+        ch_mesh.setEnabled(false);
+        if (ch_mesh.name.split("_")[1] == avatarConfig.Eyeglass) {
+          ch_mesh.setEnabled(true);
+        }
+        break;
+      case "Beard":
+        ch_mesh.setEnabled(false);
+        if (ch_mesh.name.split("_")[1] == avatarConfig.Beard) {
+          ch_mesh.setEnabled(true);
+        }
+        break;
+
+      case "body":
+        ch_mesh.material.albedoColor = BABYLON.Color3.FromHexString(
+          avatarConfig.skinColor
+        );
+    }
+  });
 };
 
 export const inputController = (camera, scene) => {
