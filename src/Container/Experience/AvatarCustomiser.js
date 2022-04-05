@@ -5,7 +5,7 @@ import "babylonjs-loaders";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 import { SceneLoader } from "babylonjs";
-import BaseModel from "../assets/BaseModel.glb";
+import BaseModel from "../assets/animatedModel1.glb";
 
 type Props = {};
 
@@ -19,6 +19,7 @@ class AvatarCustomiser extends Component<Props, {}> {
     this.camera = "";
     this.light = "";
     this.state = {};
+    this.animationGroups = [];
     this.SelectedBeard = "";
     this.SelectedSpecs = "";
     this.SelectedHair = "";
@@ -58,14 +59,36 @@ class AvatarCustomiser extends Component<Props, {}> {
       this.scene
     );
     light.intensity = 0.7;
+    this.scene.clearColor = BABYLON.Color3.White();
   };
 
   loadModel = () => {
-    SceneLoader.ImportMesh("", BaseModel, "", this.scene, (mesh) => {
-      mesh[0].position = new BABYLON.Vector3(-5, -2, 0);
-      mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
-      this.Holder = mesh[0];
-    });
+    SceneLoader.ImportMesh(
+      "",
+      BaseModel,
+      "",
+      this.scene,
+      (mesh, particleSystems, skeleton, animationGroups) => {
+        this.scene.debugLayer.show();
+        mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
+        mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
+        mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
+        this.animationGroups = animationGroups;
+        mesh[0].animations.push(...this.animationGroups);
+        mesh[0].animations[3].play(true);
+        console.log(mesh);
+        const shadow = BABYLON.MeshBuilder.CreateDisc(
+          "shadow",
+          { radius: 7 },
+          this.scene
+        );
+        shadow.parent = mesh[0];
+        shadow.rotation = new BABYLON.Vector3(Math.PI / 2, Math.PI, 0);
+        const shadowMat = new BABYLON.StandardMaterial("shadowMat", this.scene);
+        shadow.material = shadowMat;
+        this.Holder = mesh[0];
+      }
+    );
   };
 
   ChangeAttributes = (url, name) => {
