@@ -17,6 +17,7 @@ function Section2() {
             onClick={() => {
               setselected(0);
             }}
+            style={{ background: selected == 0 ? "#323232" : "none" }}
           >
             <h1>Experience layout</h1>
 
@@ -32,6 +33,7 @@ function Section2() {
             onClick={() => {
               setselected(1);
             }}
+            style={{ background: selected == 1 ? "#323232" : "none" }}
           >
             <h1>Fan Zone</h1>
             <h4 className={selected == 1 ? "increaseHeight" : "decreaseHeight"}>
@@ -46,6 +48,7 @@ function Section2() {
             onClick={() => {
               setselected(2);
             }}
+            style={{ background: selected == 2 ? "#323232" : "none" }}
           >
             <h1>Product experience Lounge</h1>
             <h4 className={selected == 2 ? "increaseHeight" : "decreaseHeight"}>
@@ -60,6 +63,7 @@ function Section2() {
             onClick={() => {
               setselected(3);
             }}
+            style={{ background: selected == 3 ? "#323232" : "none" }}
           >
             <h1>Chance to win a PC</h1>
             <h4 className={selected == 3 ? "increaseHeight" : "decreaseHeight"}>

@@ -21,7 +21,7 @@ import {
 let options = {
   uid: "",
   token: "",
-  ChannelName: "hell",
+  ChannelName: "",
   Channel: "",
   APP_ID: "",
 };
@@ -30,6 +30,7 @@ let client = null;
 
 export const joinChat = async () => {
   options.uid = store.getState().UserReducer.userData.UUID;
+  options.ChannelName = store.getState().UserReducer.userData.Room_Id;
   await getchatToken(options.uid).then((result) => {
     options.token = result.token;
     options.APP_ID = result.app_id;

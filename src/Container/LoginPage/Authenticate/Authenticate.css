@@ -1,17 +1,3 @@
-.otp_input {
-  display: flex;
-  gap: 1em;
-}
-.otp_input input {
-  height: 48px;
-  width: 46.52px;
-  border: 2px solid #cacad1;
-  border-radius: 0.5em;
-  text-decoration: underline;
-  color: grey;
-  text-align: center;
-  font-size: large;
-}
 .ResendOTP {
   color: #eb5a02;
   font-weight: 500;
@@ -19,12 +5,21 @@
 .ResendOTP:hover {
   cursor: pointer;
 }
+
+.otp_input input {
+  padding: 0.8em;
+  border: 2px solid #cacad1;
+  border-radius: 0.5em;
+  text-decoration: underline;
+  color: grey;
+  text-align: center;
+  font-size: large;
+}
 @media only screen and (max-width: 1200px) {
   .otp_input {
     gap: 0.5em;
   }
   .otp_input input {
-    height: 48px;
-    width: 40px;
+    padding: 0.6em;
   }
 }

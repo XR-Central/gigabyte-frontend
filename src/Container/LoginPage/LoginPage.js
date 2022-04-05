@@ -11,11 +11,15 @@ function LoginPage() {
       <div className="login_Box">
         <div className="login_data_container">
           {!otpsent && (
-            <Login setnumber={setnumber} setotpresent={setotpresent} />
+            <Login
+              number={number}
+              setnumber={setnumber}
+              setotpresent={setotpresent}
+            />
           )}
           {otpsent && (
             <>
-              <Authenticate number={number} />
+              <Authenticate setotpresent={setotpresent} number={number} />
             </>
           )}
           <img className="bottom_logo" />
