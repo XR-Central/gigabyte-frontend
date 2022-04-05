@@ -87,8 +87,32 @@ class AvatarCustomiser extends Component<Props, {}> {
         const shadowMat = new BABYLON.StandardMaterial("shadowMat", this.scene);
         shadow.material = shadowMat;
         this.Holder = mesh[0];
+        this.resetCharacter();
       }
     );
+  };
+
+  resetCharacter = () => {
+    const meshes = this.Holder.getChildMeshes();
+    meshes.forEach((ch_mesh) => {
+      switch (ch_mesh.name.split("_")[0]) {
+        case "Hair":
+          ch_mesh.setEnabled(false);
+          break;
+        case "Top":
+          ch_mesh.setEnabled(false);
+          break;
+        case "Bottom":
+          ch_mesh.setEnabled(false);
+          break;
+        case "Eyeglass":
+          ch_mesh.setEnabled(false);
+          break;
+        case "Beard":
+          ch_mesh.setEnabled(false);
+          break;
+      }
+    });
   };
 
   ChangeAttributes = (url, name) => {

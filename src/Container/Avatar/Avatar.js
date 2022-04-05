@@ -17,10 +17,10 @@ import { AVATAR_DATA } from "../../redux/actions/avatarAction";
 let indexes = {
   Gender: 0,
   Beard: 0,
-  Glasses: 0,
+  EyeGlass: 0,
   Hair: 0,
-  Tshirt: 0,
-  Trousers: 0,
+  Top: 0,
+  Bottom: 0,
 };
 
 const setindexes = (data) => {
@@ -30,10 +30,10 @@ const resetIndexes = () => {
   indexes = {
     Gender: 0,
     Beard: 0,
-    Glasses: 0,
+    EyeGlass: 0,
     Hair: 0,
-    Tshirt: 0,
-    Trousers: 0,
+    Top: 0,
+    Bottom: 0,
   };
 };
 export default function Avatar() {
