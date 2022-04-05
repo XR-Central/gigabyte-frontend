@@ -1,0 +1,19 @@
+.BTN {
+  outline: 0;
+  border: 2px solid;
+  color: var(--outline_Color);
+  padding: 1em;
+  font-weight: bold;
+  transition: 0.2s;
+  border-radius: 1em;
+}
+.BTN:hover {
+  cursor: pointer;
+}
+
+@media only screen and (max-width: 1200px) {
+  .BTN {
+    padding: 0.8em;
+    border-radius: 0.5em;
+  }
+}

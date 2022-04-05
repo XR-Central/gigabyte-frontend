@@ -1,7 +1,10 @@
-import Viewer from "./Experience/Viewer";
-
+import CustomRoutes from "./Routes/Routes";
 function App() {
-  return <Viewer />;
+  return (
+    <>
+      <CustomRoutes />
+    </>
+  );
 }
 
 export default App;

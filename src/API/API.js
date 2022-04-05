@@ -1,0 +1,83 @@
+export const getchatToken = async (uid) => {
+  var myHeaders = new Headers();
+
+  var raw = JSON.stringify({
+    uid: uid,
+  });
+
+  var requestOptions = {
+    method: "POST",
+    headers: myHeaders,
+    body: raw,
+    redirect: "follow",
+  };
+
+  const result = await fetch(
+    "https://d5q2x0p901.execute-api.ap-south-1.amazonaws.com/default/GIGABYTE_AgoraRTMToken",
+    requestOptions
+  ).catch((error) => console.log("error", error));
+  const jsonResult = await result.json();
+  return jsonResult;
+};
+
+export const getVideoToken = async (uid, channelName) => {
+  var myHeaders = new Headers();
+
+  var raw = JSON.stringify({
+    uid: uid,
+    channelName: channelName,
+  });
+
+  var requestOptions = {
+    method: "POST",
+    headers: myHeaders,
+    body: raw,
+    redirect: "follow",
+  };
+
+  const result = await fetch(
+    "https://ld8kxn4ct2.execute-api.ap-south-1.amazonaws.com/default/GIGABYTE_AgoraRTCToken",
+    requestOptions
+  ).catch((error) => console.log("error", error));
+  const jsonResult = await result.json();
+  return jsonResult;
+};
+
+export const sendOTP = async (number) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    number: number,
+  });
+
+  const result = await fetch(
+    "https://j0rb2hog58.execute-api.ap-south-1.amazonaws.com/default/SendOTP",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};
+
+export const authenticateOTP = async (number, OTP) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    number: number,
+    OTP: OTP,
+  });
+
+  const result = await fetch(
+    "https://j0rb2hog58.execute-api.ap-south-1.amazonaws.com/default/GIGABYTE_Authentication",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};

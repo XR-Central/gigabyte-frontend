@@ -1,0 +1,68 @@
+.login_container {
+  height: 100vh;
+  width: inherit;
+  background-image: url(../assets/PCBuildBG.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.login_Box {
+  height: auto;
+  width: 542px;
+  background-color: white;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login_data_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3em;
+  color: #8c8c8c;
+  gap: 2em;
+  width: 100%;
+}
+.login_data_container header {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: black;
+}
+
+.bottom_logo {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  margin: 1em;
+  content: url(../LandingPage/Assets/WhiteLogo.png);
+}
+.login_data_container .custom-btn {
+  background-color: #eb5a02;
+  color: white;
+  width: 100%;
+}
+.login_data_container .custom-btn:hover {
+  background-color: white;
+  color: #eb5a02;
+}
+
+@media only screen and (max-width: 1200px) {
+  .login_Box {
+    width: 100%;
+    height: 100%;
+  }
+  .bottom_logo {
+    content: url(../LandingPage/Assets/blackLogo.png);
+    position: static;
+  }
+  .login_data_container {
+    padding: 1em;
+  }
+}

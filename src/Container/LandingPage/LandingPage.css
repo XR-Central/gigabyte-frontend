@@ -1,0 +1,50 @@
+:root {
+  --fontSize_Heading_PC: 3rem;
+  --fontSize_Heading_Mobile: 2rem;
+  --fontSize_Heading2_Mobile: 1.5rem;
+  --stats-heading_PC: 1.3rem;
+  --stats-heading_Mobile: 1rem;
+  --stats-Content_PC: 0.9rem;
+  --stats-Content_Mobile: 0.8rem;
+}
+
+.root {
+  width: 100vw;
+  height: 100vh;
+}
+.navBar-Container {
+  position: Fixed;
+  width: inherit;
+  background-color: black;
+  display: flex;
+  color: white;
+  align-items: center;
+  padding: 1em;
+  justify-content: space-between;
+  z-index: 999;
+}
+.navBar-Container img {
+  content: url(./Assets/pcLogo.png);
+  object-fit: cover;
+}
+.navBar-Container button {
+  background: transparent;
+  border-color: #eb5a02;
+  color: #eb5a02;
+}
+
+.navBar-Container button:hover {
+  background-color: white;
+}
+
+@media only screen and (max-width: 1200px) {
+  .navBar-Container {
+    padding: 0.5em;
+  }
+  .navBar-Container img {
+    content: url(./Assets/Logo.png);
+  }
+  .navBar-Container button {
+    display: none;
+  }
+}
