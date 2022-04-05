@@ -23,10 +23,11 @@ class AvatarCustomiser extends Component<Props, {}> {
     this.selectedProps = {
       Gender: 0,
       Beard: 0,
-      EyeGlass: 0,
+      Eyeglass: 0,
       Hair: 0,
       Top: 0,
       Bottom: 0,
+      skinColor: "#B87352",
     };
     this.Holder = "";
   }
@@ -74,7 +75,7 @@ class AvatarCustomiser extends Component<Props, {}> {
       "",
       this.scene,
       (mesh, particleSystems, skeleton, animationGroups) => {
-        this.scene.debugLayer.show();
+        // this.scene.debugLayer.show();
         mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
         mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
@@ -136,23 +137,29 @@ class AvatarCustomiser extends Component<Props, {}> {
   };
 
   switchProps = (propName, i) => {
-    console.log(i);
     // this.Holder.getChildMeshes().forEach((ch_mesh) => {
     //   if (ch_mesh.name == propName + `_${this.selectedProps[propName]}`) {
     //     ch_mesh.setEnabled(false);
     //   }
     // });
+    console.log(`${propName}_${this.selectedProps[propName]}`);
     let propMesh =
       this.scene.getMeshByName(`${propName}_${this.selectedProps[propName]}`) ||
       this.scene.getTransformNodeByName(
         `${propName}_${this.selectedProps[propName]}`
       );
+    console.log(propMesh);
     propMesh.setEnabled(false);
     this.selectedProps[propName] = i;
     propMesh =
       this.scene.getMeshByName(`${propName}_${i}`) ||
       this.scene.getTransformNodeByName(`${propName}_${i}`);
     propMesh.setEnabled(true);
+  };
+
+  changeSkinColor = (color) => {
+    this.scene.getMaterialByName("skin").albedoColor =
+      BABYLON.Color3.FromHexString(color).toLinearSpace();
   };
 
   render() {

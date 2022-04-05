@@ -13,14 +13,16 @@ import lefttBTN from "./assets/leftBTN.png";
 import AvatarCustomiser from "../Experience/AvatarCustomiser";
 import { store } from "../../redux/redux";
 import { AVATAR_DATA } from "../../redux/actions/avatarAction";
+import { useNavigate } from "react-router-dom";
 
 let indexes = {
   Gender: 0,
   Beard: 0,
-  EyeGlass: 0,
+  Eyeglass: 0,
   Hair: 0,
   Top: 0,
   Bottom: 0,
+  skinColor: "#B87352",
 };
 
 const setindexes = (data) => {
@@ -40,6 +42,8 @@ export default function Avatar() {
   const [data, setdata] = useState();
   const [selectedProperty, setselectedProperty] = useState("");
   const ref = useRef();
+  const navigate = useNavigate();
+
   useEffect(() => {
     fetch("/avatarData.json", {})
       .then((res) => res.json())
@@ -52,11 +56,20 @@ export default function Avatar() {
     ref.current.switchProps(name, index);
   };
 
+  const changeColor = (color) => {
+    ref.current.changeSkinColor(color);
+  };
   const onNext_Click = () => {
     let index = indexes[selectedProperty];
 
+    if (selectedProperty == "") {
+      return;
+    }
+
     const selectedGender = Object.keys(data["Gender"])[indexes["Gender"]];
     const arr = data["Gender"][selectedGender][selectedProperty];
+    console.log(arr);
+    console.log(selectedProperty);
 
     index++;
     if (index > arr) {
@@ -68,31 +81,21 @@ export default function Avatar() {
   };
   const onPrev_Click = () => {
     let index = indexes[selectedProperty];
-    if (selectedProperty == "Gender") {
-      resetIndexes();
-      if (index > 0) {
-        index--;
-      } else {
-        index = Object.keys(data[selectedProperty]).length - 1;
-      }
-      setindexes({ ...indexes, [selectedProperty]: index });
-    } else {
-      if (
-        selectedProperty in
-        data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]]
-      ) {
-        const arr =
-          data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]][
-            selectedProperty
-          ];
-        if (index > 0) {
-          index--;
-        } else {
-          index = arr.length - 1;
-        }
-        setindexes({ ...indexes, [selectedProperty]: index });
-      }
+    if (selectedProperty == "") {
+      return;
     }
+
+    const selectedGender = Object.keys(data["Gender"])[indexes["Gender"]];
+    const arr = data["Gender"][selectedGender][selectedProperty];
+    console.log(arr);
+    console.log(selectedProperty);
+
+    index--;
+    if (index < 0) {
+      index = arr;
+    }
+    indexes[selectedProperty] = index;
+
     switchProps(selectedProperty, index);
   };
   return (
@@ -114,7 +117,14 @@ export default function Avatar() {
                 </button>
               </div>
             </div>
-            <Circle className="color-picker" />
+            <Circle
+              className="color-picker"
+              colors={["#8d5524", "	#c68642", "#e0ac69", "#f1c27d", "#ffdbac"]}
+              onChange={(e) => {
+                indexes["skinColor"] = e.hex;
+                changeColor(e.hex);
+              }}
+            />
             <div className="property_Holder">
               <button
                 onClick={() => {
@@ -207,7 +217,8 @@ export default function Avatar() {
               className="BTN customiser-btn"
               onClick={() => {
                 console.log(indexes);
-                store.dispatch(AVATAR_DATA({ ...indexes }));
+                store.dispatch(AVATAR_DATA(indexes));
+                navigate("/experience");
               }}
             >
               Proceed
