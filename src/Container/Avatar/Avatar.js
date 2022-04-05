@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Circle from "react-color/lib/components/circle/Circle";
 import "./Avatar.css";
 
@@ -30,7 +30,7 @@ const resetIndexes = () => {
   indexes = {
     Gender: 0,
     Beard: 0,
-    EyeGlass: 0,
+    Eyeglass: 0,
     Hair: 0,
     Top: 0,
     Bottom: 0,
@@ -39,6 +39,7 @@ const resetIndexes = () => {
 export default function Avatar() {
   const [data, setdata] = useState();
   const [selectedProperty, setselectedProperty] = useState("");
+  const ref = useRef();
   useEffect(() => {
     fetch("/avatarData.json", {})
       .then((res) => res.json())
@@ -47,34 +48,23 @@ export default function Avatar() {
       });
   }, []);
 
+  const switchProps = (name, index) => {
+    ref.current.switchProps(name, index);
+  };
+
   const onNext_Click = () => {
     let index = indexes[selectedProperty];
-    if (selectedProperty == "Gender") {
-      resetIndexes();
-      if (index < Object.keys(data[selectedProperty]).length - 1) {
-        index++;
-      } else {
-        index = 0;
-      }
-      setindexes({ ...indexes, [selectedProperty]: index });
-    } else {
-      if (
-        selectedProperty in
-        data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]]
-      ) {
-        const arr =
-          data["Gender"][Object.keys(data.Gender)[indexes["Gender"]]][
-            selectedProperty
-          ];
-        if (index < arr.length - 1) {
-          index++;
-        } else {
-          index = 0;
-        }
-        setindexes({ ...indexes, [selectedProperty]: index });
-      }
+
+    const selectedGender = Object.keys(data["Gender"])[indexes["Gender"]];
+    const arr = data["Gender"][selectedGender][selectedProperty];
+
+    index++;
+    if (index > arr) {
+      index = 0;
     }
-    console.log(indexes);
+    indexes[selectedProperty] = index;
+
+    switchProps(selectedProperty, index);
   };
   const onPrev_Click = () => {
     let index = indexes[selectedProperty];
@@ -103,7 +93,7 @@ export default function Avatar() {
         setindexes({ ...indexes, [selectedProperty]: index });
       }
     }
-    console.log(indexes);
+    switchProps(selectedProperty, index);
   };
   return (
     <>
@@ -117,7 +107,7 @@ export default function Avatar() {
                   <img src={lefttBTN} />
                 </button>
               </div>
-              <AvatarCustomiser />
+              <AvatarCustomiser ref={ref} />
               <div style={{ display: "flex" }}>
                 <button className="change_btn" onClick={onNext_Click}>
                   <img src={rightBTN} />
@@ -143,13 +133,13 @@ export default function Avatar() {
               </button>
               <button
                 onClick={() => {
-                  setselectedProperty("Glasses");
+                  setselectedProperty("Eyeglass");
                 }}
               >
                 <img
                   style={{
                     outline:
-                      selectedProperty == "Glasses"
+                      selectedProperty == "Eyeglass"
                         ? "2px solid #eb5a02"
                         : "none",
                   }}
@@ -186,28 +176,26 @@ export default function Avatar() {
               </button>
               <button
                 onClick={() => {
-                  setselectedProperty("Tshirt");
+                  setselectedProperty("Top");
                 }}
               >
                 <img
                   style={{
                     outline:
-                      selectedProperty == "Tshirt"
-                        ? "2px solid #eb5a02"
-                        : "none",
+                      selectedProperty == "Top" ? "2px solid #eb5a02" : "none",
                   }}
                   src={Tshirt}
                 />
               </button>
               <button
                 onClick={() => {
-                  setselectedProperty("Trousers");
+                  setselectedProperty("Bottom");
                 }}
               >
                 <img
                   style={{
                     outline:
-                      selectedProperty == "Trousers"
+                      selectedProperty == "Bottom"
                         ? "2px solid #eb5a02"
                         : "none",
                   }}

@@ -20,9 +20,14 @@ class AvatarCustomiser extends Component<Props, {}> {
     this.light = "";
     this.state = {};
     this.animationGroups = [];
-    this.SelectedBeard = "";
-    this.SelectedSpecs = "";
-    this.SelectedHair = "";
+    this.selectedProps = {
+      Gender: 0,
+      Beard: 0,
+      EyeGlass: 0,
+      Hair: 0,
+      Top: 0,
+      Bottom: 0,
+    };
     this.Holder = "";
   }
   onSceneMount = (e: SceneEventArgs) => {
@@ -93,38 +98,61 @@ class AvatarCustomiser extends Component<Props, {}> {
   };
 
   resetCharacter = () => {
-    const meshes = this.Holder.getChildMeshes();
+    const meshes = this.Holder._children[0].getChildren();
     meshes.forEach((ch_mesh) => {
       switch (ch_mesh.name.split("_")[0]) {
         case "Hair":
           ch_mesh.setEnabled(false);
+          if (ch_mesh.name.split("_")[1] == 0) {
+            ch_mesh.setEnabled(true);
+          }
           break;
         case "Top":
           ch_mesh.setEnabled(false);
+          if (ch_mesh.name.split("_")[1] == 0) {
+            ch_mesh.setEnabled(true);
+          }
           break;
         case "Bottom":
           ch_mesh.setEnabled(false);
+          if (ch_mesh.name.split("_")[1] == 0) {
+            ch_mesh.setEnabled(true);
+          }
           break;
         case "Eyeglass":
           ch_mesh.setEnabled(false);
+          if (ch_mesh.name.split("_")[1] == 0) {
+            ch_mesh.setEnabled(true);
+          }
           break;
         case "Beard":
           ch_mesh.setEnabled(false);
+          if (ch_mesh.name.split("_")[1] == 0) {
+            ch_mesh.setEnabled(true);
+          }
           break;
       }
     });
   };
 
-  ChangeAttributes = (url, name) => {
-    SceneLoader.ImportMesh("", url, "", this.scene, (mesh) => {
-      const temp = this.scene.getMeshByName(name);
-      if (temp) {
-        temp.dispose();
-      }
-      mesh[1].name = name;
-      mesh[1].parent = this.Holder;
-      mesh[0].dispose();
-    });
+  switchProps = (propName, i) => {
+    console.log(i);
+    // this.Holder.getChildMeshes().forEach((ch_mesh) => {
+    //   if (ch_mesh.name == propName + `_${this.selectedProps[propName]}`) {
+    //     ch_mesh.setEnabled(false);
+    //   }
+    // });
+    let propMesh =
+      this.scene.getMeshByName(`${propName}_${this.selectedProps[propName]}`) ||
+      this.scene.getTransformNodeByName(
+        `${propName}_${this.selectedProps[propName]}`
+      );
+    propMesh.setEnabled(false);
+    this.selectedProps[propName] = i;
+    propMesh =
+      this.scene.getMeshByName(`${propName}_${i}`) ||
+      this.scene.getTransformNodeByName(`${propName}_${i}`);
+    propMesh.setEnabled(true);
   };
 
   render() {
