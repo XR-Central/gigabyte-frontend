@@ -1,16 +1,18 @@
 import * as BABYLON from "babylonjs";
-import StaticAvatar from "../assets/untitled.glb";
+import Avatar from "../assets/animatedModel1.glb";
+
 import { loadedAnimations } from "./Viewer";
 
 var inputMap = {};
 export let localPlayer;
 
 export const spawnLocalPlayer = (name, camera, scene) => {
-  BABYLON.SceneLoader.ImportMeshAsync("", StaticAvatar, "", scene, null).then(
+  BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
       let secondSkeleton = loadedMesh.skeletons[0];
 
       localPlayer = loadedMesh.meshes[0];
+
       camera.lockedTarget = localPlayer;
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
@@ -19,7 +21,7 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("collider");
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
-      colliderMesh.position = new BABYLON.Vector3(-5, 7.3, 250);
+      colliderMesh.position = new BABYLON.Vector3(-5, 7.4, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
 
@@ -58,7 +60,7 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       document.addEventListener("keypress", (e) => {
         if (e.key === "i") {
           i++;
-          if (i >= 2) {
+          if (i >= 6) {
             i = 0;
           }
           switchAnimation(secondSkeleton, i);

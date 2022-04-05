@@ -2,7 +2,6 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Avatar from "../assets/Male_Avatar_Rig.glb";
 import { joinRoom } from "./Network";
 
 import ReticleTexture from "../assets/Reticle.png";
@@ -49,7 +48,6 @@ class Viewer extends Component<Props, {}> {
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
-    // this.extractAnimations();
     engine.hideLoadingUI();
 
     document.addEventListener("keypress", (e) => {
@@ -182,19 +180,6 @@ class Viewer extends Component<Props, {}> {
         element.assetContainer.removeAllFromScene();
       }
     }
-  };
-
-  extractAnimations = () => {
-    BABYLON.SceneLoader.ImportMesh(
-      "",
-      Avatar,
-      "",
-      this.scene,
-      (loadedMeshes, particleSystem, skeleton, animationGroup) => {
-        loadedMeshes[0].setEnabled(false);
-        loadedAnimations = animationGroup;
-      }
-    );
   };
 
   render() {
