@@ -5,36 +5,25 @@ import {
   sendMessage,
 } from "../../../Agora/AgoraChatService/agoraChat";
 import { useSelector } from "react-redux";
-import {
-  joinCall,
-  toggleAudio,
-  toggleVideo,
-} from "../../../Agora/AgoraVideoService/agoraVideoService";
+import { joinCall } from "../../../Agora/AgoraVideoService/agoraVideoService";
 import "./ExperienceUI.css";
 import shareLogo from "./assets/shareIcon.png";
-import videoLogo from "./assets/videoIcon.png";
-import emojiLogo from "./assets/Emoji.png";
-import MessageLogo from "./assets/Message.png";
-import Mic from "./assets/Mic.png";
-import Exit from "./assets/Exit.png";
-import About from "./assets/about.png";
-import Options from "./assets/options.png";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import Bar from "./UI_Components/Bar/Bar";
+import Drawer from "./UI_Components/Chat/Drawer";
 
 function ExperienceUI() {
-  const [message, setmessage] = useState("");
-  const messages = useSelector((state) => state.MessageReducer.Messages);
-  const role = "admin";
-  const [displayMessages, setdisplayMessages] = useState([]);
+  const VideoReducer = useSelector(
+    (state) => state.VideoReducer.localAgoraData
+  );
+
+  const [audioMuted, setaudioMuted] = useState(true);
+  const [videoMuted, setvideoMuted] = useState(true);
   const [openChat, setopenChat] = useState(false);
 
   useEffect(() => {
-    if (Object.keys(messages).length > 0) {
-      Object.keys(messages).forEach((e) => {
-        setdisplayMessages([...displayMessages, messages[e]]);
-      });
-    }
-  }, [messages]);
+    setaudioMuted(VideoReducer.audioMuted);
+    setvideoMuted(VideoReducer.videoMuted);
+  }, [VideoReducer]);
 
   useEffect(() => {
     joinCall();
@@ -209,43 +198,13 @@ function ExperienceUI() {
           Share {<img style={{ width: "30%" }} src={shareLogo} />}
         </button>
       </div>
-      <div className="button_container">
-        <div className="mid_container">
-          <button
-            className="exp_BTN"
-            onClick={() => {
-              toggleVideo();
-            }}
-          >
-            {<img style={{ width: "18px" }} src={videoLogo} />}
-          </button>
-          <button className="exp_BTN">
-            {<img style={{ width: "18px" }} src={emojiLogo} />}
-          </button>
-          <button
-            className="exp_BTN"
-            onClick={() => {
-              toggleAudio();
-            }}
-          >
-            {<img style={{ width: "18px" }} src={Mic} />}
-          </button>
-          <button className="exp_BTN">
-            {<img style={{ width: "18px" }} src={MessageLogo} />}
-          </button>
-        </div>
-        <div className="right_container">
-          <button className="exp_BTN">
-            {<img style={{ width: "18px" }} src={Exit} />}
-          </button>
-          <button className="exp_BTN">
-            {<InfoOutlinedIcon fontSize="large" style={{ width: "18px" }} />}
-          </button>
-          <button className="exp_BTN">
-            {<img style={{ width: "18px" }} src={Options} />}
-          </button>
-        </div>
-      </div>
+      <Drawer openChat={openChat} />
+      <Bar
+        setopenChat={setopenChat}
+        audioMuted={audioMuted}
+        videoMuted={videoMuted}
+        openChat={openChat}
+      />
     </div>
   );
 }

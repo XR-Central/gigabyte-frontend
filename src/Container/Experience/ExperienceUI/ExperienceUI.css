@@ -18,23 +18,3 @@
   gap: 0.5em;
   height: 40px;
 }
-
-.button_container {
-  position: fixed;
-  display: flex;
-  width: 100%;
-  bottom: 0;
-  justify-content: center;
-  margin-bottom: 1em;
-}
-.mid_container {
-  display: flex;
-  gap: 0.3em;
-}
-.right_container {
-  gap: 0.3em;
-  position: fixed;
-  right: 0;
-  display: flex;
-  margin-right: 1em;
-}

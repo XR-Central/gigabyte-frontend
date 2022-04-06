@@ -6,7 +6,7 @@ import { ADD_USER_INFO } from "../../../redux/actions/userDataAction";
 import { store } from "../../../redux/redux";
 import "./Authenticate.css";
 
-function Authenticate({ number, setotpresent }) {
+function Authenticate({ number, setotpresent, setisRegistered }) {
   const navigate = useNavigate();
   const [OTP, setOTP] = useState("");
   const [error, seterror] = useState("");
@@ -28,68 +28,21 @@ function Authenticate({ number, setotpresent }) {
         className="otp_input"
         containerStyle={{ gap: "1em" }}
       />
-      {/* <div className="otp_input">
-        <input
-          className={"otpinput_field"}
-          onChange={(e) => {
-            setOTP({ ...OTP, 0: e.target.value });
-          }}
-          maxLength={1}
-          placeholder="0"
-        />
-        <input
-          className={"otpinput_field"}
-          maxLength={1}
-          onChange={(e) => {
-            setOTP({ ...OTP, 1: e.target.value });
-          }}
-          placeholder="0"
-        />
-        <input
-          className={"otpinput_field"}
-          maxLength={1}
-          onChange={(e) => {
-            setOTP({ ...OTP, 2: e.target.value });
-          }}
-          placeholder="0"
-        />
-        <input
-          className={"otpinput_field"}
-          maxLength={1}
-          onChange={(e) => {
-            setOTP({ ...OTP, 3: e.target.value });
-          }}
-          placeholder="0"
-        />
-        <input
-          className={"otpinput_field"}
-          maxLength={1}
-          onChange={(e) => {
-            setOTP({ ...OTP, 4: e.target.value });
-          }}
-          placeholder="0"
-        />
-        <input
-          className={"otpinput_field"}
-          maxLength={1}
-          onChange={(e) => {
-            setOTP({ ...OTP, 5: e.target.value });
-          }}
-          placeholder="0"
-        />
-      </div> */}
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
         className="BTN custom-btn"
         onClick={() => {
           console.log(OTP);
           authenticateOTP("+91" + number, OTP).then((e) => {
+            console.log(e.responseCode);
             if (e.responseCode == "AUTH_SUCCESS_01") {
               const temp = e;
               delete e["responseCode"];
               delete e["message"];
               store.dispatch(ADD_USER_INFO(temp));
               navigate("/avatar");
+            } else if (e.responseCode == "WARNING_101") {
+              setisRegistered(false);
             } else {
               seterror(e.message);
             }
