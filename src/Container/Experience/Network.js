@@ -2,6 +2,7 @@ import * as BABYLON from "babylonjs";
 import { io } from "socket.io-client";
 import "babylonjs-loaders";
 import { store } from "../../redux/redux";
+import { localPlayer, setCharacter } from "./Player";
 
 const EndPoint = "http://localhost:5000/";
 
@@ -14,20 +15,24 @@ let AllUsers = [];
 let currentScene = null;
 
 export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
-  const player = BABYLON.MeshBuilder.CreateBox(
-    name,
-    { size: 1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
-    scene
-  );
+  console.log(userId, name, avatarConfig);
+  console.log(localPlayer);
+  const remotePlayer = localPlayer.clone();
+  console.log(remotePlayer);
+  remotePlayer.name = userId;
 
-  return player;
+  //nameplate
+
+  //avatarConfig
+  setCharacter(remotePlayer, avatarConfig);
+  return remotePlayer;
 };
 
 export const joinRoom = (scene, avatarConfig) => {
   currentScene = scene;
   const user_ID = store.getState().UserReducer.userData.UUID;
-  const user_Name = Math.random(1, 2).toString();
-  const room_ID = "FirstRoom";
+  const user_Name = store.getState().UserReducer.userData.FirstNam;
+  const room_ID = store.getState().UserReducer.userData.Room_Id;
   currentScene = scene;
 
   socket.on("pingCurrentPos", () => {

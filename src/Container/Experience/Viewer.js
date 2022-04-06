@@ -2,10 +2,8 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import { joinRoom } from "./Network";
-
 import Stadium from "../../assets/Stadium1.glb";
-import Lounge from "../../assets/Gigabyte Experience Lounge_Baked.glb";
+import Lounge from "../../assets/Gigabyte Experience Lounge.glb";
 import FanZone from "../../assets/MeetGreet.glb";
 
 import BabylonScene from "./Scene";
@@ -121,7 +119,6 @@ class Viewer extends Component<Props, {}> {
     BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
       console.log("loading");
     }).then((assetContainer) => {
-      console.log(assetContainer);
       assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,

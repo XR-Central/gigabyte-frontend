@@ -4,6 +4,7 @@ import Avatar from "../assets/animatedModel1.glb";
 import { stopNavigation } from "./Navigation";
 
 import { loadedAnimations } from "./Viewer";
+import { joinRoom } from "./Network";
 
 var inputMap = {};
 
@@ -24,6 +25,9 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer.animations.push(...importedanimationGroups);
       localPlayer.animations[3].play(true);
       setCharacter(localPlayer, avatarConfig);
+
+      //joinRoom
+      joinRoom(scene, avatarConfig);
 
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
@@ -118,7 +122,7 @@ export const keyboardEvents = (scene) => {
   );
 };
 
-const setCharacter = (rootMesh, avatarConfig) => {
+export const setCharacter = (rootMesh, avatarConfig) => {
   const meshes = rootMesh._children[0].getChildren();
   meshes.forEach((ch_mesh) => {
     switch (ch_mesh.name.split("_")[0]) {
