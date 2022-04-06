@@ -1,0 +1,20 @@
+.exp_Container {
+  position: fixed;
+}
+
+.exp_BTN {
+  margin: 0;
+  border: 0;
+  padding-inline: 1em;
+  padding-block: 0.8em;
+  background-color: white;
+  color: grey;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  height: 40px;
+}

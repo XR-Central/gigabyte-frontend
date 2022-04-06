@@ -63,6 +63,8 @@
     position: static;
   }
   .login_data_container {
-    padding: 1em;
+    padding-inline: 1em;
+    padding-block: 0em;
+    gap: 1em;
   }
 }

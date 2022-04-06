@@ -5,7 +5,7 @@
   padding: 1em;
   font-weight: bold;
   transition: 0.2s;
-  border-radius: 1em;
+  border-radius: 0.8em;
 }
 .BTN:hover {
   cursor: pointer;

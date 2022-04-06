@@ -25,7 +25,9 @@ import { setUpButtons, switchZone } from "./Interaction";
 export let loadedAnimations;
 export let assetContainersHolder = [];
 
-type Props = {};
+type Props = {
+  setLoadingPercent: any,
+};
 
 class Viewer extends Component<Props, {}> {
   constructor(props) {
@@ -62,7 +64,7 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    scene.debugLayer.show();
+    // scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {

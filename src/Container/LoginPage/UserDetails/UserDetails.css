@@ -24,3 +24,10 @@
   background-color: white;
   color: #eb5a02 !important;
 }
+@media only screen and (max-width: 1200px) {
+  .details_Container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

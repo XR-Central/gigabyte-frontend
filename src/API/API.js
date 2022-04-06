@@ -81,3 +81,26 @@ export const authenticateOTP = async (number, OTP) => {
   const jsonResult = await result.json();
   return jsonResult;
 };
+
+export const updateData = async (firstname, lastname, email, city, number) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    number: number,
+    FirstNam: firstname,
+    LastName: lastname,
+    Email: email,
+    City: city,
+  });
+
+  const result = await fetch(
+    "https://j0rb2hog58.execute-api.ap-south-1.amazonaws.com/default/registrationform",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};
