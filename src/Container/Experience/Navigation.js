@@ -42,6 +42,10 @@ const loadReticle = (scene, camera) => {
 };
 
 let targetLocation = null;
+
+export const stopNavigation = () => {
+  targetLocation = null;
+};
 export const pointerEvents = (scene, camera) => {
   scene.registerBeforeRender(function () {
     if (targetLocation) {
@@ -83,34 +87,6 @@ export const pointerEvents = (scene, camera) => {
                 pointerInfo.pickInfo.pickedPoint.z
               );
 
-              // var cameraForwardRayPosition = camera.getForwardRay().direction;
-              // var cameraForwardRayPositionWithoutY = new BABYLON.Vector3(
-              //   -cameraForwardRayPosition.x,
-              //   0,
-              //   -cameraForwardRayPosition.z
-              // );
-              // localPlayer.parent.lookAt(
-              //   localPlayer.parent.position.add(
-              //     cameraForwardRayPositionWithoutY
-              //   ),
-              //   0,
-              //   0,
-              //   0
-              // );
-              ///asdadadasdasd
-              // BABYLON.Animation.CreateAndStartAnimation(
-              //   "Movement",
-              //   localPlayer.parent,
-              //   "position",
-              //   50,
-              //   60,
-              //   localPlayer.parent.position,
-              //   targetLocation,
-              //   BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT,
-              //   undefined
-              // );
-              // localPlayer.parent.position = targetLocation;
-
               break;
             }
           }
@@ -119,43 +95,6 @@ export const pointerEvents = (scene, camera) => {
     }
   });
 };
-
-// const facePoint = (player, pointToRotateTo) => {
-//   const ax = player.position.x;
-//   const az = player.position.z;
-//   const dx = pointToRotateTo.x - ax;
-//   const dz = pointToRotateTo.z - az;
-
-//   const A = -(Math.atan2(dz, dx) + Math.PI / 2);
-
-//   if (!isNaN(A)) {
-//     //if(moveVectorNormalized.x < 0) A = A * -1;
-
-//     // calculate both angles in degrees
-//     var angleDegrees = Math.round((A * 180) / Math.PI);
-//     var playerRotationDegress = Math.round((player.rotation.y * 180) / Math.PI);
-
-//     // calculate the delta
-//     var deltaDegrees = playerRotationDegress - angleDegrees;
-
-//     // check what direction to turn to take the shortest turn
-//     if (deltaDegrees >= 180) {
-//       deltaDegrees = deltaDegrees - 360;
-//     } else if (deltaDegrees < -180) {
-//       deltaDegrees = deltaDegrees + 360;
-//     }
-//     var rotationSpeed = Math.round(Math.abs(deltaDegrees) / 8);
-
-//     if (deltaDegrees > 0) {
-//       player.rotation.y -= (rotationSpeed * Math.PI) / 180;
-//       if (player.rotation.y < -Math.PI) player.rotation.y = Math.PI;
-//     }
-//     if (deltaDegrees < 0) {
-//       player.rotation.y += (rotationSpeed * Math.PI) / 180;
-//       if (player.rotation.y > Math.PI) player.rotation.y = -Math.PI;
-//     }
-//   }
-// };
 
 function moveToTarget(objectToMove, pointToMoveTo) {
   var moveVector = pointToMoveTo.subtract(objectToMove.position);

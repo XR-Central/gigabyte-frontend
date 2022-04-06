@@ -1,6 +1,7 @@
 import * as BABYLON from "babylonjs";
 import { store } from "../../redux/redux";
 import Avatar from "../assets/animatedModel1.glb";
+import { stopNavigation } from "./Navigation";
 
 import { loadedAnimations } from "./Viewer";
 
@@ -53,8 +54,10 @@ export const spawnLocalPlayer = (name, camera, scene) => {
         }
 
         document.addEventListener("keydown", (e) => {
-          if (e.key === "w")
+          if (e.key === "w") {
+            stopNavigation();
             startRunning(localPlayer, runningAnim, idleAnim, scene);
+          }
         });
         document.addEventListener("keyup", (e) => {
           if (e.key === "w") stopRunning(localPlayer, runningAnim, idleAnim);
@@ -159,6 +162,8 @@ export const inputController = (camera, scene) => {
     -cameraForwardRayPosition.z
   );
   if (inputMap["w"]) {
+    stopNavigation();
+    localPlayer.parent.position.y = 7.2;
     localPlayer.parent.lookAt(
       localPlayer.parent.position.add(cameraForwardRayPositionWithoutY),
       0,
@@ -172,7 +177,6 @@ export const inputController = (camera, scene) => {
     //     cameraForwardRayPosition.z * 0.1
     //   )
     // );
-
     localPlayer.parent.moveWithCollisions(
       new BABYLON.Vector3(
         cameraForwardRayPosition.x * 0.1,
