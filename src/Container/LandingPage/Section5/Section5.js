@@ -19,7 +19,7 @@ function Section5() {
         <div className="input_container">
           <input placeholder="Your Full Name" type={"text"}></input>
           <input placeholder="Your Email Address" type={"text"}></input>
-          <input placeholder="Select subject" type={"text"}></input>
+          <input placeholder="Subject" type={"text"}></input>
           <textarea rows={5} placeholder="Message"></textarea>
           <button className="filled-Btn BTN custom-btn">Send Message</button>
         </div>

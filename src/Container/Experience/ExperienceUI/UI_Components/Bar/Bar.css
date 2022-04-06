@@ -3,17 +3,18 @@
   display: flex;
   width: 100%;
   bottom: 0;
-  justify-content: center;
   margin-bottom: 1em;
 }
 .mid_container {
   display: flex;
   gap: 0.3em;
+  margin-left: 1em;
 }
 .right_container {
   gap: 0.3em;
   position: fixed;
   right: 0;
   display: flex;
+  align-self: flex-end;
   margin-right: 1em;
 }

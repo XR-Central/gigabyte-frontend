@@ -14,6 +14,7 @@ import AvatarCustomiser from "../Experience/AvatarCustomiser";
 import { store } from "../../redux/redux";
 import { AVATAR_DATA } from "../../redux/actions/avatarAction";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 let indexes = {
   Gender: 0,
@@ -43,6 +44,7 @@ export default function Avatar() {
   const [selectedProperty, setselectedProperty] = useState("");
   const ref = useRef();
   const navigate = useNavigate();
+  const userData = useSelector((state) => state.UserReducer.userData);
 
   useEffect(() => {
     fetch("/avatarData.json", {})
@@ -103,7 +105,7 @@ export default function Avatar() {
       <div className="Avatar_container">
         <div className="Avatar_Box">
           <div className="customiser">
-            <header>UserName</header>
+            <header>{userData.FirstName + " " + userData.LastName}</header>
             <div className="Render_Container">
               <div style={{ display: "flex" }}>
                 <button className="change_btn" onClick={onPrev_Click}>

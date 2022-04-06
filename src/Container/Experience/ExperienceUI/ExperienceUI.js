@@ -4,10 +4,10 @@ import {
   sendActionMessage,
   sendMessage,
 } from "../../../Agora/AgoraChatService/agoraChat";
+import Options from "./assets/options.png";
 import { useSelector } from "react-redux";
 import { joinCall } from "../../../Agora/AgoraVideoService/agoraVideoService";
 import "./ExperienceUI.css";
-import shareLogo from "./assets/shareIcon.png";
 import Bar from "./UI_Components/Bar/Bar";
 import Drawer from "./UI_Components/Chat/Drawer";
 
@@ -183,6 +183,11 @@ function ExperienceUI() {
     //   </div>
     // </div>
     <div className="exp_Container">
+      <div style={{ position: "fixed", right: "0", margin: "1em" }}>
+        <button className="exp_BTN">
+          {<img style={{ width: "18px" }} src={Options} />}
+        </button>
+      </div>
       {/* <div
         id="video"
         style={{
@@ -193,11 +198,7 @@ function ExperienceUI() {
           height: "300px",
         }}
       ></div> */}
-      <div style={{ margin: "1em" }}>
-        <button className="exp_BTN">
-          Share {<img style={{ width: "30%" }} src={shareLogo} />}
-        </button>
-      </div>
+
       <Drawer openChat={openChat} />
       <Bar
         setopenChat={setopenChat}

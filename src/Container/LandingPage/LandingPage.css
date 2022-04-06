@@ -9,13 +9,14 @@
 }
 
 .root {
-  width: 100vw;
+  width: inherit;
   height: 100vh;
 }
 .navBar-Container {
-  position: Fixed;
+  position: absolute;
   width: inherit;
-  background-color: black;
+  background-color: transparent;
+  background-position: center;
   display: flex;
   color: white;
   align-items: center;
@@ -34,8 +35,5 @@
   }
   .navBar-Container img {
     content: url(./Assets/Logo.png);
-  }
-  .navBar-Container button {
-    display: none;
   }
 }
