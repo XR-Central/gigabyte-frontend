@@ -75,10 +75,10 @@ class Viewer extends Component<Props, {}> {
   setupCamera = () => {
     this.camera = new BABYLON.ArcRotateCamera(
       "Camera",
-      1.52,
-      1.204,
+      1.57,
+      1.3,
       5,
-      BABYLON.Vector3.Zero(),
+      new BABYLON.Vector3(-5, 10, 250),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
@@ -87,7 +87,6 @@ class Viewer extends Component<Props, {}> {
     this.camera.fov = 1;
     this.camera.minZ = 0;
     this.camera.position = new BABYLON.Vector3(-5, 10, 250);
-    this.camera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
 
     this.camera.upperRadiusLimit = 5;
     this.camera.lowerRadiusLimit = 0;
@@ -119,6 +118,7 @@ class Viewer extends Component<Props, {}> {
     BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
       console.log("loading");
     }).then((assetContainer) => {
+      console.log(assetContainer);
       this.assetContainer.push({
         name: "Stadium",
         assetContainer: assetContainer,
