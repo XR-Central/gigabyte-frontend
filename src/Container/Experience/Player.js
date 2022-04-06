@@ -170,7 +170,7 @@ export const inputController = (camera, scene) => {
   );
   if (inputMap["w"]) {
     stopNavigation();
-    localPlayer.parent.position.y = 7.2;
+    localPlayer.parent.position.y = localPlayer.parent.position.y;
     localPlayer.parent.lookAt(
       localPlayer.parent.position.add(cameraForwardRayPositionWithoutY),
       0,

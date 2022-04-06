@@ -15,6 +15,7 @@ import type { SceneEventArgs } from "./Scene";
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
 import {
+  currentPlayerHeight,
   inputController,
   keyboardEvents,
   localPlayer,
@@ -61,7 +62,7 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    // scene.debugLayer.show();
+    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -190,8 +191,8 @@ class Viewer extends Component<Props, {}> {
           element.cameraPosition;
         element.assetContainer.scene.cameras[0].rotation =
           element.cameraRotation;
-        element.assetContainer.scene.cameras[0].alpha = element.cameraAlpha;
-        element.assetContainer.scene.cameras[0].beta = element.cameraBeta;
+        // element.assetContainer.scene.cameras[0].alpha = element.cameraAlpha;
+        // element.assetContainer.scene.cameras[0].beta = element.cameraBeta;
         element.assetContainer.scene.getMeshByName("playerCollider").position =
           element.localPlayerPosition;
         element.assetContainer.scene.getMeshByName("playerCollider").rotation =
