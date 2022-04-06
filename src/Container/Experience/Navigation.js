@@ -1,6 +1,6 @@
 import * as BABYLON from "babylonjs";
 import reticleImg from "../assets/Reticle.png";
-import { localPlayer } from "./Player";
+import { facePoint, localPlayer } from "./Player";
 
 export const enableNavigation = (assetContainer) => {
   for (
@@ -21,12 +21,6 @@ export const enableNavigation = (assetContainer) => {
 };
 
 const loadReticle = (scene, camera) => {
-  // const textureTask = assetManager.addTextureTask(
-  //   "reticle",
-  //   reticleTexture,
-  //   ""
-  // );
-  // textureTask.onSuccess = (task) => {
   const reticle = new BABYLON.MeshBuilder.CreateDisc(
     "reticle",
     {
@@ -82,12 +76,12 @@ export const pointerEvents = (scene, camera) => {
 
               // var cameraForwardRayPosition = camera.getForwardRay().direction;
               // var cameraForwardRayPositionWithoutY = new BABYLON.Vector3(
-              //   cameraForwardRayPosition.x,
+              //   -cameraForwardRayPosition.x,
               //   0,
-              //   cameraForwardRayPosition.z
+              //   -cameraForwardRayPosition.z
               // );
-              // user._children[0].lookAt(
-              //   user._children[0].position.add(
+              // localPlayer.parent.lookAt(
+              //   localPlayer.parent.position.add(
               //     cameraForwardRayPositionWithoutY
               //   ),
               //   0,
@@ -108,7 +102,7 @@ export const pointerEvents = (scene, camera) => {
               // );
 
               localPlayer.parent.position = targetLocation;
-              // localPlayer.parent.lookAt(targetLocation);
+              facePoint(localPlayer.parent, targetLocation);
 
               break;
             }

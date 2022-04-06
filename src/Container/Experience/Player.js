@@ -4,11 +4,6 @@ import Avatar from "../assets/animatedModel1.glb";
 
 import { loadedAnimations } from "./Viewer";
 
-<<<<<<< HEAD
-=======
-// import * as CANNON from "cannon";
-
->>>>>>> fc1e63947a61e8a0b652b4e9dabbf010de0fd67d
 var inputMap = {};
 export let localPlayer;
 
@@ -32,20 +27,9 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       colliderMesh.position = new BABYLON.Vector3(-5, 7.2, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
-<<<<<<< HEAD
       localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
 
       camera.lockedTarget = colliderMesh;
-=======
-      // colliderMesh.physicsImpostor = new BABYLON.PhysicsImpostor(
-      //   colliderMesh,
-      //   BABYLON.PhysicsImpostor.BoxImpostor,
-      //   { mass: 1, restitution: 0.9 },
-      //   scene
-      // );
-
-      console.log(colliderMesh);
->>>>>>> fc1e63947a61e8a0b652b4e9dabbf010de0fd67d
 
       let i = -1;
 
@@ -246,4 +230,56 @@ const applyJerseyToLocalPlayer = (localPlayer, scene) => {
       }
     })
   );
+};
+
+export const facePoint = (rotatingObject, pointToRotateTo) => {
+  // a directional vector from one object to the other one
+  var direction = pointToRotateTo.subtract(rotatingObject.position);
+  console.log(direction);
+
+  var v1 = new BABYLON.Vector3(0, 0, 1);
+  var v2 = direction;
+
+  // calculate the angle for the new direction
+  var angle = Math.acos(BABYLON.Vector3.Dot(v1, v2.normalize()));
+  if (direction.x < 0) angle = angle * -1;
+
+  // calculate both angles in degrees
+  var angleDegrees = Math.round((angle * 180) / Math.PI);
+  var playerRotationDegrees = Math.round(
+    (rotatingObject.rotation.y * 180) / Math.PI
+  );
+
+  // calculate the delta
+  var deltaDegrees = playerRotationDegrees - angleDegrees;
+
+  // check which direction to turn to take the shortest turn
+  if (deltaDegrees > 180) {
+    deltaDegrees = deltaDegrees - 360;
+  } else if (deltaDegrees < -180) {
+    deltaDegrees = deltaDegrees + 360;
+  }
+
+  // rotate until the difference between the object angle and the target angle is no more than 3 degrees
+  if (Math.abs(deltaDegrees) > 3) {
+    var rotationSpeed = Math.round(Math.abs(deltaDegrees));
+
+    if (deltaDegrees > 0) {
+      rotatingObject.rotation.y -= (rotationSpeed * Math.PI) / 180;
+      if (rotatingObject.rotation.y < -Math.PI) {
+        rotatingObject.rotation.y = Math.PI;
+      }
+    }
+    if (deltaDegrees < 0) {
+      rotatingObject.rotation.y += (rotationSpeed * Math.PI) / 180;
+      if (rotatingObject.rotation.y > Math.PI) {
+        rotatingObject.rotation.y = -Math.PI;
+      }
+    }
+    // return true since the rotation is in progress
+    return true;
+  } else {
+    // return false since no rotation needed to be done
+    return false;
+  }
 };
