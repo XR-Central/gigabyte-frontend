@@ -3,7 +3,7 @@ import "./Drawer.css";
 import ChatPanel from "./ChatPanel/ChatPanel";
 import ParticipantPanel from "./ParticipantPanel/ParticipantPanel";
 
-function Drawer({ openChat }) {
+function Drawer({ openChat, setopenchat }) {
   const [selectedTab, setselectedTab] = useState(0);
 
   return (
@@ -27,7 +27,7 @@ function Drawer({ openChat }) {
             Participants
           </button>
         </div>
-        {selectedTab == 0 && <ChatPanel />}
+        {selectedTab == 0 && <ChatPanel setchatopen={setopenchat} />}
         {selectedTab == 1 && <ParticipantPanel />}
       </div>
     </div>

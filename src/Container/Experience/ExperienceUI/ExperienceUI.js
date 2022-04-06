@@ -199,7 +199,7 @@ function ExperienceUI() {
         }}
       ></div> */}
 
-      <Drawer openChat={openChat} />
+      <Drawer setopenchat={setopenChat} openChat={openChat} />
       <Bar
         setopenChat={setopenChat}
         audioMuted={audioMuted}
