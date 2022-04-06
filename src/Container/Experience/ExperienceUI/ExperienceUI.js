@@ -183,7 +183,7 @@ function ExperienceUI() {
     //   </div>
     // </div>
     <div className="exp_Container">
-      <div
+      {/* <div
         id="video"
         style={{
           position: "fixed",
@@ -192,7 +192,7 @@ function ExperienceUI() {
           width: "300px",
           height: "300px",
         }}
-      ></div>
+      ></div> */}
       <div style={{ margin: "1em" }}>
         <button className="exp_BTN">
           Share {<img style={{ width: "30%" }} src={shareLogo} />}

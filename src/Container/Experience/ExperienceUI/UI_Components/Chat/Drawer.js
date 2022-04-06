@@ -128,15 +128,14 @@ function Drawer({ openChat }) {
         </div>
         <div className="chat_input_holder">
           <input className="chat_input" placeholder="Message..." />
-          <button>Emoji</button>
+          <button> {<img style={{ width: "100%" }} src={emojiBtn} />}</button>
           <button
             onClick={() => {
               sendMessage(message);
               setmessage("");
             }}
           >
-            Send
-            {/* {<img style={{width:"50%W"}} src={sendBtn} />} */}
+            {<img style={{ width: "100%" }} src={sendBtn} />}
           </button>
         </div>
       </div>

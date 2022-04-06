@@ -18,6 +18,7 @@
   justify-content: center;
 }
 .Toggler_Container button {
+  cursor: pointer;
   padding: 1em;
   width: 45%;
   border: 0;
@@ -45,6 +46,8 @@
   width: 100%;
   position: absolute;
   bottom: 0;
+  justify-content: space-around;
+  margin-bottom: 0.5em;
 }
 .chat_input {
   width: 70%;
@@ -58,4 +61,11 @@
 [data-openChat="false"] {
   transform: translateX(0px);
   transition: 0.5s ease-in;
+}
+.chat_input_holder button {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 2em;
+  cursor: pointer;
 }

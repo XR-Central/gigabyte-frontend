@@ -87,7 +87,7 @@ const initialiseAudio = async () => {
 const initialiseVideo = async () => {
   try {
     localTracks.videoTrack = await AgoraRTC.createCameraVideoTrack();
-    localTracks.videoTrack.play(document.getElementById("video"));
+    // localTracks.videoTrack.play(document.getElementById("video"));
     store.dispatch(
       UPDATE_LOCAL_AGORA_DATA({
         videoMuted: false,
