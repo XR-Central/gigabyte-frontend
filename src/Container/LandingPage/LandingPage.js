@@ -13,9 +13,6 @@ function LandingPage() {
     <div className="root">
       <div className="navBar-Container">
         <img />
-        <button style={{ marginRight: "4%", width: "284px" }} className="BTN">
-          Get in touch
-        </button>
       </div>
       <Section1 />
       <Section2 />

@@ -1,5 +1,8 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { updateData } from "../../../API/API";
+import { ADD_USER_INFO } from "../../../redux/actions/userDataAction";
+import { store } from "../../../redux/redux";
 import "./UserDetails.css";
 
 function UserDetails({ number }) {
@@ -7,7 +10,7 @@ function UserDetails({ number }) {
   const [lastname, setlastname] = useState("");
   const [email, setemail] = useState("");
   const [city, setcity] = useState("");
-
+  const navigate = useNavigate();
   return (
     <>
       <div className="user_input_Holder">
@@ -38,9 +41,14 @@ function UserDetails({ number }) {
         <button
           className="custom-user-btn BTN"
           onClick={() => {
-            updateData(firstname, lastname, email, city, number).then((e) => {
-              console.log(e);
-            });
+            updateData(firstname, lastname, email, city, "+91" + number)
+              .then((e) => {
+                store.dispatch(ADD_USER_INFO(e));
+                navigate("/avatar");
+              })
+              .catch((e) => {
+                console.log(e);
+              });
           }}
         >
           Enter Metaverse

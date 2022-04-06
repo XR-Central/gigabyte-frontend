@@ -55,11 +55,11 @@
   padding-block: 1em;
 }
 [data-openChat="true"] {
-  transform: translateX(333px);
+  transform: translateX(0px);
   transition: 0.5s ease-in-out;
 }
 [data-openChat="false"] {
-  transform: translateX(0px);
+  transform: translateX(333px);
   transition: 0.5s ease-in;
 }
 .chat_input_holder button {
