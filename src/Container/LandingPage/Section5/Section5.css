@@ -57,13 +57,14 @@
 .input_container .custom-btn {
   width: 100%;
   background: transparent;
-  border-color: #eb5a02;
-  color: #eb5a02;
+  border-color: white;
+  color: white;
 }
 
 .input_container .custom-btn:hover {
   background-color: white;
   border-color: white;
+  color: #eb5a02;
 }
 @media only screen and (max-width: 1200px) {
   .section5_root {

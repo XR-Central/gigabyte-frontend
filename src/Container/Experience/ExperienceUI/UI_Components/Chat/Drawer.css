@@ -1,11 +1,12 @@
 .drawer {
   height: 100vh;
   width: 333px;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.95);
   position: fixed;
   z-index: 2;
   top: 0;
   right: 0;
+  backdrop-filter: blur(5px);
 }
 .chat_container {
   position: relative;
