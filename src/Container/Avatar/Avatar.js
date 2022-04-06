@@ -70,8 +70,6 @@ export default function Avatar() {
 
     const selectedGender = Object.keys(data["Gender"])[indexes["Gender"]];
     const arr = data["Gender"][selectedGender][selectedProperty];
-    console.log(arr);
-    console.log(selectedProperty);
 
     index++;
     if (index > arr) {
@@ -89,8 +87,6 @@ export default function Avatar() {
 
     const selectedGender = Object.keys(data["Gender"])[indexes["Gender"]];
     const arr = data["Gender"][selectedGender][selectedProperty];
-    console.log(arr);
-    console.log(selectedProperty);
 
     index--;
     if (index < 0) {
@@ -218,7 +214,6 @@ export default function Avatar() {
             <button
               className="BTN customiser-btn"
               onClick={() => {
-                console.log(indexes);
                 store.dispatch(AVATAR_DATA(indexes));
                 navigate("/experience");
               }}

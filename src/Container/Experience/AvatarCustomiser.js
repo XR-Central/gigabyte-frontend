@@ -82,7 +82,6 @@ class AvatarCustomiser extends Component<Props, {}> {
         this.animationGroups = animationGroups;
         mesh[0].animations.push(...this.animationGroups);
         mesh[0].animations[3].play(true);
-        console.log(mesh);
         const shadow = BABYLON.MeshBuilder.CreateDisc(
           "shadow",
           { radius: 7 },
@@ -142,13 +141,11 @@ class AvatarCustomiser extends Component<Props, {}> {
     //     ch_mesh.setEnabled(false);
     //   }
     // });
-    console.log(`${propName}_${this.selectedProps[propName]}`);
     let propMesh =
       this.scene.getMeshByName(`${propName}_${this.selectedProps[propName]}`) ||
       this.scene.getTransformNodeByName(
         `${propName}_${this.selectedProps[propName]}`
       );
-    console.log(propMesh);
     propMesh.setEnabled(false);
     this.selectedProps[propName] = i;
     propMesh =

@@ -1,5 +1,6 @@
 import * as BABYLON from "babylonjs";
 import reticleImg from "../assets/Reticle.png";
+import { importedanimationGroups, localPlayer } from "./Player";
 
 export const enableNavigation = (assetContainer) => {
   for (
@@ -9,6 +10,7 @@ export const enableNavigation = (assetContainer) => {
   ) {
     const element = assetContainer.meshes[0]._children[index];
     if (element.name === "navmesh") {
+      element.checkCollisions = true;
       element.metadata.tag = "navigationFloor";
       element.enablePointerMoveEvents = true;
     } else if (element.name === "collider") {
@@ -19,12 +21,6 @@ export const enableNavigation = (assetContainer) => {
 };
 
 const loadReticle = (scene, camera) => {
-  // const textureTask = assetManager.addTextureTask(
-  //   "reticle",
-  //   reticleTexture,
-  //   ""
-  // );
-  // textureTask.onSuccess = (task) => {
   const reticle = new BABYLON.MeshBuilder.CreateDisc(
     "reticle",
     {
@@ -45,7 +41,20 @@ const loadReticle = (scene, camera) => {
   return reticle;
 };
 
+let targetLocation = null;
+
+export const stopNavigation = () => {
+  targetLocation = null;
+};
 export const pointerEvents = (scene, camera) => {
+  scene.registerBeforeRender(function () {
+    if (targetLocation) {
+      if (facePoint(localPlayer.parent, targetLocation) == false) {
+        moveToTarget(localPlayer.parent, targetLocation);
+      }
+    }
+  });
+
   const reticle = loadReticle(scene, camera);
   scene.onPointerObservable.add((pointerInfo) => {
     switch (pointerInfo.type) {
@@ -72,37 +81,12 @@ export const pointerEvents = (scene, camera) => {
         if (pointerInfo.pickInfo.pickedMesh) {
           switch (pointerInfo.pickInfo.pickedMesh.name) {
             case "navmesh": {
-              const targetLocation = new BABYLON.Vector3(
+              targetLocation = new BABYLON.Vector3(
                 pointerInfo.pickInfo.pickedPoint.x,
-                camera.position.y,
+                localPlayer.parent.position.y,
                 pointerInfo.pickInfo.pickedPoint.z
               );
 
-              // var cameraForwardRayPosition = camera.getForwardRay().direction;
-              // var cameraForwardRayPositionWithoutY = new BABYLON.Vector3(
-              //   cameraForwardRayPosition.x,
-              //   0,
-              //   cameraForwardRayPosition.z
-              // );
-              // user._children[0].lookAt(
-              //   user._children[0].position.add(
-              //     cameraForwardRayPositionWithoutY
-              //   ),
-              //   0,
-              //   0,
-              //   0
-              // );
-              BABYLON.Animation.CreateAndStartAnimation(
-                "Movement",
-                camera,
-                "position",
-                50,
-                60,
-                camera.position,
-                targetLocation,
-                BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT,
-                undefined
-              );
               break;
             }
           }
@@ -111,3 +95,67 @@ export const pointerEvents = (scene, camera) => {
     }
   });
 };
+
+function moveToTarget(objectToMove, pointToMoveTo) {
+  var moveVector = pointToMoveTo.subtract(objectToMove.position);
+  if (moveVector.length() > 0.1) {
+    moveVector = moveVector.normalize();
+    moveVector = moveVector.scale(0.08);
+    importedanimationGroups[4].play(false);
+    objectToMove.moveWithCollisions(moveVector);
+  } else {
+    targetLocation = null;
+    importedanimationGroups[4].stop();
+  }
+}
+
+function facePoint(rotatingObject, pointToRotateTo) {
+  // a directional vector from one object to the other one
+  var direction = pointToRotateTo.subtract(rotatingObject.position);
+
+  var v1 = new BABYLON.Vector3(0, 0, 1);
+  var v2 = direction;
+
+  // calculate the angle for the new direction
+  var angle = Math.acos(BABYLON.Vector3.Dot(v1, v2.normalize()));
+  if (direction.x < 0) angle = angle * -1;
+
+  // calculate both angles in degrees
+  var angleDegrees = Math.round((angle * 180) / Math.PI);
+  var playerRotationDegrees = Math.round(
+    (rotatingObject.rotation.y * 180) / Math.PI
+  );
+
+  // calculate the delta
+  var deltaDegrees = playerRotationDegrees - angleDegrees + 180;
+
+  // check which direction to turn to take the shortest turn
+  if (deltaDegrees > 180) {
+    deltaDegrees = deltaDegrees - 360;
+  } else if (deltaDegrees < -180) {
+    deltaDegrees = deltaDegrees + 360;
+  }
+
+  // rotate until the difference between the object angle and the target angle is no more than 3 degrees
+  if (Math.abs(deltaDegrees) > 3) {
+    var rotationSpeed = Math.round(Math.abs(deltaDegrees));
+
+    if (deltaDegrees > 0) {
+      rotatingObject.rotation.y -= (rotationSpeed * Math.PI) / 180;
+      if (rotatingObject.rotation.y < -Math.PI) {
+        rotatingObject.rotation.y = Math.PI;
+      }
+    }
+    if (deltaDegrees < 0) {
+      rotatingObject.rotation.y += (rotationSpeed * Math.PI) / 180;
+      if (rotatingObject.rotation.y > Math.PI) {
+        rotatingObject.rotation.y = -Math.PI;
+      }
+    }
+    // return true since the rotation is in progress
+    return true;
+  } else {
+    // return false since no rotation needed to be done
+    return false;
+  }
+}

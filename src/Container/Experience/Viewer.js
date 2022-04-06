@@ -2,23 +2,26 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Avatar from "../assets/Animated.glb";
-import { joinRoom } from "./Network";
-
-import ReticleTexture from "../assets/Reticle.png";
-import Stadium from "../assets/Stadium_Outer2.glb";
-import Lounge from "../assets/Gigabyte Experience Lounge_Baked.glb";
-import FanZone from "../assets/MeetGreet.glb";
+import Stadium from "../../assets/Stadium1.glb";
+import Lounge from "../../assets/Gigabyte Experience Lounge.glb";
+import FanZone from "../../assets/MeetGreet.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
-import { SceneLoader } from "babylonjs";
 
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
-import { spawnLocalPlayer } from "./Player";
+import {
+  currentPlayerHeight,
+  inputController,
+  keyboardEvents,
+  localPlayer,
+  spawnLocalPlayer,
+} from "./Player";
+import { setUpButtons, switchZone } from "./Interaction";
 
 export let loadedAnimations;
+export let assetContainersHolder = [];
 
 type Props = {
   setLoadingPercent: any,
@@ -33,7 +36,6 @@ class Viewer extends Component<Props, {}> {
     this.scene = "";
     this.camera = "";
     this.light = "";
-    this.assetContainer = [];
 
     this.state = {};
   }
@@ -43,22 +45,20 @@ class Viewer extends Component<Props, {}> {
     this.canvas = canvas;
     this.engine = engine;
     this.scene = scene;
-
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
-    this.extractAnimations();
     engine.hideLoadingUI();
 
     document.addEventListener("keypress", (e) => {
       if (e.key === "f") {
-        this.switchZone("FanZone");
+        switchZone("FanZone");
       }
       if (e.key === "l") {
-        this.switchZone("Lounge");
+        switchZone("Lounge");
       }
       if (e.key === "q") {
-        this.switchZone("Stadium");
+        switchZone("Stadium");
       }
     });
 
@@ -66,28 +66,38 @@ class Viewer extends Component<Props, {}> {
 
     engine.runRenderLoop(() => {
       if (scene) {
+        // this.camera.radius = 5;
+        inputController(this.camera, scene);
         scene.render();
       }
     });
   };
 
   setupCamera = () => {
-    this.camera = new BABYLON.FreeCamera(
+    this.camera = new BABYLON.ArcRotateCamera(
       "Camera",
+      1.57,
+      1.3,
+      5,
       new BABYLON.Vector3(-5, 10, 250),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
-    this.camera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
+    this.camera.checkCollisions = true;
     // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
     this.camera.fov = 1;
     this.camera.minZ = 0;
+    this.camera.position = new BABYLON.Vector3(-5, 10, 250);
+
+    this.camera.upperRadiusLimit = 5;
+    this.camera.lowerRadiusLimit = 0;
+    // this.scene.enablePhysics(null, new BABYLON.CannonJSPlugin());
 
     //Enable WASD keys for Free Camera
-    this.camera.keysUp.push(87); // "w"
-    this.camera.keysLeft.push(65); // "a"
-    this.camera.keysDown.push(83); // "s"
-    this.camera.keysRight.push(68); // "d"
+    // this.camera.keysUp.push(87); // "w"
+    // this.camera.keysLeft.push(65); // "a"
+    // this.camera.keysDown.push(83); // "s"
+    // this.camera.keysRight.push(68); // "d"
   };
 
   setupLights = () => {
@@ -109,18 +119,24 @@ class Viewer extends Component<Props, {}> {
     BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
       console.log("loading");
     }).then((assetContainer) => {
-      this.assetContainer.push({
+      assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
         cameraPosition: new BABYLON.Vector3(-5, 10, 250),
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
+        cameraAlpha: 1.57,
+        cameraBeta: 1.3,
+        localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
+        localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
       enableNavigation(assetContainer);
       spawnLocalPlayer("Me", this.camera, this.scene);
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
-      joinRoom(this.camera, this.scene, {});
+      // joinRoom(this.camera, this.scene, {});
+      setUpButtons(this.scene);
+      keyboardEvents(this.scene);
       this.setupLounge();
       this.setupFanZone();
     });
@@ -133,11 +149,12 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((loungeAssetContainer) => {
-      this.assetContainer.push({
+      assetContainersHolder.push({
         name: "Lounge",
         assetContainer: loungeAssetContainer,
-        cameraPosition: new BABYLON.Vector3(0, 3, 15),
-        cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
+
+        localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
+        localPlayerRotation: new BABYLON.Vector3(0, 0.12, 0),
       });
     });
   };
@@ -149,41 +166,13 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((fanzoneAssetContainer) => {
-      this.assetContainer.push({
+      assetContainersHolder.push({
         name: "FanZone",
         assetContainer: fanzoneAssetContainer,
-        cameraPosition: new BABYLON.Vector3(0, 3, 0),
-        cameraRotation: new BABYLON.Vector3(0, Math.PI / 2, 0),
+        localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
+        localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
-      console.log(this.assetContainer);
     });
-  };
-
-  switchZone = (zoneName) => {
-    for (let index = 0; index < this.assetContainer.length; index++) {
-      const element = this.assetContainer[index];
-      if (element.name === zoneName) {
-        element.assetContainer.addAllToScene();
-        element.assetContainer.scene.cameras[0].position =
-          element.cameraPosition;
-        element.assetContainer.scene.cameras[0].rotation =
-          element.cameraRotation;
-      } else {
-        element.assetContainer.removeAllFromScene();
-      }
-    }
-  };
-
-  extractAnimations = () => {
-    BABYLON.SceneLoader.ImportMesh(
-      "",
-      Avatar,
-      "",
-      this.scene,
-      (loadedMeshes, undefined, skeleton, animationGroup) => {
-        loadedAnimations = animationGroup;
-      }
-    );
   };
 
   render() {
