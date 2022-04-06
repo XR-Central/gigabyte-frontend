@@ -98,8 +98,6 @@ export const pointerEvents = (scene, camera) => {
 
 function moveToTarget(objectToMove, pointToMoveTo) {
   var moveVector = pointToMoveTo.subtract(objectToMove.position);
-  //console.log(moveVector.length());
-
   if (moveVector.length() > 0.1) {
     moveVector = moveVector.normalize();
     moveVector = moveVector.scale(0.08);

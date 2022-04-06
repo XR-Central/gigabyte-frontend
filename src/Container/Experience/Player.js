@@ -14,7 +14,6 @@ export let localPlayer;
 export const spawnLocalPlayer = (name, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
-      console.log(loadedMesh);
       //set config
       const avatarConfig = store.getState().AvatarReducer;
 
@@ -24,13 +23,12 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
       localPlayer.animations[3].play(true);
-      console.log(localPlayer);
       setCharacter(localPlayer, avatarConfig);
 
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
       localPlayer.rotation = new BABYLON.Vector3.Zero();
-      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("collider");
+      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("playerCollider");
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
       colliderMesh.position = new BABYLON.Vector3(-5, 7.2, 250);
@@ -121,14 +119,12 @@ export const keyboardEvents = (scene) => {
 };
 
 const setCharacter = (rootMesh, avatarConfig) => {
-  console.log(rootMesh);
   const meshes = rootMesh._children[0].getChildren();
   meshes.forEach((ch_mesh) => {
     switch (ch_mesh.name.split("_")[0]) {
       case "Hair":
         ch_mesh.setEnabled(false);
         if (ch_mesh.name.split("_")[1] == avatarConfig.Hair) {
-          console.log("hello");
           ch_mesh.setEnabled(true);
         }
         break;
@@ -212,7 +208,6 @@ export const inputController = (camera, scene) => {
 };
 
 function switchAnimation(skeleton, animIndex) {
-  console.log(animIndex);
   if (skeleton["animPlaying"]) {
     console.log("disposing old anim", skeleton["animPlaying"]);
     skeleton["animPlaying"].stop();
