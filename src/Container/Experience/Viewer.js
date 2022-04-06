@@ -14,6 +14,7 @@ import type { SceneEventArgs } from "./Scene";
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
 import {
+  currentPlayerHeight,
   inputController,
   keyboardEvents,
   localPlayer,
@@ -75,10 +76,10 @@ class Viewer extends Component<Props, {}> {
   setupCamera = () => {
     this.camera = new BABYLON.ArcRotateCamera(
       "Camera",
-      1.52,
-      1.204,
+      1.57,
+      1.3,
       5,
-      BABYLON.Vector3.Zero(),
+      new BABYLON.Vector3(-5, 10, 250),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
@@ -87,7 +88,6 @@ class Viewer extends Component<Props, {}> {
     this.camera.fov = 1;
     this.camera.minZ = 0;
     this.camera.position = new BABYLON.Vector3(-5, 10, 250);
-    this.camera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
 
     this.camera.upperRadiusLimit = 5;
     this.camera.lowerRadiusLimit = 0;
@@ -119,11 +119,16 @@ class Viewer extends Component<Props, {}> {
     BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
       console.log("loading");
     }).then((assetContainer) => {
+      console.log(assetContainer);
       this.assetContainer.push({
         name: "Stadium",
         assetContainer: assetContainer,
         cameraPosition: new BABYLON.Vector3(-5, 10, 250),
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
+        cameraAlpha: 1.57,
+        cameraBeta: 1.3,
+        localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
+        localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
       enableNavigation(assetContainer);
       spawnLocalPlayer("Me", this.camera, this.scene);
@@ -150,6 +155,10 @@ class Viewer extends Component<Props, {}> {
         assetContainer: loungeAssetContainer,
         cameraPosition: new BABYLON.Vector3(0, 3, 15),
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
+        cameraAlpha: 1.57,
+        cameraBeta: 1.3,
+        localPlayerPosition: new BABYLON.Vector3(0, 1.2, -15),
+        localPlayerRotation: new BABYLON.Vector3(0, Math.PI, 0),
       });
     });
   };
@@ -166,6 +175,10 @@ class Viewer extends Component<Props, {}> {
         assetContainer: fanzoneAssetContainer,
         cameraPosition: new BABYLON.Vector3(0, 3, 0),
         cameraRotation: new BABYLON.Vector3(0, Math.PI / 2, 0),
+        cameraAlpha: 1.57,
+        cameraBeta: 1.3,
+        localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
+        localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
     });
   };
@@ -175,10 +188,16 @@ class Viewer extends Component<Props, {}> {
       const element = this.assetContainer[index];
       if (element.name === zoneName) {
         element.assetContainer.addAllToScene();
-        element.assetContainer.scene.cameras[0].position =
+        element.assetContainer.scene.cameras[0]._position =
           element.cameraPosition;
         element.assetContainer.scene.cameras[0].rotation =
           element.cameraRotation;
+        // element.assetContainer.scene.cameras[0].alpha = element.cameraAlpha;
+        // element.assetContainer.scene.cameras[0].beta = element.cameraBeta;
+        element.assetContainer.scene.getMeshByName("playerCollider").position =
+          element.localPlayerPosition;
+        element.assetContainer.scene.getMeshByName("playerCollider").rotation =
+          element.localPlayerRotation;
       } else {
         element.assetContainer.removeAllFromScene();
       }
