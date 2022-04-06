@@ -4,10 +4,9 @@ import emojiLogo from "../../assets/Emoji.png";
 import MessageLogo from "../../assets/Message.png";
 import Mic from "../../assets/Mic.png";
 import Exit from "../../assets/Exit.png";
-import Options from "../../assets/options.png";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import videoOff from "../../assets/videoOff.png";
 import micOff from "../../assets/micOff.png";
+import shareLogo from "../../assets/shareIcon.png";
 import {
   toggleAudio,
   toggleVideo,
@@ -34,9 +33,7 @@ function Bar({ audioMuted, videoMuted, setopenChat, openChat }) {
             />
           }
         </button>
-        <button className="exp_BTN">
-          {<img style={{ width: "18px" }} src={emojiLogo} />}
-        </button>
+
         <button
           className="exp_BTN"
           style={{
@@ -48,6 +45,8 @@ function Bar({ audioMuted, videoMuted, setopenChat, openChat }) {
         >
           {<img style={{ width: "18px" }} src={audioMuted ? micOff : Mic} />}
         </button>
+      </div>
+      <div className="right_container">
         <button
           className="exp_BTN"
           onClick={() => {
@@ -56,16 +55,14 @@ function Bar({ audioMuted, videoMuted, setopenChat, openChat }) {
         >
           {<img style={{ width: "18px" }} src={MessageLogo} />}
         </button>
-      </div>
-      <div className="right_container">
+        <button className="exp_BTN">
+          {<img style={{ width: "18px" }} src={emojiLogo} />}
+        </button>
+        <button className="exp_BTN">
+          {<img style={{ width: "18px" }} src={shareLogo} />}
+        </button>
         <button className="exp_BTN">
           {<img style={{ width: "18px" }} src={Exit} />}
-        </button>
-        <button className="exp_BTN">
-          {<InfoOutlinedIcon fontSize="large" style={{ width: "18px" }} />}
-        </button>
-        <button className="exp_BTN">
-          {<img style={{ width: "18px" }} src={Options} />}
         </button>
       </div>
     </div>

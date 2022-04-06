@@ -87,7 +87,7 @@ export const updateData = async (firstname, lastname, email, city, number) => {
 
   let bodyContent = JSON.stringify({
     number: number,
-    FirstNam: firstname,
+    FirstName: firstname,
     LastName: lastname,
     Email: email,
     City: city,

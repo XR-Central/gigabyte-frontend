@@ -28,6 +28,7 @@
 }
 .section4_root .custom-BTN:hover {
   background-color: white;
+  border-color: white;
 }
 .brand_Container {
   display: flex;

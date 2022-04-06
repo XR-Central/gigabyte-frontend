@@ -36,7 +36,7 @@
   width: 30%;
 }
 .statsHolder h1 {
-  color: #eb5a02;
+  color: white;
   font-size: var(--stats-heading_PC);
 }
 
@@ -50,6 +50,8 @@
   height: auto;
 }
 .data-container h4 {
+  font-weight: 400;
+  line-height: 2em;
   color: white;
   overflow: hidden;
   margin: 0;

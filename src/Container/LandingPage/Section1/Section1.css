@@ -1,6 +1,9 @@
 .section1-container {
   background-color: #b5b5b9;
+  background-image: url(../../LandingPage/Assets/LandinPage.png);
   height: inherit;
+  background-repeat: no-repeat;
+  background-size: cover;
   width: inherit;
   display: flex;
   justify-content: center;
@@ -16,22 +19,19 @@
 }
 .section1-container button {
   width: 284px;
-  background-color: white;
+  background: transparent;
   border-color: #eb5a02;
   color: #eb5a02;
 }
+
 .section1-container button:hover {
-  background-color: #eb5a02;
+  background-color: white;
   border-color: white;
-  color: white;
 }
 .section1-container .header1 {
   color: white;
 }
 .section1-container .header2 {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
   background: linear-gradient(242.29deg, #ff00ff 25.29%, #46e6e6 103.65%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -39,6 +39,7 @@
 @media only screen and (max-width: 1200px) {
   .section1-container {
     padding-top: 3em;
+    background-image: url(../../LandingPage/Assets/landingBGMobile.png);
   }
   .section1-container h1 {
     text-align: center;

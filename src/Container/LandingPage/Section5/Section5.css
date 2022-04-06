@@ -56,15 +56,14 @@
 }
 .input_container .custom-btn {
   width: 100%;
-  background-color: #eb5a02;
-  color: white;
+  background: transparent;
   border-color: #eb5a02;
+  color: #eb5a02;
 }
 
 .input_container .custom-btn:hover {
   background-color: white;
-  border-color: #eb5a02;
-  color: #eb5a02;
+  border-color: white;
 }
 @media only screen and (max-width: 1200px) {
   .section5_root {
@@ -81,5 +80,8 @@
   .section5_container_2 {
     width: 80%;
     margin: 1em;
+  }
+  .section5_container_2 header {
+    font-size: var(--fontSize_Heading2_Mobile);
   }
 }
