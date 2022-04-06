@@ -20,9 +20,10 @@ import {
   localPlayer,
   spawnLocalPlayer,
 } from "./Player";
-import { setUpButtons } from "./Interaction";
+import { setUpButtons, switchZone } from "./Interaction";
 
 export let loadedAnimations;
+export let assetContainersHolder = [];
 
 type Props = {};
 
@@ -35,7 +36,6 @@ class Viewer extends Component<Props, {}> {
     this.scene = "";
     this.camera = "";
     this.light = "";
-    this.assetContainer = [];
 
     this.state = {};
   }
@@ -52,13 +52,13 @@ class Viewer extends Component<Props, {}> {
 
     document.addEventListener("keypress", (e) => {
       if (e.key === "f") {
-        this.switchZone("FanZone");
+        switchZone("FanZone");
       }
       if (e.key === "l") {
-        this.switchZone("Lounge");
+        switchZone("Lounge");
       }
       if (e.key === "q") {
-        this.switchZone("Stadium");
+        switchZone("Stadium");
       }
     });
 
@@ -120,7 +120,7 @@ class Viewer extends Component<Props, {}> {
       console.log("loading");
     }).then((assetContainer) => {
       console.log(assetContainer);
-      this.assetContainer.push({
+      assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
         cameraPosition: new BABYLON.Vector3(-5, 10, 250),
@@ -150,15 +150,12 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((loungeAssetContainer) => {
-      this.assetContainer.push({
+      assetContainersHolder.push({
         name: "Lounge",
         assetContainer: loungeAssetContainer,
-        cameraPosition: new BABYLON.Vector3(0, 3, 15),
-        cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
-        cameraAlpha: 1.57,
-        cameraBeta: 1.3,
-        localPlayerPosition: new BABYLON.Vector3(0, 1.2, -15),
-        localPlayerRotation: new BABYLON.Vector3(0, Math.PI, 0),
+
+        localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
+        localPlayerRotation: new BABYLON.Vector3(0, 0.12, 0),
       });
     });
   };
@@ -170,38 +167,13 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((fanzoneAssetContainer) => {
-      this.assetContainer.push({
+      assetContainersHolder.push({
         name: "FanZone",
         assetContainer: fanzoneAssetContainer,
-        cameraPosition: new BABYLON.Vector3(0, 3, 0),
-        cameraRotation: new BABYLON.Vector3(0, Math.PI / 2, 0),
-        cameraAlpha: 1.57,
-        cameraBeta: 1.3,
         localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
     });
-  };
-
-  switchZone = (zoneName) => {
-    for (let index = 0; index < this.assetContainer.length; index++) {
-      const element = this.assetContainer[index];
-      if (element.name === zoneName) {
-        element.assetContainer.addAllToScene();
-        element.assetContainer.scene.cameras[0]._position =
-          element.cameraPosition;
-        element.assetContainer.scene.cameras[0].rotation =
-          element.cameraRotation;
-        // element.assetContainer.scene.cameras[0].alpha = element.cameraAlpha;
-        // element.assetContainer.scene.cameras[0].beta = element.cameraBeta;
-        element.assetContainer.scene.getMeshByName("playerCollider").position =
-          element.localPlayerPosition;
-        element.assetContainer.scene.getMeshByName("playerCollider").rotation =
-          element.localPlayerRotation;
-      } else {
-        element.assetContainer.removeAllFromScene();
-      }
-    }
   };
 
   render() {
