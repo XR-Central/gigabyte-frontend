@@ -168,7 +168,7 @@ export const inputController = (camera, scene) => {
     0,
     -cameraForwardRayPosition.z
   );
-  if (inputMap["w"]) {
+  if (inputMap["w"] || inputMap["W"]) {
     stopNavigation();
     localPlayer.parent.position.y = localPlayer.parent.position.y;
     localPlayer.parent.lookAt(
@@ -194,17 +194,11 @@ export const inputController = (camera, scene) => {
     const runningAnim = scene.getAnimationGroupByName("running");
     runningAnim.play(false);
   }
-  if (inputMap["s"]) {
+  if (inputMap["s"] || inputMap["S"]) {
     localPlayer.parent.moveWithCollisions(
       localPlayer.forward.scaleInPlace(-0.1)
     );
   }
-  // if (inputMap["a"]) {
-  //   localPlayer.addRotation(0, -0.01, 0);
-  // }
-  // if (inputMap["d"]) {
-  //   localPlayer.addRotation(0, 0.01, 0);
-  // }
 };
 
 function switchAnimation(skeleton, animIndex) {
