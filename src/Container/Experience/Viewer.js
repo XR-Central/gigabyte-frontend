@@ -4,8 +4,7 @@ import "babylonjs-loaders";
 
 import { joinRoom } from "./Network";
 
-import ReticleTexture from "../assets/Reticle.png";
-import Stadium from "../../assets/Stadium_Outer3.glb";
+import Stadium from "../../assets/Stadium1.glb";
 import Lounge from "../../assets/Gigabyte Experience Lounge_Baked.glb";
 import FanZone from "../../assets/MeetGreet.glb";
 
@@ -20,6 +19,7 @@ import {
   localPlayer,
   spawnLocalPlayer,
 } from "./Player";
+import { setUpButtons } from "./Interaction";
 
 export let loadedAnimations;
 
@@ -131,6 +131,7 @@ class Viewer extends Component<Props, {}> {
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
       // joinRoom(this.camera, this.scene, {});
+      setUpButtons(this.scene);
       keyboardEvents(this.scene);
       this.setupLounge();
       this.setupFanZone();
