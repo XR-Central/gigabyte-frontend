@@ -1,6 +1,6 @@
 import * as BABYLON from "babylonjs";
 import reticleImg from "../assets/Reticle.png";
-import { localPlayer } from "./Player";
+import { importedanimationGroups, localPlayer } from "./Player";
 
 export const enableNavigation = (assetContainer) => {
   for (
@@ -103,9 +103,11 @@ function moveToTarget(objectToMove, pointToMoveTo) {
   if (moveVector.length() > 0.1) {
     moveVector = moveVector.normalize();
     moveVector = moveVector.scale(0.08);
+    importedanimationGroups[4].play(false);
     objectToMove.moveWithCollisions(moveVector);
   } else {
     targetLocation = null;
+    importedanimationGroups[4].stop();
   }
 }
 

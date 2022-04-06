@@ -6,17 +6,25 @@ import { stopNavigation } from "./Navigation";
 import { loadedAnimations } from "./Viewer";
 
 var inputMap = {};
+
+export let importedanimationGroups = [];
+
 export let localPlayer;
 
 export const spawnLocalPlayer = (name, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
+      console.log(loadedMesh);
       //set config
       const avatarConfig = store.getState().AvatarReducer;
 
       let secondSkeleton = loadedMesh.skeletons[0];
 
       localPlayer = loadedMesh.meshes[0];
+      importedanimationGroups = loadedMesh.animationGroups;
+      localPlayer.animations.push(...importedanimationGroups);
+      localPlayer.animations[3].play(true);
+      console.log(localPlayer);
       setCharacter(localPlayer, avatarConfig);
 
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);

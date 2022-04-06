@@ -86,6 +86,8 @@ class Viewer extends Component<Props, {}> {
     // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
     this.camera.fov = 1;
     this.camera.minZ = 0;
+    this.camera.position = new BABYLON.Vector3(-5, 10, 250);
+    this.camera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
 
     this.camera.upperRadiusLimit = 5;
     this.camera.lowerRadiusLimit = 0;
