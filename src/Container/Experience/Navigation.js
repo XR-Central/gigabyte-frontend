@@ -1,5 +1,6 @@
 import * as BABYLON from "babylonjs";
 import reticleImg from "../assets/Reticle.png";
+import { localPlayer } from "./Player";
 
 export const enableNavigation = (assetContainer) => {
   for (
@@ -12,7 +13,6 @@ export const enableNavigation = (assetContainer) => {
       element.checkCollisions = true;
       element.metadata.tag = "navigationFloor";
       element.enablePointerMoveEvents = true;
-      element.isVisible = false;
     } else if (element.name === "collider") {
       element.checkCollisions = true;
       element.isPickable = false;
@@ -76,7 +76,7 @@ export const pointerEvents = (scene, camera) => {
             case "navmesh": {
               const targetLocation = new BABYLON.Vector3(
                 pointerInfo.pickInfo.pickedPoint.x,
-                camera.position.y,
+                localPlayer.parent.position.y,
                 pointerInfo.pickInfo.pickedPoint.z
               );
 
@@ -94,17 +94,22 @@ export const pointerEvents = (scene, camera) => {
               //   0,
               //   0
               // );
-              BABYLON.Animation.CreateAndStartAnimation(
-                "Movement",
-                camera,
-                "position",
-                50,
-                60,
-                camera.position,
-                targetLocation,
-                BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT,
-                undefined
-              );
+              ///asdadadasdasd
+              // BABYLON.Animation.CreateAndStartAnimation(
+              //   "Movement",
+              //   localPlayer.parent,
+              //   "position",
+              //   50,
+              //   60,
+              //   localPlayer.parent.position,
+              //   targetLocation,
+              //   BABYLON.Animation.ANIMATIONLOOPMODE_CONSTANT,
+              //   undefined
+              // );
+
+              localPlayer.parent.position = targetLocation;
+              // localPlayer.parent.lookAt(targetLocation);
+
               break;
             }
           }

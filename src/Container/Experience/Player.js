@@ -4,8 +4,6 @@ import Avatar from "../assets/animatedModel1.glb";
 
 import { loadedAnimations } from "./Viewer";
 
-import * as CANNON from "cannon";
-
 var inputMap = {};
 export let localPlayer;
 
@@ -20,37 +18,19 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer = loadedMesh.meshes[0];
       setCharacter(localPlayer, avatarConfig);
 
-      camera.lockedTarget = localPlayer;
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
       localPlayer.name = name;
-      localPlayer.position = new BABYLON.Vector3(-5, 6, 250);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
       const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("collider");
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
-      colliderMesh.position = new BABYLON.Vector3(-5, 8.4, 250);
+      colliderMesh.position = new BABYLON.Vector3(-5, 7.2, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
+      localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
 
-      // window.CANNON = CANNON;
-      // scene.enablePhysics();
+      camera.lockedTarget = colliderMesh;
 
-      // // const physicsEngine = scene.getPhysicsEngine();
-      // colliderMesh.physicsImpostor = new BABYLON.PhysicsImpostor(
-      //   colliderMesh,
-      //   BABYLON.PhysicsImpostor.CylinderImpostor,
-      //   { mass: 1, friction: 0, restitution: 0.3 },
-      //   scene
-      // );
-      // const navMesh = scene.getMeshByName("navmesh");
-      // navMesh.physicsImpostor = new BABYLON.PhysicsImpostor(
-      //   navMesh,
-      //   BABYLON.PhysicsImpostor.BoxImpostor,
-      //   { mass: 0, friction: 0, restitution: 0.7 },
-      //   scene
-      // );
-
-      scene.getMaterialByName("transparentMat").alpha = 0;
       let i = -1;
 
       scene.getAnimationGroupByName("idle").play(true);

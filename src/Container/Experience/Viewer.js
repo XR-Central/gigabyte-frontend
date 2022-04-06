@@ -61,7 +61,7 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    // scene.debugLayer.show();
+    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -127,7 +127,7 @@ class Viewer extends Component<Props, {}> {
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
-      joinRoom(this.camera, this.scene, {});
+      // joinRoom(this.camera, this.scene, {});
       keyboardEvents(this.scene);
       this.setupLounge();
       this.setupFanZone();
