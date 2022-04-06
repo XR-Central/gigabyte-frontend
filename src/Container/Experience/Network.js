@@ -23,7 +23,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
   return player;
 };
 
-export const joinRoom = (camera, scene, avatarConfig) => {
+export const joinRoom = (scene, avatarConfig) => {
   currentScene = scene;
   const user_ID = store.getState().UserReducer.userData.UUID;
   const user_Name = Math.random(1, 2).toString();
