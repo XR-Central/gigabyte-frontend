@@ -9,6 +9,8 @@ import FanZone from "../../assets/MeetGreet.glb";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 
+import { store } from "../../redux/redux";
+
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
 import {
@@ -130,7 +132,11 @@ class Viewer extends Component<Props, {}> {
         localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
       enableNavigation(assetContainer);
-      spawnLocalPlayer("Me", this.camera, this.scene);
+      spawnLocalPlayer(
+        store.getState().UserReducer.userData.UUID,
+        this.camera,
+        this.scene
+      );
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);

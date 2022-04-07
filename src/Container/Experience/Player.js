@@ -5,6 +5,7 @@ import { stopNavigation } from "./Navigation";
 
 import { loadedAnimations } from "./Viewer";
 import { joinRoom } from "./Network";
+import * as GUI from "babylonjs-gui";
 
 var inputMap = {};
 
@@ -30,15 +31,17 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       joinRoom(scene, avatarConfig);
 
       localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
-      localPlayer.name = name;
+      localPlayer.name = "me";
+      addNamePlate("Me", localPlayer, scene, true);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
-      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule("playerCollider");
+      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule(name, {}, scene);
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
       colliderMesh.position = new BABYLON.Vector3(-5, 7.2, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
       localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
+      scene.debugLayer.show();
 
       camera.lockedTarget = colliderMesh;
       camera.radius = 5;
@@ -90,6 +93,89 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       });
     }
   );
+};
+
+export const addNamePlate = (name, parent, scene, isLocalUser) => {
+  var groundWidth = 1;
+  var groundHeight = 1;
+
+  var namePlate = BABYLON.MeshBuilder.CreatePlane(
+    "namePlate",
+    {
+      width: groundWidth,
+      height: groundHeight,
+      sideOrientation: BABYLON.Mesh.DOUBLESIDE,
+    },
+    scene
+  );
+  namePlate.isPickable = false;
+
+  const children = parent.getChildTransformNodes();
+  children.forEach((headRef) => {
+    if (headRef.name === "mixamorig:HeadTop_End") {
+      namePlate.setParent(headRef);
+    }
+  });
+  namePlate.position = new BABYLON.Vector3(0, -150, 0);
+  namePlate.rotation = new BABYLON.Vector3(0, Math.PI, Math.PI);
+  namePlate.scaling = new BABYLON.Vector3(800, 300, 400);
+
+  //Create dynamic texture
+  var advanceTexture = new GUI.AdvancedDynamicTexture.CreateForMesh(
+    namePlate,
+    400,
+    150,
+    false,
+    null,
+    true
+  );
+
+  var panel = new GUI.Rectangle("name");
+  panel.background = "#FFFFFF";
+  panel.color = "#FFFFFF";
+  panel.cornerRadius = 10;
+  panel.height = "60%";
+  panel.width = "78%";
+  panel.clipChildren = false;
+  panel.thickness = 4;
+  panel.verticalAlignment = 0;
+  panel.horizontalAlignment = 0;
+  if (isLocalUser) {
+    panel.horizontalAlignment = 2;
+  }
+
+  advanceTexture.addControl(panel);
+  var textBlock = new GUI.TextBlock("name", name);
+  textBlock.resizeToFit = true;
+  textBlock.fontSize = "45px";
+  textBlock.color = "#2B528A";
+  textBlock.textWrapping = 2;
+  textBlock.width = "90%";
+  panel.addControl(textBlock);
+
+  // const muteEllipse = new GUI.Ellipse("MicStatus");
+  // if (isLocalUser) {
+  //   muteEllipse.isVisible = false;
+  // }
+  // muteEllipse.width = "80px";
+  // muteEllipse.height = "80px";
+  // muteEllipse.horizontalAlignment = 1;
+  // muteEllipse.verticalAlignment = 0;
+  // muteEllipse.top = "7px";
+  // muteEllipse.color = "#FFFFFF";
+  // muteEllipse.thickness = 4;
+  // advanceTexture.addControl(muteEllipse);
+
+  // const muteImg = new GUI.Image("mute", muteButImg);
+  // muteImg.width = "100%";
+  // muteImg.height = "100%";
+  // muteEllipse.addControl(muteImg);
+
+  namePlate.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
+
+  //Adding VideoCircle
+  // const videoDisc = new BABYLON.MeshBuilder.CreateDisc("videoPlane", {}, scene);
+  // namePlate.setParent(videoDisc);
 };
 
 const startRunning = (player, runningAnim, idleAnim) => {

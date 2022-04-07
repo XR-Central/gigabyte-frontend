@@ -2,7 +2,7 @@ import * as BABYLON from "babylonjs";
 import { io } from "socket.io-client";
 import "babylonjs-loaders";
 import { store } from "../../redux/redux";
-import { localPlayer, setCharacter } from "./Player";
+import { addNamePlate, localPlayer, setCharacter } from "./Player";
 import Avatar from "../assets/animatedModel1.glb";
 import { session_Ended } from "../../API/API";
 
@@ -29,6 +29,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
       remotePlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
 
       //nameplate
+      addNamePlate(name, remotePlayer, scene, false);
 
       //avatarConfig
       setCharacter(remotePlayer, avatarConfig);

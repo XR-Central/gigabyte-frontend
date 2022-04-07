@@ -104,3 +104,22 @@ export const updateData = async (firstname, lastname, email, city, number) => {
   const jsonResult = await result.json();
   return jsonResult;
 };
+
+export const session_Ended = async (uuid, roomid) => {
+  let headersList = {};
+  let bodyContent = JSON.stringify({
+    UUID: uuid,
+    roomID: roomid,
+  });
+
+  const result = await fetch(
+    "https://gexyw1ew03.execute-api.ap-south-1.amazonaws.com/default/SESSION_ENDED",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};

@@ -34,7 +34,7 @@ function Authenticate({ number, setotpresent, setisRegistered }) {
         onClick={() => {
           console.log(OTP);
           authenticateOTP("+91" + number, OTP).then((e) => {
-            console.log(e.responseCode);
+            console.log(e);
             if (e.responseCode == "AUTH_SUCCESS_01") {
               const temp = e;
               delete e["responseCode"];
