@@ -4,10 +4,10 @@ import ExperienceUI from "./ExperienceUI/ExperienceUI";
 import Viewer from "./Viewer";
 
 function Experience() {
-  const [loadingPercent, setLoadingPercent] = useState(100);
+  const [loadingPercent, setLoadingPercent] = useState(false);
   return (
     <div>
-      {loadingPercent == 100 ? (
+      {!loadingPercent ? (
         <>
           <Viewer setLoadingPercent={setLoadingPercent} />
           <ExperienceUI />

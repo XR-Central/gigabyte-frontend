@@ -7,6 +7,8 @@ import { loadedAnimations } from "./Viewer";
 import { joinRoom } from "./Network";
 import * as GUI from "babylonjs-gui";
 
+import jersey0 from "../assets/T-Shirt - 1k/Player1_T-Shirt.jpg";
+
 var inputMap = {};
 
 export let importedanimationGroups = [];
@@ -320,18 +322,20 @@ function switchAnimation(skeleton, animIndex) {
   });
 }
 
-const applyJerseyToLocalPlayer = (localPlayer, scene) => {
-  const jerseyMesh = scene.getMeshByName("Player_Jersey");
-  jerseyMesh.actionManager = new BABYLON.ActionManager(scene);
-  jerseyMesh.actionManager.registerAction(
-    new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, (e) => {
-      let childMeshes = localPlayer.getChildMeshes();
-      for (let index = 0; index < childMeshes.length; index++) {
-        const element = childMeshes[index];
-        if (element.name === "Body_primitive1") {
-          element.material.albedoColor = BABYLON.Color3.White();
+export const applyJerseyToLocalPlayer = (player, jersey, scene) => {
+  const meshes = player._children[0].getChildren();
+  meshes.forEach((ch_mesh) => {
+    switch (ch_mesh.name.split("_")[0]) {
+      case "Top":
+        if (ch_mesh.name == "Top_0") {
+          ch_mesh.setEnabled(true);
+          const tex = new BABYLON.Texture(jersey0, scene);
+          ch_mesh.material.albedoColor = BABYLON.Color3.White();
+          ch_mesh.material.albedoTexture = tex;
+        } else {
+          ch_mesh.setEnabled(false);
         }
-      }
-    })
-  );
+        break;
+    }
+  });
 };

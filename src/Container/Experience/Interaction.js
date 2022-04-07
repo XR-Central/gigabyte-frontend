@@ -5,6 +5,7 @@ import jerseyTexture from "../assets/jerseyTexture.png";
 
 import expZone from "../assets/expZoneButton.png";
 import { assetContainersHolder } from "./Viewer";
+import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
 
 export const setUpButtons = (scene) => {
   const expZoneButton = new BABYLON.MeshBuilder.CreatePlane(
@@ -114,6 +115,7 @@ export const spawnJerseyButtons = async (scene) => {
             BABYLON.ActionManager.OnPickTrigger,
             (e) => {
               console.log(data[e.meshUnderPointer.name].url);
+              applyJerseyToLocalPlayer(localPlayer, "", scene);
             }
           )
         );
