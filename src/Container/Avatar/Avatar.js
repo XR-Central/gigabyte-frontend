@@ -2,6 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import Circle from "react-color/lib/components/circle/Circle";
 import "./Avatar.css";
 
+import AvatarCustomiser from "../Experience/AvatarCustomiser";
+import { store } from "../../redux/redux";
+import { AVATAR_DATA } from "../../redux/actions/avatarAction";
+import { useNavigate } from "react-router-dom";
+
 import Gender from "./assets/Gender.png";
 import Glasses from "./assets/Glasses.png";
 import Hair from "./assets/Hair.png";
@@ -10,11 +15,16 @@ import Trousers from "./assets/Trousers.png";
 import Tshirt from "./assets/Tshirt.png";
 import rightBTN from "./assets/rightBTN.png";
 import lefttBTN from "./assets/leftBTN.png";
-import AvatarCustomiser from "../Experience/AvatarCustomiser";
-import { store } from "../../redux/redux";
-import { AVATAR_DATA } from "../../redux/actions/avatarAction";
-import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import selectGlasses from "./assets/selectGlasses.png";
+import selectHair from "./assets/selectHair.png";
+import selectMoustache from "./assets/selectMoustache.png";
+import selectTrousers from "./assets/selectTrousers.png";
+import selectTshirt from "./assets/selectTshirt.png";
+import male from "./assets/Male.png";
+import selectMale from "./assets/selectMale.png";
+import female from "./assets/Girl.png";
+import selectfemale from "./assets/selectGirl.png";
+import { Male } from "@mui/icons-material";
 
 let indexes = {
   Gender: 0,
@@ -26,26 +36,15 @@ let indexes = {
   skinColor: "#B87352",
 };
 
-const setindexes = (data) => {
-  indexes = { ...indexes, ...data };
-};
 const resetIndexes = () => {
-  indexes = {
-    Gender: 0,
-    Beard: 0,
-    Eyeglass: 0,
-    Hair: 0,
-    Top: 0,
-    Bottom: 0,
-  };
+  indexes = { ...indexes, Beard: 0, Eyeglass: 0, Hair: 0, Top: 0, Bottom: 0 };
 };
 export default function Avatar() {
   const [data, setdata] = useState();
   const [selectedProperty, setselectedProperty] = useState("");
   const ref = useRef();
   const navigate = useNavigate();
-  const userData = useSelector((state) => state.UserReducer.userData);
-
+  const [genderIndex, setGenderIndex] = useState(0);
   useEffect(() => {
     fetch("/avatarData.json", {})
       .then((res) => res.json())
@@ -101,19 +100,23 @@ export default function Avatar() {
       <div className="Avatar_container">
         <div className="Avatar_Box">
           <div className="customiser">
-            <header>{userData.FirstName + " " + userData.LastName}</header>
+            <header>Customize your Avatar</header>
             <div className="Render_Container">
-              <div style={{ display: "flex" }}>
-                <button className="change_btn" onClick={onPrev_Click}>
-                  <img src={lefttBTN} />
-                </button>
-              </div>
+              {selectedProperty != "Gender" && selectedProperty != "" && (
+                <div style={{ display: "flex" }}>
+                  <button className="change_btn" onClick={onPrev_Click}>
+                    <img src={lefttBTN} />
+                  </button>
+                </div>
+              )}
               <AvatarCustomiser ref={ref} />
-              <div style={{ display: "flex" }}>
-                <button className="change_btn" onClick={onNext_Click}>
-                  <img src={rightBTN} />
-                </button>
-              </div>
+              {selectedProperty != "Gender" && selectedProperty != "" && (
+                <div style={{ display: "flex" }}>
+                  <button className="change_btn" onClick={onNext_Click}>
+                    <img src={rightBTN} />
+                  </button>
+                </div>
+              )}
             </div>
             <Circle
               className="color-picker"
@@ -127,16 +130,31 @@ export default function Avatar() {
               <button
                 onClick={() => {
                   setselectedProperty("Gender");
+                  const length = Object.keys(data["Gender"]).length;
+                  if (indexes.Gender < length - 1) {
+                    let temp = indexes.Gender;
+                    temp += 1;
+                    indexes.Gender = temp;
+                  } else {
+                    let temp = indexes.Gender;
+                    temp -= 1;
+                    indexes.Gender = temp;
+                  }
+                  setGenderIndex(indexes.Gender);
+                  resetIndexes();
+                  switchProps(selectedProperty, genderIndex);
                 }}
               >
                 <img
-                  style={{
-                    outline:
-                      selectedProperty == "Gender"
-                        ? "2px solid #eb5a02"
-                        : "none",
-                  }}
-                  src={Gender}
+                  src={
+                    selectedProperty == "Gender"
+                      ? genderIndex == 0
+                        ? selectMale
+                        : selectfemale
+                      : genderIndex == 0
+                      ? male
+                      : female
+                  }
                 />
               </button>
               <button
@@ -145,13 +163,7 @@ export default function Avatar() {
                 }}
               >
                 <img
-                  style={{
-                    outline:
-                      selectedProperty == "Eyeglass"
-                        ? "2px solid #eb5a02"
-                        : "none",
-                  }}
-                  src={Glasses}
+                  src={selectedProperty == "Eyeglass" ? selectGlasses : Glasses}
                 />
               </button>
               <button
@@ -159,13 +171,7 @@ export default function Avatar() {
                   setselectedProperty("Hair");
                 }}
               >
-                <img
-                  style={{
-                    outline:
-                      selectedProperty == "Hair" ? "2px solid #eb5a02" : "none",
-                  }}
-                  src={Hair}
-                />
+                <img src={selectedProperty == "Hair" ? selectHair : Hair} />
               </button>
               <button
                 onClick={() => {
@@ -173,13 +179,9 @@ export default function Avatar() {
                 }}
               >
                 <img
-                  style={{
-                    outline:
-                      selectedProperty == "Beard"
-                        ? "2px solid #eb5a02"
-                        : "none",
-                  }}
-                  src={Moustache}
+                  src={
+                    selectedProperty == "Beard" ? selectMoustache : Moustache
+                  }
                 />
               </button>
               <button
@@ -187,13 +189,7 @@ export default function Avatar() {
                   setselectedProperty("Top");
                 }}
               >
-                <img
-                  style={{
-                    outline:
-                      selectedProperty == "Top" ? "2px solid #eb5a02" : "none",
-                  }}
-                  src={Tshirt}
-                />
+                <img src={selectedProperty == "Top" ? selectTshirt : Tshirt} />
               </button>
               <button
                 onClick={() => {
@@ -201,13 +197,7 @@ export default function Avatar() {
                 }}
               >
                 <img
-                  style={{
-                    outline:
-                      selectedProperty == "Bottom"
-                        ? "2px solid #eb5a02"
-                        : "none",
-                  }}
-                  src={Trousers}
+                  src={selectedProperty == "Bottom" ? selectTrousers : Trousers}
                 />
               </button>
             </div>

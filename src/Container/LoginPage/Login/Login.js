@@ -1,8 +1,9 @@
+import { CircularProgress } from "@mui/material";
 import React, { useState } from "react";
 import { sendOTP } from "../../../API/API";
 import "./Login.css";
 
-function Login({ setnumber, setotpresent, number }) {
+function Login({ setnumber, setotpresent, number, setloading, loading }) {
   const [error, seterror] = useState("");
   return (
     <>
@@ -18,6 +19,7 @@ function Login({ setnumber, setotpresent, number }) {
       <div className="input_Holder">
         <div>+91</div>
         <input
+          type={"number"}
           placeholder=""
           onChange={(e) => {
             setnumber(e.target.value);
@@ -26,19 +28,25 @@ function Login({ setnumber, setotpresent, number }) {
       </div>
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
+        disabled={number == "" || loading}
         className="BTN custom-btn"
         onClick={() => {
+          setloading(true);
           sendOTP("+91" + number).then((e) => {
             if (e.responseCode == "OTP_SUCCESS_01") {
-              alert(e.message);
               setotpresent(true);
             } else {
               seterror(e.message);
             }
+            setloading(false);
           });
         }}
       >
-        Send OTP
+        {loading ? (
+          <CircularProgress size={18} style={{ color: "white" }} />
+        ) : (
+          " Send OTP"
+        )}
       </button>
     </>
   );

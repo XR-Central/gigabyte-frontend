@@ -13,14 +13,14 @@
 
 .Avatar_Box {
   height: auto;
-  width: auto;
+  width: 600px;
   background-color: white;
   padding-block: 0.5em;
   padding-inline: 2em;
 }
 .customiser header {
   font-weight: bold;
-  margin: 1em;
+  font-size: 2em;
 }
 
 #model_Render {

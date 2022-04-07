@@ -12,7 +12,7 @@ import sendBtn from "../../../assets/send.png";
 import emojiBtn from "../../../assets/smile.png";
 import "./ChatPanel.css";
 
-function ChatPanel() {
+function ChatPanel({ setchatopen }) {
   const [message, setmessage] = useState("");
   const messages = useSelector((state) => state.MessageReducer.Messages);
   const [displayMessages, setdisplayMessages] = useState([]);
@@ -113,6 +113,7 @@ function ChatPanel() {
           onClick={() => {
             sendMessage(message);
             setmessage("");
+            setchatopen(false);
           }}
         >
           {<img style={{ width: "100%" }} src={sendBtn} />}

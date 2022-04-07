@@ -1,3 +1,4 @@
+import { CircularProgress } from "@mui/material";
 import React, { useState } from "react";
 import OtpInput from "react-otp-input";
 import { useNavigate } from "react-router-dom";
@@ -6,11 +7,18 @@ import { ADD_USER_INFO } from "../../../redux/actions/userDataAction";
 import { store } from "../../../redux/redux";
 import "./Authenticate.css";
 
-function Authenticate({ number, setotpresent, setisRegistered }) {
+function Authenticate({
+  number,
+  setotpresent,
+  setisRegistered,
+  loading,
+  setloading,
+}) {
   const navigate = useNavigate();
   const [OTP, setOTP] = useState("");
   const [error, seterror] = useState("");
   const handleChange = (otp) => setOTP(otp);
+
   return (
     <>
       <header>Verify using OTP</header>
@@ -30,9 +38,10 @@ function Authenticate({ number, setotpresent, setisRegistered }) {
       />
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
+        disabled={OTP.length < 6 || loading}
         className="BTN custom-btn"
         onClick={() => {
-          console.log(OTP);
+          setloading(true);
           authenticateOTP("+91" + number, OTP).then((e) => {
             console.log(e);
             if (e.responseCode == "AUTH_SUCCESS_01") {
@@ -46,10 +55,15 @@ function Authenticate({ number, setotpresent, setisRegistered }) {
             } else {
               seterror(e.message);
             }
+            setloading(false);
           });
         }}
       >
-        Continue
+        {loading ? (
+          <CircularProgress size={18} style={{ color: "white" }} />
+        ) : (
+          "Continue"
+        )}
       </button>
       <div
         className="ResendOTP"

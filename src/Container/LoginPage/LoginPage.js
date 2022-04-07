@@ -8,12 +8,16 @@ function LoginPage() {
   const [otpsent, setotpresent] = useState(false);
   const [number, setnumber] = useState("");
   const [isRegistered, setisRegistered] = useState(true);
+  const [loading, setloading] = useState(false);
+
   return (
     <div className="login_container">
       <div className="login_Box">
         <div className="login_data_container">
           {!otpsent && isRegistered && (
             <Login
+              loading={loading}
+              setloading={setloading}
               number={number}
               setnumber={setnumber}
               setotpresent={setotpresent}
@@ -22,6 +26,8 @@ function LoginPage() {
           {otpsent && isRegistered && (
             <>
               <Authenticate
+                loading={loading}
+                setloading={setloading}
                 setisRegistered={setisRegistered}
                 setotpresent={setotpresent}
                 number={number}
