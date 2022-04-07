@@ -26,7 +26,7 @@ export let loadedAnimations;
 export let assetContainersHolder = [];
 
 type Props = {
-  setLoadingPercent: any,
+  setisLoading: any,
 };
 
 class Viewer extends Component<Props, {}> {
@@ -51,6 +51,7 @@ class Viewer extends Component<Props, {}> {
     this.setupLights();
     this.setupStudio();
     engine.hideLoadingUI();
+    this.props.setisLoading(true);
 
     document.addEventListener("keypress", (e) => {
       if (e.key === "f") {
@@ -63,8 +64,6 @@ class Viewer extends Component<Props, {}> {
         switchZone("Stadium");
       }
     });
-
-    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -122,10 +121,14 @@ class Viewer extends Component<Props, {}> {
       Stadium,
       "",
       this.scene,
+<<<<<<< HEAD
       (evt) => {
         console.log((evt.loaded / 30481528) * 100);
         // this.props.setLoadingPercent(false);
       }
+=======
+      (evt) => {}
+>>>>>>> 7d66da9fd5a131c6163c6fd1dadc1d258f98dbf2
     ).then((assetContainer) => {
       assetContainersHolder.push({
         name: "Stadium",
@@ -152,6 +155,7 @@ class Viewer extends Component<Props, {}> {
       spawnJerseyButtons(this.scene);
       this.setupLounge();
       this.setupFanZone();
+      this.props.setisLoading(false);
     });
   };
 
