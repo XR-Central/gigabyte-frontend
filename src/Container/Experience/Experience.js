@@ -4,12 +4,12 @@ import ExperienceUI from "./ExperienceUI/ExperienceUI";
 import Viewer from "./Viewer";
 
 function Experience() {
-  const [loadingPercent, setLoadingPercent] = useState(false);
+  const [isLoading, setisLoading] = useState(false);
   return (
     <div>
-      <Viewer setLoadingPercent={setLoadingPercent} />
-      {loadingPercent && <LoadingScreen />}
-      {!loadingPercent && <ExperienceUI />}
+      <Viewer setisLoading={setisLoading} />
+      {isLoading && <LoadingScreen />}
+      {!isLoading && <ExperienceUI />}
     </div>
   );
 }

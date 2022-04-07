@@ -26,7 +26,7 @@ export let loadedAnimations;
 export let assetContainersHolder = [];
 
 type Props = {
-  setLoadingPercent: any,
+  setisLoading: any,
 };
 
 class Viewer extends Component<Props, {}> {
@@ -51,7 +51,7 @@ class Viewer extends Component<Props, {}> {
     this.setupLights();
     this.setupStudio();
     engine.hideLoadingUI();
-    this.props.setLoadingPercent(true);
+    this.props.setisLoading(true);
 
     document.addEventListener("keypress", (e) => {
       if (e.key === "f") {
@@ -148,7 +148,7 @@ class Viewer extends Component<Props, {}> {
       spawnJerseyButtons(this.scene);
       this.setupLounge();
       this.setupFanZone();
-      this.props.setLoadingPercent(false);
+      this.props.setisLoading(false);
     });
   };
 
