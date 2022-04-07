@@ -121,14 +121,7 @@ class Viewer extends Component<Props, {}> {
       Stadium,
       "",
       this.scene,
-<<<<<<< HEAD
-      (evt) => {
-        console.log((evt.loaded / 30481528) * 100);
-        // this.props.setLoadingPercent(false);
-      }
-=======
-      (evt) => {}
->>>>>>> 7d66da9fd5a131c6163c6fd1dadc1d258f98dbf2
+      () => {}
     ).then((assetContainer) => {
       assetContainersHolder.push({
         name: "Stadium",
