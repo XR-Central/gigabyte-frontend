@@ -114,12 +114,27 @@ export const addNamePlate = (name, parent, scene, isLocalUser) => {
   );
   namePlate.isPickable = false;
 
+  //Adding VideoCircle
+  const videoDisc = BABYLON.MeshBuilder.CreateDisc(
+    "videoPlane",
+    { radius: 50 },
+    scene
+  );
+
   const children = parent.getChildTransformNodes();
   children.forEach((headRef) => {
     if (headRef.name === "mixamorig:HeadTop_End") {
       namePlate.setParent(headRef);
+      videoDisc.setParent(headRef);
     }
   });
+
+  videoDisc.position = new BABYLON.Vector3(0, -720, 0);
+  videoDisc.rotation = BABYLON.Vector3.Zero();
+  videoDisc.scaling = new BABYLON.Vector3(8, -8, 8);
+  videoDisc.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
+  // videoDisc.setEnabled(false);
+
   namePlate.position = new BABYLON.Vector3(0, -150, 0);
   namePlate.rotation = new BABYLON.Vector3(0, Math.PI, Math.PI);
   namePlate.scaling = new BABYLON.Vector3(800, 300, 400);
@@ -176,10 +191,6 @@ export const addNamePlate = (name, parent, scene, isLocalUser) => {
   // muteEllipse.addControl(muteImg);
 
   namePlate.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
-
-  //Adding VideoCircle
-  // const videoDisc = new BABYLON.MeshBuilder.CreateDisc("videoPlane", {}, scene);
-  // namePlate.setParent(videoDisc);
 };
 
 const startRunning = (player, runningAnim, idleAnim) => {
