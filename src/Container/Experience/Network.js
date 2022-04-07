@@ -3,8 +3,10 @@ import { io } from "socket.io-client";
 import "babylonjs-loaders";
 import { store } from "../../redux/redux";
 import { localPlayer, setCharacter } from "./Player";
+import Avatar from "../assets/animatedModel1.glb";
+import { session_Ended } from "../../API/API";
 
-const EndPoint = "http://localhost:5000/";
+const EndPoint = "http://localhost:5000";
 
 export const socket = io(EndPoint, {
   transports: ["websocket"],
@@ -15,23 +17,30 @@ let AllUsers = [];
 let currentScene = null;
 
 export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
-  console.log(userId, name, avatarConfig);
-  console.log(localPlayer);
-  const remotePlayer = localPlayer.clone();
-  console.log(remotePlayer);
-  remotePlayer.name = userId;
+  BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
+    (loadedMesh) => {
+      const remotePlayer = loadedMesh.meshes[0];
+      remotePlayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
+      remotePlayer.name = userId;
 
-  //nameplate
+      //animations
+      remotePlayer.animations.push(...loadedMesh.animationGroups);
+      remotePlayer.animations[3].play(true);
+      remotePlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
 
-  //avatarConfig
-  setCharacter(remotePlayer, avatarConfig);
-  return remotePlayer;
+      //nameplate
+
+      //avatarConfig
+      setCharacter(remotePlayer, avatarConfig);
+      return remotePlayer;
+    }
+  );
 };
 
 export const joinRoom = (scene, avatarConfig) => {
   currentScene = scene;
   const user_ID = store.getState().UserReducer.userData.UUID;
-  const user_Name = store.getState().UserReducer.userData.FirstNam;
+  const user_Name = store.getState().UserReducer.userData.FirstName;
   const room_ID = store.getState().UserReducer.userData.Room_Id;
   currentScene = scene;
 
@@ -43,12 +52,12 @@ export const joinRoom = (scene, avatarConfig) => {
         y: user.position.y,
         z: user.position.z,
       };
-      const newRotation = {};
+      const newRotation = user.rotation.y;
       socket.emit("pos", {
         userId: user_ID,
         room: room_ID,
-        newpos: newPosition,
-        newRot: newRotation,
+        pos: newPosition,
+        rot: newRotation,
       });
     }
   });
@@ -75,8 +84,8 @@ export const joinRoom = (scene, avatarConfig) => {
             element.name,
             scene,
             element.avatarConfig
-          ).then((remoteplayer) => {
-            remoteplayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
+          ).then((remotePlayer) => {
+            // remoteplayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
             socket.emit("pingCurrentPos", { room_ID: room_ID });
           });
         }
@@ -91,12 +100,12 @@ export const joinRoom = (scene, avatarConfig) => {
             y: user.position.y,
             z: user.position.z,
           };
-          const newRotation = {};
+          const newRotation = user.rotation.y;
           socket.emit("pos", {
             userId: user_ID,
             room: room_ID,
-            newpos: newPosition,
-            newRot: newRotation,
+            pos: newPosition,
+            rot: newRotation,
           });
         });
       }
@@ -105,8 +114,8 @@ export const joinRoom = (scene, avatarConfig) => {
 
   socket.on("newuserjoined", ({ userId, name, avatarConfig }) => {
     spawnRemotePlayer(userId, name, scene, avatarConfig).then(
-      (remoteplayer) => {
-        remoteplayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
+      (remotePlayer) => {
+        // remotePlayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
       }
     );
   });
@@ -119,16 +128,30 @@ export const joinRoom = (scene, avatarConfig) => {
     }
   });
 
-  socket.on("rem-pos", ({ userId, changePos, changeRot }) => {
+  socket.on("rem-pos", ({ userId, pos, rot }) => {
     const mesh = scene.getMeshByName(userId);
     if (mesh) {
-      mesh.position = new BABYLON.Vector3(
-        changePos.x,
-        changePos.y,
-        changePos.z
+      mesh.position = new BABYLON.Vector3(pos.x, pos.y - 1.2, pos.z);
+      mesh.rotation = new BABYLON.Vector3(
+        mesh.rotation.x,
+        rot,
+        mesh.rotation.z
       );
-      mesh.rotation = new BABYLON.Vector3(0, changeRot.y, 0);
     }
+  });
+
+  let retries = 8;
+
+  socket.io.on("error", (e) => {
+    if (e.message == "websocket error" && retries == 0) {
+      session_Ended(
+        store.getState().UserReducer.userData.UUID,
+        store.getState().UserReducer.userData.Room_Id
+      ).then(() => {
+        window.location.href = "http://localhost:3000";
+      });
+    }
+    retries--;
   });
 };
 export const localUserLeave = () => {

@@ -1,4 +1,5 @@
 import * as BABYLON from "babylonjs";
+import { store } from "../../redux/redux";
 
 import expZone from "../assets/expZoneButton.png";
 import { assetContainersHolder } from "./Viewer";
@@ -60,11 +61,12 @@ export const switchZone = (zoneName) => {
       //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
       element.assetContainer.scene.cameras[0].alpha = 1.57;
       element.assetContainer.scene.cameras[0].beta = 1.33;
-      element.assetContainer.scene.getMeshByName("playerCollider").position =
-        element.localPlayerPosition;
-      element.assetContainer.scene.getMeshByName("playerCollider").rotation =
-        element.localPlayerRotation;
-      console.log(element.assetContainer.scene);
+      element.assetContainer.scene.getMeshByName(
+        store.getState().UserReducer.userData.UUID
+      ).position = element.localPlayerPosition;
+      element.assetContainer.scene.getMeshByName(
+        store.getState().UserReducer.userData.UUID
+      ).rotation = element.localPlayerRotation;
 
       return;
     }
