@@ -1,21 +1,26 @@
 import React, { useState } from "react";
 import "./Section2.css";
 import playerStats from "../Assets/PlayerStats.png";
+import fanzone from "../Assets/FanZone.png";
+import PEL from "../Assets/PEL.png";
+import win from "../Assets/win.png";
 
 function Section2() {
   const [selected, setselected] = useState(0);
+  const [imgsrc, setimgsrc] = useState(playerStats);
   return (
     <div className="root container">
       <header>What to Expect/Features</header>
       <div className="stats-container">
         <div className="img_Holder">
-          <img src={playerStats} />
+          <img src={imgsrc} />
         </div>
         <div className="statsHolder">
           <div
             className={"data-container"}
             onClick={() => {
               setselected(0);
+              setimgsrc(playerStats);
             }}
             style={{ background: selected == 0 ? "#323232" : "none" }}
           >
@@ -32,6 +37,7 @@ function Section2() {
             className="data-container"
             onClick={() => {
               setselected(1);
+              setimgsrc(fanzone);
             }}
             style={{ background: selected == 1 ? "#323232" : "none" }}
           >
@@ -48,6 +54,7 @@ function Section2() {
             className="data-container"
             onClick={() => {
               setselected(2);
+              setimgsrc(PEL);
             }}
             style={{ background: selected == 2 ? "#323232" : "none" }}
           >
@@ -64,6 +71,7 @@ function Section2() {
             className="data-container"
             onClick={() => {
               setselected(3);
+              setimgsrc(win);
             }}
             style={{ background: selected == 3 ? "#323232" : "none" }}
           >

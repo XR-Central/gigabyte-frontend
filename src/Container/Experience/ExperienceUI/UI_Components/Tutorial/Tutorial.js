@@ -11,24 +11,24 @@ function Tutorial({ onClose }) {
       <header>Navigation</header>
       <div className="img_container">
         <div className="block_container">
-          <img src={click} />
+          <img style={{ width: "80%" }} src={click} />
           <h3>Click</h3>
           <text>To move around</text>
         </div>
         <div className="block_container">
-          <img src={clickDrag} />
+          <img style={{ width: "80%" }} src={clickDrag} />
           <h3>Click & Drag</h3>
           <text>To look around</text>
         </div>
 
         <div className="block_container">
-          <img src={location} />
+          <img style={{ width: "80%" }} src={location} />
           <h3>Location</h3>
           <text>To go to location</text>
         </div>
 
         <div className="block_container">
-          <img src={keys} />
+          <img style={{ width: "80%" }} src={keys} />
           <h3>Arrow keys</h3>
           <text>To move around</text>
         </div>
