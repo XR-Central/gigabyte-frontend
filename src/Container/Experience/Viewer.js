@@ -51,6 +51,7 @@ class Viewer extends Component<Props, {}> {
     this.setupLights();
     this.setupStudio();
     engine.hideLoadingUI();
+    this.props.setLoadingPercent(true);
 
     document.addEventListener("keypress", (e) => {
       if (e.key === "f") {
@@ -63,8 +64,6 @@ class Viewer extends Component<Props, {}> {
         switchZone("Stadium");
       }
     });
-
-    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -122,10 +121,7 @@ class Viewer extends Component<Props, {}> {
       Stadium,
       "",
       this.scene,
-      (evt) => {
-        console.log((evt.loaded / 30481528) * 100);
-        // this.props.setLoadingPercent((evt.loaded / 30481528) * 100);
-      }
+      (evt) => {}
     ).then((assetContainer) => {
       assetContainersHolder.push({
         name: "Stadium",
@@ -152,6 +148,7 @@ class Viewer extends Component<Props, {}> {
       spawnJerseyButtons(this.scene);
       this.setupLounge();
       this.setupFanZone();
+      this.props.setLoadingPercent(false);
     });
   };
 

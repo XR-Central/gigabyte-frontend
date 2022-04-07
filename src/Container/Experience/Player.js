@@ -41,7 +41,7 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
       localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
-      scene.debugLayer.show();
+      // scene.debugLayer.show();
 
       camera.lockedTarget = colliderMesh;
       camera.radius = 5;
