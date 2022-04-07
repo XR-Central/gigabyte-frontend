@@ -123,7 +123,8 @@ class Viewer extends Component<Props, {}> {
       "",
       this.scene,
       (evt) => {
-        console.log(evt);
+        console.log((evt.loaded / 30481528) * 100);
+        this.props.setLoadingPercent((evt.loaded / 30481528) * 100);
       }
     ).then((assetContainer) => {
       assetContainersHolder.push({
