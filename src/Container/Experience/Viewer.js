@@ -64,7 +64,7 @@ class Viewer extends Component<Props, {}> {
       }
     });
 
-    // scene.debugLayer.show();
+    scene.debugLayer.show();
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -118,9 +118,14 @@ class Viewer extends Component<Props, {}> {
   };
 
   setupStudio = () => {
-    BABYLON.SceneLoader.LoadAssetContainerAsync(Stadium, "", this.scene, () => {
-      console.log("loading");
-    }).then((assetContainer) => {
+    BABYLON.SceneLoader.LoadAssetContainerAsync(
+      Stadium,
+      "",
+      this.scene,
+      (evt) => {
+        console.log(evt);
+      }
+    ).then((assetContainer) => {
       assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
@@ -155,6 +160,8 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((loungeAssetContainer) => {
+      enableNavigation(loungeAssetContainer);
+
       assetContainersHolder.push({
         name: "Lounge",
         assetContainer: loungeAssetContainer,
@@ -172,6 +179,8 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((fanzoneAssetContainer) => {
+      enableNavigation(fanzoneAssetContainer);
+
       assetContainersHolder.push({
         name: "FanZone",
         assetContainer: fanzoneAssetContainer,
