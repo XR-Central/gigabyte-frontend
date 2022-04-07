@@ -10,7 +10,7 @@ function Section5() {
       <div className="section5_container_2">
         <>
           <header>Drop up a message</header>
-          <text>
+          <text style={{ color: "white" }}>
             Are you looking for inspiration, do you have a question or already a
             great idea? Get in touch with one of our experts for a free
             consultation.

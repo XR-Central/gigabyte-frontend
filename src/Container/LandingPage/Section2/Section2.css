@@ -41,13 +41,15 @@
 }
 
 .data-container {
-  text-align: center;
   padding: 1%;
   border-radius: 1em;
 }
 .data-container:hover {
   cursor: pointer;
   height: auto;
+}
+.data-container h1 {
+  margin-left: 3%;
 }
 .data-container h4 {
   font-weight: 400;

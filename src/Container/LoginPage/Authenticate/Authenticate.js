@@ -38,6 +38,7 @@ function Authenticate({
       />
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
+        disabled={OTP.length < 6 || loading}
         className="BTN custom-btn"
         onClick={() => {
           setloading(true);
@@ -58,7 +59,11 @@ function Authenticate({
           });
         }}
       >
-        {loading ? <CircularProgress size={18} /> : "Continue"}
+        {loading ? (
+          <CircularProgress size={18} style={{ color: "white" }} />
+        ) : (
+          "Continue"
+        )}
       </button>
       <div
         className="ResendOTP"

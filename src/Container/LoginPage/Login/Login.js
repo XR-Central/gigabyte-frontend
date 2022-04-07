@@ -27,6 +27,7 @@ function Login({ setnumber, setotpresent, number, setloading, loading }) {
       </div>
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
+        disabled={number == "" || loading}
         className="BTN custom-btn"
         onClick={() => {
           setloading(true);
@@ -40,7 +41,11 @@ function Login({ setnumber, setotpresent, number, setloading, loading }) {
           });
         }}
       >
-        {loading ? <CircularProgress size={18} /> : " Send OTP"}
+        {loading ? (
+          <CircularProgress size={18} style={{ color: "white" }} />
+        ) : (
+          " Send OTP"
+        )}
       </button>
     </>
   );
