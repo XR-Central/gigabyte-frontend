@@ -19,6 +19,7 @@ function Login({ setnumber, setotpresent, number, setloading, loading }) {
       <div className="input_Holder">
         <div>+91</div>
         <input
+          type={"number"}
           placeholder=""
           onChange={(e) => {
             setnumber(e.target.value);
