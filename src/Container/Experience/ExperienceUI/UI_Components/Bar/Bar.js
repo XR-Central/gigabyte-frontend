@@ -7,16 +7,45 @@ import Exit from "../../assets/Exit.png";
 import videoOff from "../../assets/videoOff.png";
 import micOff from "../../assets/micOff.png";
 import shareLogo from "../../assets/shareIcon.png";
+import emojiselectedLogo from "../../assets/emojiSelected.png";
+
 import {
   toggleAudio,
   toggleVideo,
 } from "../../../../../Agora/AgoraVideoService/agoraVideoService";
 import "./Bar.css";
+import { List, ListItem } from "@mui/material";
+import Share from "../Share/Share";
 
-function Bar({ audioMuted, videoMuted, setopenChat, openChat }) {
+const Emoji = () => {
   return (
-    <div className="button_container">
-      <div className="mid_container">
+    <List style={{ padding: 0 }}>
+      <ListItem button>Emoji 5</ListItem>
+      <ListItem button>Emoji 4</ListItem>
+      <ListItem button>Emoji 3</ListItem>
+      <ListItem button>Emoji 2</ListItem>
+      <ListItem button>Emoji 1</ListItem>
+    </List>
+  );
+};
+
+function Bar({
+  audioMuted,
+  videoMuted,
+  setopenChat,
+  openChat,
+  setcontent,
+  setwidth,
+  handleClick,
+  setisBottom,
+  target,
+  setmodalContent,
+  setopenModal,
+  setmodalWidth,
+}) {
+  return (
+    <div>
+      <div className="left_container">
         <button
           className="exp_BTN"
           onClick={() => {
@@ -55,13 +84,47 @@ function Bar({ audioMuted, videoMuted, setopenChat, openChat }) {
         >
           {<img style={{ width: "18px" }} src={MessageLogo} />}
         </button>
-        <button className="exp_BTN">
-          {<img style={{ width: "18px" }} src={emojiLogo} />}
+        <button
+          id="Emoji"
+          style={{ backgroundColor: target == "Emoji" ? "#0156E1" : "white" }}
+          className="exp_BTN"
+          onClick={(e) => {
+            handleClick(e);
+            setcontent(Emoji);
+            setwidth("6em");
+            setisBottom(true);
+          }}
+        >
+          {
+            <img
+              id="Emoji"
+              style={{ width: "18px" }}
+              src={target == "Emoji" ? emojiselectedLogo : emojiLogo}
+            />
+          }
         </button>
-        <button className="exp_BTN">
+        <button
+          className="exp_BTN"
+          onClick={() => {
+            setmodalWidth("xs");
+            setmodalContent(
+              <Share
+                onClose={() => {
+                  setopenModal(false);
+                }}
+              />
+            );
+            setopenModal(true);
+          }}
+        >
           {<img style={{ width: "18px" }} src={shareLogo} />}
         </button>
-        <button className="exp_BTN">
+        <button
+          className="exp_BTN"
+          onClick={() => {
+            window.location.href = "http://localhost:3000/";
+          }}
+        >
           {<img style={{ width: "18px" }} src={Exit} />}
         </button>
       </div>

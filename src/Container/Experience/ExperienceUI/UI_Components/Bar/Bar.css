@@ -1,20 +1,18 @@
-.button_container {
+.left_container {
   position: fixed;
-  display: flex;
-  width: 100%;
   bottom: 0;
-  margin-bottom: 1em;
-}
-.mid_container {
-  display: flex;
+  left: 0;
   gap: 0.3em;
   margin-left: 1em;
+  display: -webkit-inline-box;
+  margin-bottom: 1em;
 }
 .right_container {
-  gap: 0.3em;
   position: fixed;
+  bottom: 0;
   right: 0;
-  display: flex;
-  align-self: flex-end;
+  gap: 0.3em;
   margin-right: 1em;
+  display: -webkit-inline-box;
+  margin-bottom: 1em;
 }
