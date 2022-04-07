@@ -22,7 +22,6 @@ import {
 } from "./Player";
 import { setUpButtons, spawnJerseyButtons, switchZone } from "./Interaction";
 
-export let loadedAnimations;
 export let assetContainersHolder = [];
 
 type Props = {
