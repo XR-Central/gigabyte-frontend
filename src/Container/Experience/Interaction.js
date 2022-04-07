@@ -1,6 +1,8 @@
 import * as BABYLON from "babylonjs";
 import { store } from "../../redux/redux";
 
+import jerseyTexture from "../assets/jerseyTexture.png";
+
 import expZone from "../assets/expZoneButton.png";
 import { assetContainersHolder } from "./Viewer";
 
@@ -71,4 +73,51 @@ export const switchZone = (zoneName) => {
       return;
     }
   }
+};
+
+export const spawnJerseyButtons = async (scene) => {
+  var hl = new BABYLON.HighlightLayer("hl1", scene);
+  await fetch("/jerseyButtons.json").then((response) => {
+    response.json().then((data) => {
+      console.log(data);
+      Object.keys(data).forEach((btn) => {
+        console.log(data[btn].position);
+        const jerseyBTN = BABYLON.MeshBuilder.CreateDisc(btn, {
+          radius: 1,
+          sideOrientation: BABYLON.Mesh.DOUBLESIDE,
+        });
+
+        hl.addMesh(jerseyBTN, BABYLON.Color3.Green());
+
+        jerseyBTN.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
+
+        const jerseyMat = new BABYLON.StandardMaterial("jerseyMat", scene);
+        jerseyMat.diffuseTexture = new BABYLON.Texture(
+          jerseyTexture,
+          scene,
+          false,
+          false
+        );
+        jerseyMat.opacityTexture = new BABYLON.Texture(jerseyTexture, scene);
+        jerseyMat.emissiveColor = BABYLON.Color3.White();
+        jerseyBTN.material = jerseyMat;
+
+        jerseyBTN.position = new BABYLON.Vector3(
+          data[btn].position.x,
+          data[btn].position.y,
+          data[btn].position.z
+        );
+
+        jerseyBTN.actionManager = new BABYLON.ActionManager(scene);
+        jerseyBTN.actionManager.registerAction(
+          new BABYLON.ExecuteCodeAction(
+            BABYLON.ActionManager.OnPickTrigger,
+            (e) => {
+              console.log(data[e.meshUnderPointer.name].url);
+            }
+          )
+        );
+      });
+    });
+  });
 };

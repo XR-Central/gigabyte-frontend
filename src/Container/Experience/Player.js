@@ -3,8 +3,6 @@ import { store } from "../../redux/redux";
 import Avatar from "../assets/animatedModel1.glb";
 import { stopNavigation } from "./Navigation";
 
-import jerseyTexture from "../assets/jerseyTexture.png";
-
 import { loadedAnimations } from "./Viewer";
 import { joinRoom } from "./Network";
 import * as GUI from "babylonjs-gui";
@@ -81,9 +79,6 @@ export const spawnLocalPlayer = (name, camera, scene) => {
           if (e.key === "w") stopRunning(localPlayer, runningAnim, idleAnim);
         });
       }
-
-      spawnJerseyButtons(scene);
-      applyJerseyToLocalPlayer(localPlayer, scene);
 
       //onkeyPressChangeAnium
       document.addEventListener("keypress", (e) => {
@@ -339,45 +334,4 @@ const applyJerseyToLocalPlayer = (localPlayer, scene) => {
       }
     })
   );
-};
-
-const spawnJerseyButtons = async (scene) => {
-  await fetch("/jerseyButtons.json").then((response) => {
-    response.json().then((data) => {
-      console.log(data);
-      Object.keys(data).forEach((btn) => {
-        console.log(data[btn].position);
-        const jerseyBTN = BABYLON.MeshBuilder.CreatePlane(btn, {
-          size: 2,
-          sideOrientation: BABYLON.Mesh.DOUBLESIDE,
-        });
-
-        const jerseyMat = new BABYLON.StandardMaterial("jerseyMat", scene);
-        jerseyMat.diffuseTexture = new BABYLON.Texture(jerseyTexture, scene);
-        jerseyMat.emissiveColor = BABYLON.Color3.White();
-        jerseyBTN.material = jerseyMat;
-
-        jerseyBTN.position = new BABYLON.Vector3(
-          data[btn].position.x,
-          data[btn].position.y,
-          data[btn].position.z
-        );
-
-        jerseyBTN.rotation = new BABYLON.Vector3(
-          BABYLON.Tools.ToRadians(data[btn].rotation.x),
-          BABYLON.Tools.ToRadians(data[btn].rotation.y),
-          BABYLON.Tools.ToRadians(data[btn].rotation.z)
-        );
-        jerseyBTN.actionManager = new BABYLON.ActionManager(scene);
-        jerseyBTN.actionManager.registerAction(
-          new BABYLON.ExecuteCodeAction(
-            BABYLON.ActionManager.OnPickTrigger,
-            (e) => {
-              console.log(data[e.meshUnderPointer.name].url);
-            }
-          )
-        );
-      });
-    });
-  });
 };

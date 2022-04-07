@@ -20,7 +20,7 @@ import {
   localPlayer,
   spawnLocalPlayer,
 } from "./Player";
-import { setUpButtons, switchZone } from "./Interaction";
+import { setUpButtons, spawnJerseyButtons, switchZone } from "./Interaction";
 
 export let loadedAnimations;
 export let assetContainersHolder = [];
@@ -124,7 +124,7 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       (evt) => {
         console.log((evt.loaded / 30481528) * 100);
-        this.props.setLoadingPercent((evt.loaded / 30481528) * 100);
+        // this.props.setLoadingPercent((evt.loaded / 30481528) * 100);
       }
     ).then((assetContainer) => {
       assetContainersHolder.push({
@@ -149,6 +149,7 @@ class Viewer extends Component<Props, {}> {
       // joinRoom(this.camera, this.scene, {});
       setUpButtons(this.scene);
       keyboardEvents(this.scene);
+      spawnJerseyButtons(this.scene);
       this.setupLounge();
       this.setupFanZone();
     });
