@@ -270,7 +270,6 @@ class Viewer extends Component<Props, {}> {
   };
 
   switchCam = () => {
-    console.log(this.props.perspectiveChange);
     if (this.props.perspectiveChange === true) {
       this.scene.activeCamera = this.freeCamera;
       this.freeCamera.position = new BABYLON.Vector3(0, 1, 0);

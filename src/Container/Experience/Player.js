@@ -17,8 +17,6 @@ export let localPlayer;
 export const spawnLocalPlayer = (name, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
-      scene.debugLayer.show();
-
       //set config
       const avatarConfig = store.getState().AvatarReducer;
 
