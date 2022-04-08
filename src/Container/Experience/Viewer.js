@@ -103,6 +103,8 @@ class Viewer extends Component<Props, {}> {
       BABYLON.Vector3.Zero(),
       this.scene
     );
+
+    this.freeCamera.attachControl(this.canvas, true);
   };
 
   setupLights = () => {
@@ -271,6 +273,8 @@ class Viewer extends Component<Props, {}> {
     console.log(this.props.perspectiveChange);
     if (this.props.perspectiveChange === true) {
       this.scene.activeCamera = this.freeCamera;
+      this.freeCamera.position = new BABYLON.Vector3(0, 1, 0);
+      this.freeCamera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
     } else {
       this.scene.activeCamera = this.camera;
     }
