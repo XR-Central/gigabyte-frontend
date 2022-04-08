@@ -21,6 +21,7 @@ import "./Bar.css";
 import { List, ListItem } from "@mui/material";
 import Share from "../Share/Share";
 import selectShare from "../../assets/shareSelect.png";
+import { landingUrl } from "../../../../../constants/constants";
 
 const Emoji = () => {
   return (
@@ -183,7 +184,7 @@ function Bar({
         <button
           className="exp_BTN"
           onClick={() => {
-            window.location.href = "http://localhost:3000/";
+            window.location.href = landingUrl;
           }}
           style={{ backgroundColor: "red" }}
         >

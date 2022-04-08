@@ -40,10 +40,7 @@ function ExperienceUI() {
     setaudioMuted(VideoReducer.audioMuted);
     setvideoMuted(VideoReducer.videoMuted);
   }, [VideoReducer]);
-  useEffect(() => {
-    joinCall();
-    joinChat();
-  }, []);
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
     settarget(event.target.id);
@@ -294,18 +291,8 @@ function ExperienceUI() {
         isBottom={isBottom}
         handleClose={handleClose}
       />
-      {/* <div
-        id="video"
-        style={{
-          position: "fixed",
-          top: 0,
-          margin: "1rem",
-          width: "300px",
-          height: "300px",
-        }}
-      ></div> */}
 
-      <Drawer setopenchat={setopenChat} openChat={openChat} />
+      <Drawer openChat={openChat} setopenchat={setopenChat} />
       <Bar
         setopenModal={setopenModal}
         setopenChat={setopenChat}

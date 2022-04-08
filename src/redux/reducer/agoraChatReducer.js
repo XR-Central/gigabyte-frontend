@@ -1,5 +1,8 @@
 const MessageInitialState = {
-  Messages: {},
+  Messages: {
+    Users: {},
+    message: {},
+  },
 };
 
 export const messageReducer = (state = MessageInitialState, action) => {
@@ -8,25 +11,32 @@ export const messageReducer = (state = MessageInitialState, action) => {
       let temp = {
         ...state,
       };
-      temp = {
-        ...temp,
-        Messages: {
+      temp.Messages = {
+        Users: {
+          ...temp.Messages.Users,
+          [action.data.id]: "",
+        },
+      };
+      temp.Messages = {
+        ...temp.Messages,
+        message: {
           [action.data.id]: {
             id: action.data.id,
-            isLocal: false,
+            isLocal: action.data.isLocal,
             message: "",
           },
         },
       };
-      return temp;
+      Object.assign(state.Messages, temp.Messages);
+      return state;
     }
     case "MESSAGE_RECIEVED": {
       let temp = {
         ...state,
       };
-      temp = {
-        ...temp,
-        Messages: {
+      temp.Messages = {
+        ...temp.Messages,
+        message: {
           [action.data.id]: {
             id: action.data.id,
             isLocal: false,
@@ -34,15 +44,16 @@ export const messageReducer = (state = MessageInitialState, action) => {
           },
         },
       };
-      return temp;
+      Object.assign(state, temp);
+      return state;
     }
     case "MESSAGE_SENT": {
       let temp = {
         ...state,
       };
-      temp = {
-        ...temp,
-        Messages: {
+      temp.Messages = {
+        ...temp.Messages,
+        message: {
           [action.data.id]: {
             id: action.data.id,
             isLocal: true,
@@ -53,15 +64,10 @@ export const messageReducer = (state = MessageInitialState, action) => {
       return temp;
     }
     case "CHAT_USER_LEFT": {
-      const chatUsers = state["Messages"];
-      if (chatUsers[action.data.id]) {
-        delete chatUsers[action.data.id];
-
-        return {
-          ...state,
-          Messages: { ...chatUsers },
-        };
-      }
+      const chatUsers = state.Messages.Users;
+      delete chatUsers[action.data.id];
+      Object.assign(state.Messages.Users, chatUsers);
+      return state;
     }
     default: {
       return state;

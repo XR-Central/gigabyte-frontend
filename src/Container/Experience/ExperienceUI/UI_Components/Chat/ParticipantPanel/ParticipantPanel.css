@@ -1,9 +1,9 @@
 .participant_container {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   gap: 1em;
-  margin-top: 1em;
+  padding: 1em;
 }
 .name_Container {
   display: flex;
@@ -15,12 +15,13 @@
   align-items: center;
   gap: 0.5em;
 }
-.controls_container button {
+/* .controls_container button {
   border: 0;
   background: transparent;
-  padding: 1em;
+  padding-block: 0.5em;
+  padding-inline: 0.5em;
   border-radius: 100%;
 }
 .controls_container button:hover {
   background-color: rgb(218, 218, 218);
-}
+} */

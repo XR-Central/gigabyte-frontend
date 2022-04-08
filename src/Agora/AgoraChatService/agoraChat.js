@@ -1,5 +1,6 @@
 import AgoraRTM from "agora-rtm-sdk";
 import { getchatToken } from "../../API/API";
+import { landingUrl } from "../../constants/constants";
 import {
   CHAT_USER_ADDED,
   CHAT_USER_LEFT,
@@ -29,17 +30,22 @@ let options = {
 let client = null;
 
 export const joinChat = async () => {
-  options.uid = store.getState().UserReducer.userData.UUID;
+  const userData = store.getState().UserReducer.userData;
+  options.uid = userData.UUID + "_" + userData.FirstName;
   options.ChannelName = store.getState().UserReducer.userData.Room_Id;
-  console.log(options.uid);
+  // options.uid = (Math.random(0, 1) * 1000).toString();
+  // options.ChannelName = "Hell";
   await getchatToken(options.uid).then((result) => {
+    console.log(result);
     options.token = result.token;
     options.APP_ID = result.app_id;
     client = AgoraRTM.createInstance(options.APP_ID);
     options.Channel = client.createChannel(options.ChannelName);
     registerListeners();
-    client.login({ uid: options.uid, token: options.token }).then((e) => {
-      options.Channel.join();
+    client.login({ uid: options.uid, token: options.token }).then(async (e) => {
+      await options.Channel.join();
+      store.dispatch(CHAT_USER_ADDED({ id: options.uid, isLocal: true }));
+      await getAllMembers();
     });
   });
 };
@@ -49,10 +55,11 @@ const registerListeners = () => {
     console.log(e);
   });
   options.Channel.on("MemberJoined", (id) => {
-    store.dispatch(CHAT_USER_ADDED({ id: id }));
+    store.dispatch(CHAT_USER_ADDED({ id: id, isLocal: false }));
   });
   options.Channel.on("ChannelMessage", (msg, id) => {
     const messageData = JSON.parse(msg.text);
+    console.log(messageData);
     switch (messageData.type) {
       case "TEXT_MESSAGE": {
         store.dispatch(MESSAGE_RECIEVED({ id: id, message: messageData.Data }));
@@ -68,9 +75,7 @@ const registerListeners = () => {
             })
           );
         } else {
-          if (!store.getState().VideoReducer.localAgoraData.audioMuted) {
-            toggleAudio();
-          }
+          toggleAudio();
         }
         break;
       }
@@ -83,9 +88,7 @@ const registerListeners = () => {
             })
           );
         } else {
-          if (!store.getState().VideoReducer.localAgoraData.videoMuted) {
-            toggleVideo();
-          }
+          toggleVideo();
         }
         break;
       }
@@ -94,6 +97,7 @@ const registerListeners = () => {
           leaveCall().then(async () => {
             Leave().then(() => {
               alert("You have been Kicked");
+              window.location.href = landingUrl;
             });
           });
         }
@@ -120,9 +124,24 @@ export const sendMessage = (msg) => {
 };
 
 export const sendActionMessage = async (msg) => {
+  console.log("Hello");
   options.Channel.sendMessage({ text: JSON.stringify(msg) });
 };
 
 export const Leave = async () => {
   await client.logout();
+};
+
+const getAllMembers = async () => {
+  const members = await options.Channel.getMembers();
+  members
+    .filter((member) => member !== options.uid)
+    .forEach((member) =>
+      store.dispatch(
+        CHAT_USER_ADDED({
+          id: member,
+          isLocal: false,
+        })
+      )
+    );
 };

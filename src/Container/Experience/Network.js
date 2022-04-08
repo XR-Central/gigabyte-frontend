@@ -5,6 +5,7 @@ import { store } from "../../redux/redux";
 import { addNamePlate, localPlayer, setCharacter } from "./Player";
 import Avatar from "../../assets/All in one_05.glb";
 import { session_Ended } from "../../API/API";
+import { landingUrl } from "../../constants/constants";
 
 const EndPoint = "http://localhost:5000";
 
@@ -80,7 +81,7 @@ export const joinRoom = (scene, avatarConfig) => {
     ({ responseCode, users }) => {
       if (responseCode == "DP_SESSION") {
         console.log("Session Already Exists");
-        window.location.href = "http://localhost:3000";
+        window.location.href = landingUrl;
         return;
       }
       AllUsers = users;
@@ -156,7 +157,7 @@ export const joinRoom = (scene, avatarConfig) => {
         store.getState().UserReducer.userData.UUID,
         store.getState().UserReducer.userData.Room_Id
       ).then(() => {
-        window.location.href = "http://localhost:3000";
+        window.location.href = landingUrl;
       });
     }
     retries--;

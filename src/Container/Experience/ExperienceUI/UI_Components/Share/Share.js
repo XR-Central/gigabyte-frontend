@@ -11,8 +11,9 @@ import {
 } from "react-share";
 import "./Share.css";
 import CloseIcon from "@mui/icons-material/Close";
+import { landingUrl } from "../../../../../constants/constants";
 
-const shareurl = "https://localhost:3000/";
+const shareurl = landingUrl;
 
 function Share({ onClose }) {
   return (
