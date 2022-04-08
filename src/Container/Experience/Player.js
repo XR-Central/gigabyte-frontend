@@ -49,8 +49,6 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       camera.alpha = 1.571;
       camera.beta = 1.2;
 
-      scene.debugLayer.show();
-
       let i = -1;
 
       scene.getAnimationGroupByName("idle").play(true);
@@ -245,7 +243,6 @@ export const inputController = (camera, scene) => {
   );
   if (inputMap["w"] || inputMap["W"]) {
     stopNavigation();
-    localPlayer.parent.position.y = localPlayer.parent.position.y;
     localPlayer.parent.lookAt(
       localPlayer.parent.position.add(cameraForwardRayPositionWithoutY),
       0,

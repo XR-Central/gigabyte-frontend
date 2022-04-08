@@ -32,6 +32,8 @@ import gigabyteVideo from "../assets/Gigabyte  Zingle.mp4";
 
 export let assetContainersHolder = [];
 
+var localPlayerMaxHeight = 7.2;
+
 type Props = {
   setisLoading: any,
 };
@@ -62,7 +64,11 @@ class Viewer extends Component<Props, {}> {
 
     engine.runRenderLoop(() => {
       if (scene) {
-        // this.camera.radius = 5;
+        if (localPlayer) {
+          if (localPlayer.parent.position.y >= localPlayerMaxHeight) {
+            localPlayer.parent.position.y = localPlayerMaxHeight;
+          }
+        }
         inputController(this.camera, scene);
         scene.render();
       }
@@ -87,13 +93,6 @@ class Viewer extends Component<Props, {}> {
 
     this.camera.upperRadiusLimit = 10;
     this.camera.lowerRadiusLimit = 0;
-    // this.scene.enablePhysics(null, new BABYLON.CannonJSPlugin());
-
-    //Enable WASD keys for Free Camera
-    // this.camera.keysUp.push(87); // "w"
-    // this.camera.keysLeft.push(65); // "a"
-    // this.camera.keysDown.push(83); // "s"
-    // this.camera.keysRight.push(68); // "d"
   };
 
   setupLights = () => {
@@ -118,6 +117,8 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((assetContainer) => {
+      console.log(localPlayerMaxHeight);
+
       assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
@@ -127,6 +128,7 @@ class Viewer extends Component<Props, {}> {
         cameraBeta: 1.2,
         localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
+        localPlayerMaxHeight: 7.2,
       });
       enableNavigation(assetContainer);
       spawnLocalPlayer(
@@ -162,6 +164,7 @@ class Viewer extends Component<Props, {}> {
 
         localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
         localPlayerRotation: new BABYLON.Vector3(0, 0.12, 0),
+        localPlayerMaxHeight: 1.2,
       });
       const stadiumButtonMesh = loungeAssetContainer.meshes.find(
         (x) => x.name === "Enter Stadium Button"
@@ -194,6 +197,7 @@ class Viewer extends Component<Props, {}> {
         assetContainer: fanzoneAssetContainer,
         localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
+        localPlayerMaxHeight: 1.3,
       });
 
       //video
@@ -227,7 +231,8 @@ class Viewer extends Component<Props, {}> {
           container.assetContainer.removeAllFromScene();
         });
         element.assetContainer.addAllToScene();
-
+        localPlayerMaxHeight = element.localPlayerMaxHeight;
+        console.log(localPlayerMaxHeight);
         //   element.assetContainer.scene.cameras[0].position = element.cameraPosition;
         //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
         element.assetContainer.scene.cameras[0].alpha = 1.57;
