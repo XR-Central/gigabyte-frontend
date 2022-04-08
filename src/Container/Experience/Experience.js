@@ -5,6 +5,8 @@ import Viewer from "./Viewer";
 
 function Experience() {
   const [isLoading, setisLoading] = useState(false);
+  const [perspectiveChange, setPerspectiveChange] = useState(true);
+
   const ref = useRef();
 
   const startAnim = (name) => {
@@ -15,12 +17,27 @@ function Experience() {
     ref.current.switchZone(name);
   };
 
+  const switchCam = () => {
+    ref.current.switchCam();
+  };
+
   return (
     <div>
-      <Viewer setisLoading={setisLoading} ref={ref} />
+      <Viewer
+        setisLoading={setisLoading}
+        ref={ref}
+        setPerspectiveChange={setPerspectiveChange}
+        perspectiveChange={perspectiveChange}
+      />
       {isLoading && <LoadingScreen />}
       {!isLoading && (
-        <ExperienceUI startAnim={startAnim} switchZone={switchZone} />
+        <ExperienceUI
+          startAnim={startAnim}
+          switchZone={switchZone}
+          setPerspectiveChange={setPerspectiveChange}
+          perspectiveChange={perspectiveChange}
+          switchCam={switchCam}
+        />
       )}
     </div>
   );

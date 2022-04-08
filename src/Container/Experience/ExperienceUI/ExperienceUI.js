@@ -14,7 +14,13 @@ import DialogBox from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
 import camSwitch from "./assets/cameraSwitch.png";
 
-function ExperienceUI({ startAnim, switchZone }) {
+function ExperienceUI({
+  startAnim,
+  switchZone,
+  perspectiveChange,
+  setPerspectiveChange,
+  switchCam,
+}) {
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
   );
@@ -258,7 +264,13 @@ function ExperienceUI({ startAnim, switchZone }) {
           margin: "1em",
         }}
       >
-        <button className="exp_BTN">
+        <button
+          className="exp_BTN"
+          onClick={() => {
+            setPerspectiveChange(!perspectiveChange);
+            switchCam();
+          }}
+        >
           {<img style={{ width: "25px" }} src={camSwitch} />}
         </button>
         <button

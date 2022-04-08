@@ -37,6 +37,8 @@ var localPlayerMaxHeight = 7.2;
 
 type Props = {
   setisLoading: any,
+  perspectiveChange: any,
+  setPerspectiveChange: any,
 };
 
 class Viewer extends Component<Props, {}> {
@@ -47,6 +49,7 @@ class Viewer extends Component<Props, {}> {
     this.engine = "";
     this.scene = "";
     this.camera = "";
+    this.freeCamera = "";
     this.light = "";
 
     this.state = {};
@@ -82,7 +85,7 @@ class Viewer extends Component<Props, {}> {
       1.57,
       1.2,
       10,
-      new BABYLON.Vector3(-5, 15, 250),
+      new BABYLON.Vector3(-5, 30, 250),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
@@ -94,6 +97,12 @@ class Viewer extends Component<Props, {}> {
 
     this.camera.upperRadiusLimit = 10;
     this.camera.lowerRadiusLimit = 0;
+
+    this.freeCamera = new BABYLON.FreeCamera(
+      "FPPCam",
+      BABYLON.Vector3.Zero(),
+      this.scene
+    );
   };
 
   setupLights = () => {
@@ -255,6 +264,15 @@ class Viewer extends Component<Props, {}> {
 
         return;
       }
+    }
+  };
+
+  switchCam = () => {
+    console.log(this.props.perspectiveChange);
+    if (this.props.perspectiveChange === true) {
+      this.scene.activeCamera = this.freeCamera;
+    } else {
+      this.scene.activeCamera = this.camera;
     }
   };
 

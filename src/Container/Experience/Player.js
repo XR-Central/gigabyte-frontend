@@ -17,6 +17,8 @@ export let localPlayer;
 export const spawnLocalPlayer = (name, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
+      scene.debugLayer.show();
+
       //set config
       const avatarConfig = store.getState().AvatarReducer;
 
@@ -33,6 +35,9 @@ export const spawnLocalPlayer = (name, camera, scene) => {
 
       localPlayer.scaling = new BABYLON.Vector3(0.17, 0.17, -0.17);
       localPlayer.name = "me";
+
+      let freeCam = scene.getCameraByID("FPPCam");
+      console.log(freeCam);
       addNamePlate("Me", localPlayer, scene, true);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
       const colliderMesh = BABYLON.MeshBuilder.CreateCapsule(name, {}, scene);
