@@ -2,9 +2,9 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Stadium from "../../assets/Stadium1.glb";
-import Lounge from "../../assets/Gigabyte Experience Lounge.glb";
-import FanZone from "../../assets/MeetGreet.glb";
+import Stadium from "../../assets/Stadium.glb";
+import Lounge from "../../assets/Experience Lounge.glb";
+import FanZone from "../../assets/meetngreet.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
