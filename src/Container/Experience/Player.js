@@ -101,7 +101,7 @@ export const addNamePlate = (name, parent, scene, isLocalUser) => {
   videoDisc.rotation = BABYLON.Vector3.Zero();
   videoDisc.scaling = new BABYLON.Vector3(8, -8, 8);
   videoDisc.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
-  // videoDisc.setEnabled(false);
+  videoDisc.setEnabled(false);
 
   namePlate.position = new BABYLON.Vector3(0, -150, 0);
   namePlate.rotation = new BABYLON.Vector3(0, Math.PI, Math.PI);

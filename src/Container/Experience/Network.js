@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 import "babylonjs-loaders";
 import { store } from "../../redux/redux";
 import { addNamePlate, localPlayer, setCharacter } from "./Player";
-import Avatar from "../assets/animatedModel1.glb";
+import Avatar from "../../assets/All in one_05.glb";
 import { session_Ended } from "../../API/API";
 
 const EndPoint = "http://localhost:5000";
@@ -25,7 +25,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 
       //animations
       remotePlayer.animations.push(...loadedMesh.animationGroups);
-      remotePlayer.animations[3].play(true);
+      remotePlayer.animations[0].play(true);
       remotePlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
 
       //nameplate
@@ -33,6 +33,12 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 
       //avatarConfig
       setCharacter(remotePlayer, avatarConfig);
+
+      //anim
+      remotePlayer.onAfterWorldMatrixUpdateObservable.add(() => {
+        remotePlayer.animations[5].play(false);
+      });
+
       return remotePlayer;
     }
   );
@@ -138,10 +144,11 @@ export const joinRoom = (scene, avatarConfig) => {
         rot,
         mesh.rotation.z
       );
+      // mesh.animations[5].play(false);
     }
   });
 
-  let retries = 8;
+  let retries = 20;
 
   socket.io.on("error", (e) => {
     if (e.message == "websocket error" && retries == 0) {
