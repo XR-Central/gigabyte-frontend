@@ -14,7 +14,6 @@ import { store } from "../../redux/redux";
 import { enableNavigation, pointerEvents } from "./Navigation";
 import { addWaterShader } from "./MaterialCustomizer";
 import {
-  currentPlayerHeight,
   inputController,
   keyboardEvents,
   localPlayer,
@@ -25,7 +24,6 @@ import {
   setupStadiumButton,
   setVideo,
   spawnJerseyButtons,
-  switchZone,
 } from "./Interaction";
 
 import fanZoneVideo from "../assets/Lsg Fan Zone Video.webm";
@@ -61,18 +59,6 @@ class Viewer extends Component<Props, {}> {
     this.setupStudio();
     engine.hideLoadingUI();
     this.props.setisLoading(true);
-
-    document.addEventListener("keypress", (e) => {
-      if (e.key === "f") {
-        switchZone("FanZone");
-      }
-      if (e.key === "l") {
-        switchZone("Lounge");
-      }
-      if (e.key === "q") {
-        switchZone("Stadium");
-      }
-    });
 
     engine.runRenderLoop(() => {
       if (scene) {
@@ -171,7 +157,7 @@ class Viewer extends Component<Props, {}> {
       enableNavigation(loungeAssetContainer);
 
       assetContainersHolder.push({
-        name: "Lounge",
+        name: "Experience Lounge",
         assetContainer: loungeAssetContainer,
 
         localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
@@ -204,7 +190,7 @@ class Viewer extends Component<Props, {}> {
       enableNavigation(fanzoneAssetContainer);
 
       assetContainersHolder.push({
-        name: "FanZone",
+        name: "Fan Zone",
         assetContainer: fanzoneAssetContainer,
         localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
@@ -229,6 +215,31 @@ class Viewer extends Component<Props, {}> {
         });
       } else {
         element.stop();
+      }
+    }
+  };
+
+  switchZone = (zoneName) => {
+    for (let index = 0; index < assetContainersHolder.length; index++) {
+      const element = assetContainersHolder[index];
+      if (element.name === zoneName) {
+        assetContainersHolder.forEach((container) => {
+          container.assetContainer.removeAllFromScene();
+        });
+        element.assetContainer.addAllToScene();
+
+        //   element.assetContainer.scene.cameras[0].position = element.cameraPosition;
+        //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
+        element.assetContainer.scene.cameras[0].alpha = 1.57;
+        element.assetContainer.scene.cameras[0].beta = 1.33;
+        element.assetContainer.scene.getMeshByName(
+          store.getState().UserReducer.userData.UUID
+        ).position = element.localPlayerPosition;
+        element.assetContainer.scene.getMeshByName(
+          store.getState().UserReducer.userData.UUID
+        ).rotation = element.localPlayerRotation;
+
+        return;
       }
     }
   };

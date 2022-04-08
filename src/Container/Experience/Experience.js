@@ -11,11 +11,17 @@ function Experience() {
     ref.current.startAnimation(name);
   };
 
+  const switchZone = (name) => {
+    ref.current.switchZone(name);
+  };
+
   return (
     <div>
       <Viewer setisLoading={setisLoading} ref={ref} />
       {isLoading && <LoadingScreen />}
-      {!isLoading && <ExperienceUI startAnim={startAnim} />}
+      {!isLoading && (
+        <ExperienceUI startAnim={startAnim} switchZone={switchZone} />
+      )}
     </div>
   );
 }

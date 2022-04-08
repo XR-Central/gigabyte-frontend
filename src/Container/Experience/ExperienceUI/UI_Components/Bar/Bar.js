@@ -53,16 +53,6 @@ const reactions = [
   },
 ];
 
-const Zones = () => {
-  return (
-    <List style={{ padding: 0 }}>
-      <ListItem button>Fan Zone</ListItem>
-      <ListItem button>Experience Lounge</ListItem>
-      <ListItem button>Stadium</ListItem>
-    </List>
-  );
-};
-
 function Bar({
   audioMuted,
   videoMuted,
@@ -78,6 +68,7 @@ function Bar({
   setmodalWidth,
   modalOpen,
   startAnim,
+  switchZone,
 }) {
   const [shareOpen, setshareOpen] = useState(false);
   const Emoji = () => {
@@ -93,6 +84,37 @@ function Bar({
             {e.name}
           </ListItem>
         ))}
+      </List>
+    );
+  };
+
+  const Zones = () => {
+    return (
+      <List style={{ padding: 0 }}>
+        <ListItem
+          button
+          onClick={(e) => {
+            switchZone(e.target.innerText);
+          }}
+        >
+          Fan Zone
+        </ListItem>
+        <ListItem
+          button
+          onClick={(e) => {
+            switchZone(e.target.innerText);
+          }}
+        >
+          Experience Lounge
+        </ListItem>
+        <ListItem
+          button
+          onClick={(e) => {
+            switchZone(e.target.innerText);
+          }}
+        >
+          Stadium
+        </ListItem>
       </List>
     );
   };

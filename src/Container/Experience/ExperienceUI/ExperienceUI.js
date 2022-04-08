@@ -14,7 +14,7 @@ import DialogBox from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
 import camSwitch from "./assets/cameraSwitch.png";
 
-function ExperienceUI({ startAnim }) {
+function ExperienceUI({ startAnim, switchZone }) {
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
   );
@@ -321,6 +321,7 @@ function ExperienceUI({ startAnim }) {
         setmodalWidth={setmodalWidth}
         modalOpen={openModal}
         startAnim={startAnim}
+        switchZone={switchZone}
       />
     </div>
   );
