@@ -80,7 +80,6 @@ class AvatarCustomiser extends Component<Props, {}> {
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
         this.animationGroups = animationGroups;
         mesh[0].animations.push(...this.animationGroups);
-        console.log(this.animationGroups);
         mesh[0].animations[0].play(true);
         const shadow = BABYLON.MeshBuilder.CreateDisc(
           "shadow",

@@ -102,12 +102,11 @@ export const setVideo = (videoPlane, url, scene) => {
 };
 
 export const spawnJerseyButtons = async (scene) => {
+  const btnHolder = new BABYLON.TransformNode("btnHolder");
   var hl = new BABYLON.HighlightLayer("hl1", scene);
   await fetch("/jerseyButtons.json").then((response) => {
     response.json().then((data) => {
-      console.log(data);
       Object.keys(data).forEach((btn) => {
-        console.log(data[btn].position);
         const jerseyBTN = BABYLON.MeshBuilder.CreateDisc(btn, {
           radius: 1,
           sideOrientation: BABYLON.Mesh.DOUBLESIDE,
@@ -144,9 +143,13 @@ export const spawnJerseyButtons = async (scene) => {
             }
           )
         );
+
+        jerseyBTN.parent = btnHolder;
       });
     });
   });
+
+  return btnHolder;
 };
 
 const switchZone = (zoneName) => {

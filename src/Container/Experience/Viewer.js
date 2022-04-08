@@ -20,6 +20,7 @@ import {
   spawnLocalPlayer,
 } from "./Player";
 import {
+  jerseyBTNs,
   setUpButtons,
   setupStadiumButton,
   setVideo,
@@ -117,8 +118,6 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((assetContainer) => {
-      console.log(localPlayerMaxHeight);
-
       assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
@@ -142,7 +141,9 @@ class Viewer extends Component<Props, {}> {
       // joinRoom(this.camera, this.scene, {});
       setUpButtons(this.scene);
       keyboardEvents(this.scene);
-      spawnJerseyButtons(this.scene);
+      spawnJerseyButtons(this.scene).then((e) => {
+        assetContainer.transformNodes.push(e);
+      });
       this.setupLounge();
       this.setupFanZone();
       this.props.setisLoading(false);
@@ -229,12 +230,20 @@ class Viewer extends Component<Props, {}> {
       if (element.name === zoneName) {
         assetContainersHolder.forEach((container) => {
           container.assetContainer.removeAllFromScene();
+          container.assetContainer.transformNodes.forEach((node) => {
+            if (node.name === "btnHolder") {
+              node.setEnabled(false);
+            }
+          });
         });
+
         element.assetContainer.addAllToScene();
+        element.assetContainer.transformNodes.forEach((node) => {
+          if (node.name === "btnHolder") {
+            node.setEnabled(true);
+          }
+        });
         localPlayerMaxHeight = element.localPlayerMaxHeight;
-        console.log(localPlayerMaxHeight);
-        //   element.assetContainer.scene.cameras[0].position = element.cameraPosition;
-        //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
         element.assetContainer.scene.cameras[0].alpha = 1.57;
         element.assetContainer.scene.cameras[0].beta = 1.33;
         element.assetContainer.scene.getMeshByName(

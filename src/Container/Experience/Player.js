@@ -25,7 +25,6 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer = loadedMesh.meshes[0];
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
-      console.log(importedanimationGroups);
       localPlayer.animations[0].play(true);
       setCharacter(localPlayer, avatarConfig);
 
