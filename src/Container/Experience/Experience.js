@@ -1,15 +1,21 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import LoadingScreen from "../LoadingScreen/LoadingScreen";
 import ExperienceUI from "./ExperienceUI/ExperienceUI";
 import Viewer from "./Viewer";
 
 function Experience() {
   const [isLoading, setisLoading] = useState(false);
+  const ref = useRef();
+
+  const startAnim = (name) => {
+    ref.current.startAnimation(name);
+  };
+
   return (
     <div>
-      <Viewer setisLoading={setisLoading} />
+      <Viewer setisLoading={setisLoading} ref={ref} />
       {isLoading && <LoadingScreen />}
-      {!isLoading && <ExperienceUI />}
+      {!isLoading && <ExperienceUI startAnim={startAnim} />}
     </div>
   );
 }

@@ -22,17 +22,36 @@ import { List, ListItem } from "@mui/material";
 import Share from "../Share/Share";
 import selectShare from "../../assets/shareSelect.png";
 
-const Emoji = () => {
-  return (
-    <List style={{ padding: 0 }}>
-      <ListItem button>Emoji 5</ListItem>
-      <ListItem button>Emoji 4</ListItem>
-      <ListItem button>Emoji 3</ListItem>
-      <ListItem button>Emoji 2</ListItem>
-      <ListItem button>Emoji 1</ListItem>
-    </List>
-  );
-};
+const reactions = [
+  {
+    name: "Victory",
+    anim: "victory ",
+  },
+  {
+    name: "Dance",
+    anim: "twerk",
+  },
+  {
+    name: "Hiphop",
+    anim: "hip hop",
+  },
+  {
+    name: "Jumping jacks",
+    anim: "jumping jacks",
+  },
+  {
+    name: "Reaction",
+    anim: "reaction",
+  },
+  {
+    name: "Clap",
+    anim: "clapping",
+  },
+  {
+    name: "Taunt",
+    anim: "taunt ",
+  },
+];
 
 const Zones = () => {
   return (
@@ -58,8 +77,25 @@ function Bar({
   setopenModal,
   setmodalWidth,
   modalOpen,
+  startAnim,
 }) {
   const [shareOpen, setshareOpen] = useState(false);
+  const Emoji = () => {
+    return (
+      <List style={{ padding: 0 }}>
+        {reactions.map((e) => (
+          <ListItem
+            button
+            onClick={() => {
+              startAnim(e.anim);
+            }}
+          >
+            {e.name}
+          </ListItem>
+        ))}
+      </List>
+    );
+  };
   return (
     <div>
       <div className="left_container">

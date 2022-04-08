@@ -87,9 +87,9 @@ class Viewer extends Component<Props, {}> {
     this.camera = new BABYLON.ArcRotateCamera(
       "Camera",
       1.57,
-      1.3,
-      5,
-      new BABYLON.Vector3(-5, 10, 250),
+      1.2,
+      10,
+      new BABYLON.Vector3(-5, 15, 250),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
@@ -97,9 +97,9 @@ class Viewer extends Component<Props, {}> {
     // this.camera.inputs.remove(this.camera.inputs.attached.keyboard);
     this.camera.fov = 1;
     this.camera.minZ = 0;
-    this.camera.position = new BABYLON.Vector3(-5, 10, 250);
+    this.camera.position = new BABYLON.Vector3(-5, 15, 250);
 
-    this.camera.upperRadiusLimit = 5;
+    this.camera.upperRadiusLimit = 10;
     this.camera.lowerRadiusLimit = 0;
     // this.scene.enablePhysics(null, new BABYLON.CannonJSPlugin());
 
@@ -135,10 +135,10 @@ class Viewer extends Component<Props, {}> {
       assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
-        cameraPosition: new BABYLON.Vector3(-5, 10, 250),
+        cameraPosition: new BABYLON.Vector3(-5, 15, 250),
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
         cameraAlpha: 1.57,
-        cameraBeta: 1.3,
+        cameraBeta: 1.2,
         localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
@@ -217,6 +217,20 @@ class Viewer extends Component<Props, {}> {
       setVideo(videoPlane, fanZoneVideo, this.scene);
       //videos
     });
+  };
+
+  startAnimation = (animName) => {
+    for (let index = 0; index < localPlayer.animations.length; index++) {
+      const element = localPlayer.animations[index];
+      if (element.name === animName) {
+        element.play(false);
+        element.onAnimationGroupEndObservable.add(() => {
+          localPlayer.animations[0].play(true);
+        });
+      } else {
+        element.stop();
+      }
+    }
   };
 
   render() {

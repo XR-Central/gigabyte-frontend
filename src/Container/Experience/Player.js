@@ -32,7 +32,7 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       //joinRoom
       joinRoom(scene, avatarConfig);
 
-      localPlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
+      localPlayer.scaling = new BABYLON.Vector3(0.17, 0.17, -0.17);
       localPlayer.name = "me";
       addNamePlate("Me", localPlayer, scene, true);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
@@ -45,9 +45,11 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
 
       camera.lockedTarget = colliderMesh;
-      camera.radius = 5;
+      camera.radius = 10;
       camera.alpha = 1.571;
-      camera.beta = 1.3;
+      camera.beta = 1.2;
+
+      scene.debugLayer.show();
 
       let i = -1;
 
