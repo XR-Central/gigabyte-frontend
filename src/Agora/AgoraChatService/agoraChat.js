@@ -31,6 +31,7 @@ let client = null;
 export const joinChat = async () => {
   options.uid = store.getState().UserReducer.userData.UUID;
   options.ChannelName = store.getState().UserReducer.userData.Room_Id;
+  console.log(options.uid);
   await getchatToken(options.uid).then((result) => {
     options.token = result.token;
     options.APP_ID = result.app_id;
@@ -106,6 +107,7 @@ const registerListeners = () => {
 };
 
 export const sendMessage = (msg) => {
+  console.log(msg);
   if (msg != "") {
     const message = JSON.stringify({
       type: "TEXT_MESSAGE",

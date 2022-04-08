@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import videoLogo from "../../assets/videoIcon.png";
 import emojiLogo from "../../assets/Emoji.png";
 import MessageLogo from "../../assets/Message.png";
@@ -8,6 +8,10 @@ import videoOff from "../../assets/videoOff.png";
 import micOff from "../../assets/micOff.png";
 import shareLogo from "../../assets/shareIcon.png";
 import emojiselectedLogo from "../../assets/emojiSelected.png";
+import camera from "../../assets/camera.png";
+import zone from "../../assets/zone.png";
+import zoneSelect from "../../assets/zoneSelect.png";
+import messageSelect from "../../assets/messageSelect.png";
 
 import {
   toggleAudio,
@@ -16,6 +20,7 @@ import {
 import "./Bar.css";
 import { List, ListItem } from "@mui/material";
 import Share from "../Share/Share";
+import selectShare from "../../assets/shareSelect.png";
 
 const Emoji = () => {
   return (
@@ -25,6 +30,16 @@ const Emoji = () => {
       <ListItem button>Emoji 3</ListItem>
       <ListItem button>Emoji 2</ListItem>
       <ListItem button>Emoji 1</ListItem>
+    </List>
+  );
+};
+
+const Zones = () => {
+  return (
+    <List style={{ padding: 0 }}>
+      <ListItem button>Fan Zone</ListItem>
+      <ListItem button>Experience Lounge</ListItem>
+      <ListItem button>Stadium</ListItem>
     </List>
   );
 };
@@ -42,7 +57,9 @@ function Bar({
   setmodalContent,
   setopenModal,
   setmodalWidth,
+  modalOpen,
 }) {
+  const [shareOpen, setshareOpen] = useState(false);
   return (
     <div>
       <div className="left_container">
@@ -82,8 +99,28 @@ function Bar({
             setopenChat(!openChat);
           }}
         >
-          {<img style={{ width: "18px" }} src={MessageLogo} />}
+          {<img style={{ width: "18px" }} src={camera} />}
         </button>
+        <button
+          id="Zone"
+          style={{ backgroundColor: target == "Zone" ? "#0156E1" : "white" }}
+          className="exp_BTN"
+          onClick={(e) => {
+            handleClick(e);
+            setcontent(Zones);
+            setwidth("6em");
+            setisBottom(true);
+          }}
+        >
+          {
+            <img
+              id="Zone"
+              style={{ width: "18px" }}
+              src={target == "Zone" ? zoneSelect : zone}
+            />
+          }
+        </button>
+
         <button
           id="Emoji"
           style={{ backgroundColor: target == "Emoji" ? "#0156E1" : "white" }}
@@ -106,24 +143,49 @@ function Bar({
         <button
           className="exp_BTN"
           onClick={() => {
+            setopenChat(!openChat);
+          }}
+          style={{ backgroundColor: openChat ? "#0156E1" : "white" }}
+        >
+          {
+            <img
+              style={{ width: "18px" }}
+              src={openChat ? messageSelect : MessageLogo}
+            />
+          }
+        </button>
+        <button
+          className="exp_BTN"
+          style={{
+            backgroundColor: modalOpen && shareOpen ? "#0156E1" : "white",
+          }}
+          onClick={() => {
             setmodalWidth("xs");
             setmodalContent(
               <Share
                 onClose={() => {
                   setopenModal(false);
+                  setshareOpen(false);
                 }}
               />
             );
             setopenModal(true);
+            setshareOpen(true);
           }}
         >
-          {<img style={{ width: "18px" }} src={shareLogo} />}
+          {
+            <img
+              style={{ width: "18px" }}
+              src={modalOpen && shareOpen ? selectShare : shareLogo}
+            />
+          }
         </button>
         <button
           className="exp_BTN"
           onClick={() => {
             window.location.href = "http://localhost:3000/";
           }}
+          style={{ backgroundColor: "red" }}
         >
           {<img style={{ width: "18px" }} src={Exit} />}
         </button>

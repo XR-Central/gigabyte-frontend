@@ -21,6 +21,7 @@
 .customiser header {
   font-weight: bold;
   font-size: 2em;
+  margin-top: 1em;
 }
 
 #model_Render {
@@ -114,5 +115,8 @@
   .customiser {
     margin-top: 1em;
     gap: 1.5em;
+  }
+  .customiser header {
+    font-size: 1.5em;
   }
 }

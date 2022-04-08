@@ -12,6 +12,7 @@ import optionsSelected from "./assets/optionsSelected.png";
 import usersLogo from "./assets/usersLogo.png";
 import DialogBox from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
+import camSwitch from "./assets/cameraSwitch.png";
 
 function ExperienceUI() {
   const VideoReducer = useSelector(
@@ -39,7 +40,10 @@ function ExperienceUI() {
     setaudioMuted(VideoReducer.audioMuted);
     setvideoMuted(VideoReducer.videoMuted);
   }, [VideoReducer]);
-
+  useEffect(() => {
+    joinCall();
+    joinChat();
+  }, []);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
     settarget(event.target.id);
@@ -53,7 +57,6 @@ function ExperienceUI() {
   const menu = () => {
     return (
       <List style={{ padding: 0, textTransform: "capitalize" }}>
-        <ListItemButton button>MiniMap</ListItemButton>
         <ListItemButton button>LeaderBoard</ListItemButton>
         <ListItemButton button>CustomiseAvatar</ListItemButton>
         <ListItemButton
@@ -71,10 +74,6 @@ function ExperienceUI() {
     );
   };
 
-  useEffect(() => {
-    joinCall();
-    joinChat();
-  }, []);
   return (
     // <div style={{ position: "fixed" }}>
     //   <div
@@ -229,6 +228,16 @@ function ExperienceUI() {
     //   </div>
     // </div>
     <div className="exp_Container">
+      <div
+        id="video"
+        style={{
+          position: "fixed",
+          top: 0,
+          margin: "1rem",
+          width: "300px",
+          height: "300px",
+        }}
+      ></div>
       <DialogBox
         Content={modalContent}
         maxWidth={modalWidth}
@@ -240,10 +249,24 @@ function ExperienceUI() {
         <img src={usersLogo} />
         <text>100</text>
       </div>
-      <div style={{ position: "fixed", right: "0", margin: "1em" }}>
+      <div
+        style={{
+          position: "fixed",
+          display: "flex",
+          gap: "0.5em",
+          right: "0",
+          margin: "1em",
+        }}
+      >
+        <button className="exp_BTN">
+          {<img style={{ width: "25px" }} src={camSwitch} />}
+        </button>
         <button
           id="Options"
-          style={{ backgroundColor: target == "Options" ? "#0156E1" : "white" }}
+          style={{
+            backgroundColor: target == "Options" ? "#0156E1" : "white",
+            width: "100%",
+          }}
           className="exp_BTN"
           onClick={(e) => {
             handleClick(e);
@@ -255,7 +278,9 @@ function ExperienceUI() {
           {
             <img
               id="Options"
-              style={{ width: "18px" }}
+              style={{
+                width: "18px",
+              }}
               src={target == "Options" ? optionsSelected : Options}
             />
           }
@@ -294,6 +319,7 @@ function ExperienceUI() {
         target={target}
         setmodalContent={setmodalContent}
         setmodalWidth={setmodalWidth}
+        modalOpen={openModal}
       />
     </div>
   );
