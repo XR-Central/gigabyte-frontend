@@ -293,9 +293,9 @@ export const applyJerseyToLocalPlayer = (player, jersey, scene) => {
   meshes.forEach((ch_mesh) => {
     switch (ch_mesh.name.split("_")[0]) {
       case "Top":
-        if (ch_mesh.name == "Top_0") {
+        if (ch_mesh.name == "Top_4") {
           ch_mesh.setEnabled(true);
-          const tex = new BABYLON.Texture(jersey0, scene);
+          const tex = new BABYLON.Texture(jersey0, scene, null, false);
           ch_mesh.material.albedoColor = BABYLON.Color3.White();
           ch_mesh.material.albedoTexture = tex;
         } else {

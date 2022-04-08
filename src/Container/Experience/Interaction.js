@@ -51,6 +51,56 @@ export const setUpButtons = (scene) => {
   );
 };
 
+export const setupStadiumButton = (plane, scene) => {
+  plane.actionManager = new BABYLON.ActionManager(scene);
+  plane.actionManager.registerAction(
+    new BABYLON.ExecuteCodeAction(
+      BABYLON.ActionManager.OnPointerOverTrigger,
+      function (evt) {
+        plane.scaling = new BABYLON.Vector3(-4.8, -1.07, -1);
+      }
+    )
+  );
+  //
+  plane.actionManager.registerAction(
+    new BABYLON.ExecuteCodeAction(
+      BABYLON.ActionManager.OnPointerOutTrigger,
+      function (evt) {
+        plane.scaling = new BABYLON.Vector3(-4.5, -1, -1);
+      }
+    )
+  );
+  //
+  plane.actionManager.registerAction(
+    new BABYLON.ExecuteCodeAction(
+      BABYLON.ActionManager.OnPickTrigger,
+      function (evt) {
+        switchZone("Stadium");
+      }
+    )
+  );
+};
+
+export const setVideo = (videoPlane, url, scene) => {
+  const videoTex = new BABYLON.VideoTexture(
+    "",
+    url,
+    scene,
+    false,
+    true,
+    BABYLON.VideoTexture.TRILINEAR_SAMPLINGMODE,
+    {
+      loop: true,
+      autoPlay: true,
+      autoUpdateTexture: true,
+      muted: true,
+    }
+  );
+  videoPlane.material = new BABYLON.PBRMaterial("", scene);
+  videoPlane.material.albedoTexture = videoTex;
+  videoPlane.material.unlit = true;
+};
+
 export const switchZone = (zoneName) => {
   for (let index = 0; index < assetContainersHolder.length; index++) {
     const element = assetContainersHolder[index];

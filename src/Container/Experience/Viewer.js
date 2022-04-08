@@ -4,7 +4,7 @@ import "babylonjs-loaders";
 
 import Stadium from "../../assets/Stadium.glb";
 import Lounge from "../../assets/Experience Lounge.glb";
-import FanZone from "../../assets/meetngreet.glb";
+import FanZone from "../../assets/meetngreet1.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
@@ -20,7 +20,17 @@ import {
   localPlayer,
   spawnLocalPlayer,
 } from "./Player";
-import { setUpButtons, spawnJerseyButtons, switchZone } from "./Interaction";
+import {
+  setUpButtons,
+  setupStadiumButton,
+  setVideo,
+  spawnJerseyButtons,
+  switchZone,
+} from "./Interaction";
+
+import fanZoneVideo from "../assets/Lsg Fan Zone Video.webm";
+import aorusVideo from "../assets/Aorus Zingle.mp4";
+import gigabyteVideo from "../assets/Gigabyte  Zingle.mp4";
 
 export let assetContainersHolder = [];
 
@@ -167,6 +177,20 @@ class Viewer extends Component<Props, {}> {
         localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
         localPlayerRotation: new BABYLON.Vector3(0, 0.12, 0),
       });
+      const stadiumButtonMesh = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Enter Stadium Button"
+      );
+      setupStadiumButton(stadiumButtonMesh, this.scene);
+      //video
+      let videoPlane = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Landscape_02"
+      );
+      setVideo(videoPlane, gigabyteVideo, this.scene);
+      videoPlane = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Landscape_03"
+      );
+      setVideo(videoPlane, aorusVideo, this.scene);
+      //videos
     });
   };
 
@@ -185,6 +209,13 @@ class Viewer extends Component<Props, {}> {
         localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
       });
+
+      //video
+      let videoPlane = fanzoneAssetContainer.meshes.find(
+        (x) => x.name === "Screen_A"
+      );
+      setVideo(videoPlane, fanZoneVideo, this.scene);
+      //videos
     });
   };
 
