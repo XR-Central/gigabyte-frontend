@@ -27,9 +27,9 @@ let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 export const joinCall = async () => {
   container = document.getElementById("container");
   uid = store.getState().UserReducer.userData.UUID;
-  options.CHANNEL = store.getState().UserReducer.userData.Room_Id;
-  CHANNEL = "hell";
+  CHANNEL = store.getState().UserReducer.userData.Room_Id;
   await getVideoToken(uid, CHANNEL).then((data) => {
+    console.log(data);
     APP_ID = data.app_id;
     TOKEN = data.token;
   });
@@ -96,12 +96,7 @@ const initialiseVideo = async () => {
       })
     );
     client.publish(localTracks.videoTrack).then(async () => {
-      await localTracks.videoTrack.setEnabled(false);
-      store.dispatch(
-        UPDATE_LOCAL_AGORA_DATA({
-          videoMuted: true,
-        })
-      );
+      toggleVideo();
     });
   } catch (e) {
     console.log(e);

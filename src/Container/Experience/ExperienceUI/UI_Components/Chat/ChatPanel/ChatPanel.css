@@ -1,0 +1,12 @@
+.Message_Container {
+  background-color: #cacad1;
+  border-radius: 1em;
+  padding-inline: 1em;
+  margin-inline: 2.5em;
+  padding-block: 0.5em;
+}
+.initials_container {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}

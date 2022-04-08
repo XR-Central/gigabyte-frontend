@@ -42,6 +42,7 @@
   left: 0;
   margin: 1em;
   content: url(../LandingPage/Assets/WhiteLogo.png);
+  width: 15%;
 }
 .login_data_container .custom-btn {
   background-color: #eb5a02;
@@ -66,6 +67,7 @@
   .bottom_logo {
     content: url(../LandingPage/Assets/blackLogo.png);
     position: static;
+    width: auto;
   }
   .login_data_container {
     padding-inline: 1em;

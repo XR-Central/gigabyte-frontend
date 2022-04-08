@@ -135,6 +135,10 @@ class AvatarCustomiser extends Component<Props, {}> {
     });
   };
 
+  stopBabylonRenderLoop = () => {
+    this.engine.stopRenderLoop();
+  };
+
   switchProps = (propName, i) => {
     // this.Holder.getChildMeshes().forEach((ch_mesh) => {
     //   if (ch_mesh.name == propName + `_${this.selectedProps[propName]}`) {

@@ -53,6 +53,9 @@ export default function Avatar() {
       });
   }, []);
 
+  const stopBabylonRenderLoop = () => {
+    ref.current.stopBabylonRenderLoop();
+  };
   const switchProps = (name, index) => {
     ref.current.switchProps(name, index);
   };
@@ -100,7 +103,7 @@ export default function Avatar() {
       <div className="Avatar_container">
         <div className="Avatar_Box">
           <div className="customiser">
-            <header>Customize your Avatar</header>
+            <header>CUSTOMIZE YOUR AVATAR</header>
             <div className="Render_Container">
               {selectedProperty != "Gender" && selectedProperty != "" && (
                 <div style={{ display: "flex" }}>
@@ -205,6 +208,7 @@ export default function Avatar() {
               className="BTN customiser-btn"
               onClick={() => {
                 store.dispatch(AVATAR_DATA(indexes));
+                stopBabylonRenderLoop();
                 navigate("/experience");
               }}
             >

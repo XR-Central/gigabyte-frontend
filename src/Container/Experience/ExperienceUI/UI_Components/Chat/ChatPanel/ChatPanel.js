@@ -1,3 +1,4 @@
+import { Avatar } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import {
@@ -47,8 +48,18 @@ function ChatPanel({ setchatopen }) {
                       color: "black",
                     }}
                   >
-                    {e?.isLocal ? "me" : e?.id}
-                    <button
+                    {e?.isLocal ? (
+                      <div className="initials_container">
+                        <Avatar>M</Avatar>
+                        <text>Me</text>
+                      </div>
+                    ) : (
+                      <div className="initials_container">
+                        <Avatar>{e?.id[0]}</Avatar>
+                        <text>{e?.id}</text>
+                      </div>
+                    )}
+                    {/* <button
                       disabled={role != "admin" && !e.isLocal}
                       onClick={() => {
                         if (!e.isLocal) {
@@ -79,8 +90,8 @@ function ChatPanel({ setchatopen }) {
                       }}
                     >
                       Mute Video
-                    </button>
-                    {!e.isLocal && (
+                    </button> */}
+                    {/* {!e.isLocal && (
                       <button
                         disabled={role != "admin"}
                         onClick={() => {
@@ -92,9 +103,10 @@ function ChatPanel({ setchatopen }) {
                       >
                         Kick
                       </button>
-                    )}
+                    )} */}
                   </div>
                   <div
+                    className="Message_Container"
                     style={{
                       alignSelf: e?.isLocal ? "flex-start" : "flex-end",
                       color: "black",
@@ -107,13 +119,19 @@ function ChatPanel({ setchatopen }) {
           )}
       </div>
       <div className="chat_input_holder">
-        <input className="chat_input" placeholder="Message..." />
+        <input
+          className="chat_input"
+          onChange={(e) => {
+            setmessage(e.target.value);
+          }}
+          placeholder="Message..."
+        />
         <button> {<img style={{ width: "100%" }} src={emojiBtn} />}</button>
         <button
           onClick={() => {
             sendMessage(message);
             setmessage("");
-            setchatopen(false);
+            // setchatopen(false);
           }}
         >
           {<img style={{ width: "100%" }} src={sendBtn} />}
