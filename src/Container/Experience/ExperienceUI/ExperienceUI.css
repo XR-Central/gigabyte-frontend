@@ -18,3 +18,24 @@
   gap: 0.5em;
   height: 40px;
 }
+.usersCount_container {
+  background-color: white;
+  padding-inline: 1em;
+  padding-block: 0.5em;
+  border-radius: 0.5em;
+  position: fixed;
+  left: 0;
+  margin: 1em;
+  color: #666666;
+  display: flex;
+  gap: 0.5em;
+  justify-content: space-around;
+  align-items: center;
+}
+.usersCount_container img {
+  width: 50%;
+  object-fit: cover;
+}
+.usersCount_container text {
+  font-weight: 500;
+}

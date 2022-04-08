@@ -10,6 +10,7 @@ function Section1() {
         <h1 className="header1">Welcome to the</h1>
         <h1 className="header2">Metaverse Experience</h1>
         <button
+          style={{ marginTop: "1em" }}
           className="BTN"
           onClick={() => {
             navigate("/login");

@@ -21,6 +21,7 @@
   color: grey;
   font-weight: 500;
   font-size: 1em;
-  text-align: center;
+  text-align: start;
   letter-spacing: 0.5em;
+  padding-left: 1em !important;
 }

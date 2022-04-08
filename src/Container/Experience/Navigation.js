@@ -101,11 +101,11 @@ function moveToTarget(objectToMove, pointToMoveTo) {
   if (moveVector.length() > 0.1) {
     moveVector = moveVector.normalize();
     moveVector = moveVector.scale(0.08);
-    importedanimationGroups[4].play(false);
+    importedanimationGroups[5].play(false);
     objectToMove.moveWithCollisions(moveVector);
   } else {
     targetLocation = null;
-    importedanimationGroups[4].stop();
+    importedanimationGroups[5].stop();
   }
 }
 

@@ -5,7 +5,7 @@ import "babylonjs-loaders";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 import { SceneLoader } from "babylonjs";
-import BaseModel from "../assets/animatedModel1.glb";
+import BaseModel from "../../assets/All in one_05.glb";
 
 type Props = {};
 
@@ -75,13 +75,13 @@ class AvatarCustomiser extends Component<Props, {}> {
       "",
       this.scene,
       (mesh, particleSystems, skeleton, animationGroups) => {
-        // this.scene.debugLayer.show();
         mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
         mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
         this.animationGroups = animationGroups;
         mesh[0].animations.push(...this.animationGroups);
-        mesh[0].animations[3].play(true);
+        console.log(this.animationGroups);
+        mesh[0].animations[0].play(true);
         const shadow = BABYLON.MeshBuilder.CreateDisc(
           "shadow",
           { radius: 7 },

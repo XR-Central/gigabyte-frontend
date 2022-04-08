@@ -52,6 +52,11 @@
   background-color: white;
   color: #eb5a02;
 }
+.login_data_container .custom-btn:disabled {
+  background-color: #eb8240;
+  cursor: default;
+  color: white;
+}
 
 @media only screen and (max-width: 1200px) {
   .login_Box {
