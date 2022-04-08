@@ -101,31 +101,6 @@ export const setVideo = (videoPlane, url, scene) => {
   videoPlane.material.unlit = true;
 };
 
-export const switchZone = (zoneName) => {
-  for (let index = 0; index < assetContainersHolder.length; index++) {
-    const element = assetContainersHolder[index];
-    if (element.name === zoneName) {
-      assetContainersHolder.forEach((container) => {
-        container.assetContainer.removeAllFromScene();
-      });
-      element.assetContainer.addAllToScene();
-
-      //   element.assetContainer.scene.cameras[0].position = element.cameraPosition;
-      //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
-      element.assetContainer.scene.cameras[0].alpha = 1.57;
-      element.assetContainer.scene.cameras[0].beta = 1.33;
-      element.assetContainer.scene.getMeshByName(
-        store.getState().UserReducer.userData.UUID
-      ).position = element.localPlayerPosition;
-      element.assetContainer.scene.getMeshByName(
-        store.getState().UserReducer.userData.UUID
-      ).rotation = element.localPlayerRotation;
-
-      return;
-    }
-  }
-};
-
 export const spawnJerseyButtons = async (scene) => {
   var hl = new BABYLON.HighlightLayer("hl1", scene);
   await fetch("/jerseyButtons.json").then((response) => {
@@ -172,4 +147,29 @@ export const spawnJerseyButtons = async (scene) => {
       });
     });
   });
+};
+
+const switchZone = (zoneName) => {
+  for (let index = 0; index < assetContainersHolder.length; index++) {
+    const element = assetContainersHolder[index];
+    if (element.name === zoneName) {
+      assetContainersHolder.forEach((container) => {
+        container.assetContainer.removeAllFromScene();
+      });
+      element.assetContainer.addAllToScene();
+
+      //   element.assetContainer.scene.cameras[0].position = element.cameraPosition;
+      //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
+      element.assetContainer.scene.cameras[0].alpha = 1.57;
+      element.assetContainer.scene.cameras[0].beta = 1.33;
+      element.assetContainer.scene.getMeshByName(
+        store.getState().UserReducer.userData.UUID
+      ).position = element.localPlayerPosition;
+      element.assetContainer.scene.getMeshByName(
+        store.getState().UserReducer.userData.UUID
+      ).rotation = element.localPlayerRotation;
+
+      return;
+    }
+  }
 };
