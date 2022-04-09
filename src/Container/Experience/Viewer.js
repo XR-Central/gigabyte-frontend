@@ -201,6 +201,53 @@ class Viewer extends Component<Props, {}> {
         (x) => x.name === "Portrait Button_primitive0"
       );
       setupStadiumButton(stadiumButtonMesh, this.scene);
+
+      let productMeshes = [];
+
+      const productMesh1 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "48 U Monitor"
+      );
+
+      const productMesh2 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Aero 16"
+      );
+
+      const productMesh3 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Aorus 15"
+      );
+
+      const productMesh4 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "FV43"
+      );
+
+      productMeshes.push(
+        productMesh1,
+        productMesh2,
+        productMesh3,
+        productMesh4
+      );
+
+      this.spawnInfoButton(
+        productMesh1,
+        { x: 2, y: 2, z: 2 },
+        { x: 0.6, y: 0.4, z: 0.1 }
+      );
+      this.spawnInfoButton(
+        productMesh2,
+        { x: 1, y: 1, z: 1 },
+        { x: 0.25, y: 0.2, z: 0 }
+      );
+      this.spawnInfoButton(
+        productMesh3,
+        { x: 1, y: 1, z: 1 },
+        { x: 0.25, y: 0.3, z: 0 }
+      );
+      this.spawnInfoButton(
+        productMesh4,
+        { x: 1.5, y: 1.5, z: 1.5 },
+        { x: 0.5, y: 0.4, z: 0.1 }
+      );
+
       //video
       let videoPlane = loungeAssetContainer.meshes.find(
         (x) => x.name === "Landscape_02"
@@ -314,6 +361,28 @@ class Viewer extends Component<Props, {}> {
     } else {
       this.scene.activeCamera = this.camera;
     }
+  };
+
+  spawnInfoButton = (mesh, scale, offset) => {
+    const infoBTN = BABYLON.MeshBuilder.CreateDisc(
+      "info",
+      { radius: 0.1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
+      this.scene
+    );
+
+    infoBTN.actionManager = new BABYLON.ActionManager(this.scene);
+    infoBTN.actionManager.registerAction(
+      new BABYLON.ExecuteCodeAction(
+        BABYLON.ActionManager.OnPickTrigger,
+        function (evt) {
+          console.log(evt.meshUnderPointer);
+        }
+      )
+    );
+
+    infoBTN.parent = mesh;
+    infoBTN.scaling = new BABYLON.Vector3(scale.x, scale.y, scale.z);
+    infoBTN.position = new BABYLON.Vector3(offset.x, offset.y, offset.z);
   };
 
   render() {
