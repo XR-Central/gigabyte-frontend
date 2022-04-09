@@ -35,6 +35,9 @@ export const videoReducer = (state = initialState, action) => {
       };
       return temp;
     }
+    case "RESET_VIDEO_REDUCER": {
+      return { ...initialState };
+    }
     default: {
       return state;
     }

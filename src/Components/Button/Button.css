@@ -11,6 +11,10 @@
   cursor: pointer;
 }
 
+.BTN:disabled {
+  cursor: default;
+}
+
 @media only screen and (max-width: 1200px) {
   .BTN {
     padding: 0.8em;

@@ -75,6 +75,11 @@ export const messageReducer = (state = MessageInitialState, action) => {
 
       return temp;
     }
+    case "RESET_CHAT": {
+      return {
+        ...MessageInitialState,
+      };
+    }
     default: {
       return state;
     }

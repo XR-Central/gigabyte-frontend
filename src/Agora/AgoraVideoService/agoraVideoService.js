@@ -4,6 +4,7 @@ import {
   REMOTE_USER,
   UPDATE_LOCAL_AGORA_DATA,
   REMOTE_USER_LEFT,
+  RESET_VIDEO_REDUCER,
 } from "../../redux/actions/agoraVideoAction";
 import { store } from "../../redux/redux";
 
@@ -24,11 +25,11 @@ const handleErr = (err) => {
 
 let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 
-export const joinCall = async () => {
+export const joinCall = async (channel) => {
   container = document.getElementById("container");
   const userData = store.getState().UserReducer.userData;
   uid = userData.UUID + "_" + userData.FirstName;
-  CHANNEL = store.getState().UserReducer.userData.Room_Id;
+  CHANNEL = channel;
   // uid = (Math.random(0, 1) * 1000).toString();
   // CHANNEL = "Hell";
   await getVideoToken(uid, CHANNEL).then((data) => {
@@ -74,7 +75,7 @@ const initialiseAudio = async () => {
       })
     );
     client.publish(localTracks.audioTrack).then(async () => {
-      // await toggleAudio();
+      await toggleAudio();
     });
   } catch {
     store.dispatch(
@@ -99,7 +100,7 @@ const initialiseVideo = async () => {
       })
     );
     client.publish(localTracks.videoTrack).then(async () => {
-      // toggleVideo();
+      toggleVideo();
     });
   } catch (e) {
     console.log(e);
@@ -193,6 +194,15 @@ const toggleVideo = async () => {
 };
 
 const leaveCall = async () => {
+  store.dispatch(RESET_VIDEO_REDUCER());
+  if (localTracks.videoTrack && localTracks.videoTrack.enabled) {
+    await localTracks.videoTrack.setEnabled(false);
+  }
+  if (localTracks.audioTrack && localTracks.audioTrack.enabled) {
+    await localTracks.audioTrack.setEnabled(false);
+  }
+  await client.unpublish(localTracks.videoTrack);
+  await client.unpublish(localTracks.audioTrack);
   await client.leave();
 };
 

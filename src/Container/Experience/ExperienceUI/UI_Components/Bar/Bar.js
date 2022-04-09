@@ -44,6 +44,36 @@ const Zones = () => {
     </List>
   );
 };
+const reactions = [
+  {
+    name: "Victory",
+    anim: "victory ",
+  },
+  {
+    name: "Dance",
+    anim: "twerk",
+  },
+  {
+    name: "Hiphop",
+    anim: "hip hop",
+  },
+  {
+    name: "Jumping jacks",
+    anim: "jumping jacks",
+  },
+  {
+    name: "Reaction",
+    anim: "reaction",
+  },
+  {
+    name: "Clap",
+    anim: "clapping",
+  },
+  {
+    name: "Taunt",
+    anim: "taunt ",
+  },
+];
 
 function Bar({
   audioMuted,
@@ -59,8 +89,59 @@ function Bar({
   setopenModal,
   setmodalWidth,
   modalOpen,
+  startAnim,
+  switchZone,
+  setdisplayMessages,
 }) {
   const [shareOpen, setshareOpen] = useState(false);
+
+  const Emoji = () => {
+    return (
+      <List style={{ padding: 0 }}>
+        {reactions.map((e) => (
+          <ListItem
+            button
+            onClick={() => {
+              startAnim(e.anim);
+            }}
+          >
+            {e.name}
+          </ListItem>
+        ))}
+      </List>
+    );
+  };
+
+  const Zones = () => {
+    return (
+      <List style={{ padding: 0 }}>
+        <ListItem
+          button
+          onClick={(e) => {
+            switchZone(e.target.innerText, setdisplayMessages);
+          }}
+        >
+          Fan Zone
+        </ListItem>
+        <ListItem
+          button
+          onClick={(e) => {
+            switchZone(e.target.innerText, setdisplayMessages);
+          }}
+        >
+          Experience Lounge
+        </ListItem>
+        <ListItem
+          button
+          onClick={(e) => {
+            switchZone(e.target.innerText, setdisplayMessages);
+          }}
+        >
+          Stadium
+        </ListItem>
+      </List>
+    );
+  };
   return (
     <div>
       <div className="left_container">

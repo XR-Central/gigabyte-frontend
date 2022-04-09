@@ -14,3 +14,7 @@ export const CHAT_USER_LEFT = (userData) => ({
   type: "CHAT_USER_LEFT",
   data: userData,
 });
+export const RESET_CHAT = (userData) => ({
+  type: "RESET_CHAT",
+  data: userData,
+});

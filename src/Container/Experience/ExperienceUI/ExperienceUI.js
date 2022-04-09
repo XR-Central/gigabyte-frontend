@@ -29,6 +29,7 @@ function ExperienceUI() {
   const [target, settarget] = useState(null);
   const [openModal, setopenModal] = useState(true);
   const [modalWidth, setmodalWidth] = useState("md");
+  const [displayMessages, setdisplayMessages] = useState([]);
 
   const onClose = () => {
     setopenModal(false);
@@ -37,8 +38,16 @@ function ExperienceUI() {
     <Tutorial onClose={onClose} />
   );
   useEffect(() => {
-    setaudioMuted(VideoReducer.audioMuted);
-    setvideoMuted(VideoReducer.videoMuted);
+    if (VideoReducer.audioMuted != undefined) {
+      setaudioMuted(VideoReducer.audioMuted);
+    } else {
+      setaudioMuted(true);
+    }
+    if (VideoReducer.videoMuted != undefined) {
+      setvideoMuted(VideoReducer.videoMuted);
+    } else {
+      setvideoMuted(true);
+    }
   }, [VideoReducer]);
 
   const handleClick = (event) => {
@@ -72,158 +81,6 @@ function ExperienceUI() {
   };
 
   return (
-    // <div style={{ position: "fixed" }}>
-    //   <div
-    //     id="video"
-    //     style={{
-    //       position: "fixed",
-    //       top: 0,
-    //       margin: "1rem",
-    //       width: "300px",
-    //       height: "300px",
-    //     }}
-    //   ></div>
-    //   <div
-    //     style={{
-    //       backgroundColor: "white",
-    //       transform: openChat ? "translate(0px)" : "translate(500px)",
-    //       width: "500px",
-    //       height: "100vh",
-    //       position: "fixed",
-    //       right: 0,
-    //       display: "flex",
-    //       flexDirection: "column",
-    //       justifyContent: "space-between",
-    //       transition: "0.2s",
-    //     }}
-    //   >
-    //     <div
-    //       style={{
-    //         maxHeight: "700px",
-    //         overflowY: "auto",
-    //         display: "flex",
-    //         flexDirection: "column",
-    //         width: "inherit",
-    //         height: "100%",
-    //       }}
-    //     >
-    //       {displayMessages.length > 0 &&
-    //         displayMessages.map(
-    //           (e) =>
-    //             e.message != "" && (
-    //               <div
-    //                 key={e.message}
-    //                 style={{
-    //                   padding: "1rem",
-    //                   display: "flex",
-    //                   flexDirection: "column",
-    //                 }}
-    //               >
-    //                 <div
-    //                   style={{
-    //                     alignSelf: e?.isLocal ? "flex-start" : "flex-end",
-    //                     color: "black",
-    //                   }}
-    //                 >
-    //                   {e?.isLocal ? "me" : e?.id}
-    //                   <button
-    //                     disabled={role != "admin" && !e.isLocal}
-    //                     onClick={() => {
-    //                       if (!e.isLocal) {
-    //                         sendActionMessage({
-    //                           type: "MUTE_USER",
-    //                           id: e.id,
-    //                           audioMuted: false,
-    //                         });
-    //                       } else {
-    //                         toggleAudio();
-    //                       }
-    //                     }}
-    //                   >
-    //                     Mute Audio
-    //                   </button>
-    //                   <button
-    //                     disabled={role != "admin" && !e.isLocal}
-    //                     onClick={() => {
-    //                       if (!e.isLocal) {
-    //                         sendActionMessage({
-    //                           type: "CAMERA_OFF_USER",
-    //                           id: e.id,
-    //                           videoMuted: false,
-    //                         });
-    //                       } else {
-    //                         toggleVideo();
-    //                       }
-    //                     }}
-    //                   >
-    //                     Mute Video
-    //                   </button>
-    //                   {!e.isLocal && (
-    //                     <button
-    //                       disabled={role != "admin"}
-    //                       onClick={() => {
-    //                         sendActionMessage({
-    //                           type: "KICK_USER",
-    //                           id: e.id,
-    //                         });
-    //                       }}
-    //                     >
-    //                       Kick
-    //                     </button>
-    //                   )}
-    //                 </div>
-    //                 <div
-    //                   style={{
-    //                     alignSelf: e?.isLocal ? "flex-start" : "flex-end",
-    //                     color: "black",
-    //                   }}
-    //                 >
-    //                   {e?.message}
-    //                 </div>
-    //               </div>
-    //             )
-    //         )}
-    //     </div>
-    //     <input
-    //       value={message}
-    //       onChange={(e) => {
-    //         setmessage(e.target.value);
-    //       }}
-    //     />
-    //     <button
-    //       onClick={() => {
-    //         sendMessage(message);
-    //         setmessage("");
-    //       }}
-    //     >
-    //       SEND
-    //     </button>
-    //   </div>
-
-    //   <div style={{ position: "fixed", bottom: 0, margin: "1rem" }}>
-    //     <button
-    //       onClick={() => {
-    //         toggleAudio();
-    //       }}
-    //     >
-    //       audio
-    //     </button>
-    //     <button
-    //       onClick={() => {
-    //         toggleVideo();
-    //       }}
-    //     >
-    //       VIDEO
-    //     </button>
-    //     <button
-    //       onClick={() => {
-    //         setopenChat(!openChat);
-    //       }}
-    //     >
-    //       CHAT
-    //     </button>
-    //   </div>
-    // </div>
     <div className="exp_Container">
       <div
         id="video"
@@ -292,7 +149,12 @@ function ExperienceUI() {
         handleClose={handleClose}
       />
 
-      <Drawer openChat={openChat} setopenchat={setopenChat} />
+      <Drawer
+        openChat={openChat}
+        setopenchat={setopenChat}
+        displayMessages={displayMessages}
+        setdisplayMessages={setdisplayMessages}
+      />
       <Bar
         setopenModal={setopenModal}
         setopenChat={setopenChat}

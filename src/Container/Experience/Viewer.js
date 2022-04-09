@@ -31,8 +31,15 @@ import {
 import fanZoneVideo from "../assets/Lsg Fan Zone Video.webm";
 import aorusVideo from "../assets/Aorus Zingle.mp4";
 import gigabyteVideo from "../assets/Gigabyte  Zingle.mp4";
+import { UPDATE_ZONE } from "../../redux/actions/userDataAction";
+import { joinChat, LeaveChat } from "../../Agora/AgoraChatService/agoraChat";
+import {
+  joinCall,
+  leaveCall,
+} from "../../Agora/AgoraVideoService/agoraVideoService";
 
 export let assetContainersHolder = [];
+const localPlayerMaxHeight = 7.2;
 
 type Props = {
   setisLoading: any,
@@ -47,6 +54,7 @@ class Viewer extends Component<Props, {}> {
     this.scene = "";
     this.camera = "";
     this.light = "";
+    this.zoneCallJoined = false;
 
     this.state = {};
   }
@@ -217,6 +225,79 @@ class Viewer extends Component<Props, {}> {
       setVideo(videoPlane, fanZoneVideo, this.scene);
       //videos
     });
+  };
+
+  startAnimation = (animName) => {
+    for (let index = 0; index < localPlayer.animations.length; index++) {
+      const element = localPlayer.animations[index];
+      if (element.name === animName) {
+        element.play(false);
+        element.onAnimationGroupEndObservable.add(() => {
+          localPlayer.animations[0].play(true);
+        });
+      } else {
+        element.stop();
+      }
+    }
+  };
+
+  switchZone = async (zoneName, setdisplayMessages) => {
+    store.dispatch(UPDATE_ZONE(zoneName));
+    if (zoneName == "Fan Zone") {
+      LeaveChat();
+      setdisplayMessages([]);
+      await joinChat("FanZone");
+      await joinCall("FanZone");
+      this.zoneCallJoined = true;
+    } else if (this.zoneCallJoined) {
+      const roomid = store.getState().UserReducer.userData.Room_Id;
+      await leaveCall();
+      await LeaveChat();
+      setdisplayMessages([]);
+      await joinChat(roomid);
+      this.zoneCallJoined = false;
+    }
+    for (let index = 0; index < assetContainersHolder.length; index++) {
+      const element = assetContainersHolder[index];
+      if (element.name === zoneName) {
+        assetContainersHolder.forEach((container) => {
+          container.assetContainer.removeAllFromScene();
+          container.assetContainer.transformNodes.forEach((node) => {
+            if (node.name === "btnHolder") {
+              node.setEnabled(false);
+            }
+          });
+        });
+
+        element.assetContainer.addAllToScene();
+        element.assetContainer.transformNodes.forEach((node) => {
+          if (node.name === "btnHolder") {
+            node.setEnabled(true);
+          }
+        });
+        localPlayerMaxHeight = element.localPlayerMaxHeight;
+        element.assetContainer.scene.cameras[0].alpha = 1.57;
+        element.assetContainer.scene.cameras[0].beta = 1.33;
+        element.assetContainer.scene.getMeshByName(
+          store.getState().UserReducer.userData.UUID
+        ).position = element.localPlayerPosition;
+        element.assetContainer.scene.getMeshByName(
+          store.getState().UserReducer.userData.UUID
+        ).rotation = element.localPlayerRotation;
+
+        return;
+      }
+    }
+  };
+
+  switchCam = () => {
+    if (this.props.perspectiveChange === true) {
+      this.scene.activeCamera = this.freeCamera;
+      this.freeCamera.position = new BABYLON.Vector3(0, 1, 0);
+      this.freeCamera.rotation = new BABYLON.Vector3(0, Math.PI, 0);
+    } else {
+      this.scene.activeCamera = this.camera;
+    }
   };
 
   render() {
