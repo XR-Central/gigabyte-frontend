@@ -22,7 +22,7 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       localPlayer = loadedMesh.meshes[0];
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
-      // localPlayer.animations[0].play(true);
+      localPlayer.animations[0].play(true);
       setCharacter(localPlayer, avatarConfig);
 
       //joinRoom
@@ -47,7 +47,7 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       camera.radius = 7.135;
       camera.beta = 1.23;
 
-      scene.getAnimationGroupByName("idle").play(true);
+      // scene.getAnimationGroupByName("idle").play(true);
     }
   );
 };
