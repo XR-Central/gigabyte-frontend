@@ -5,6 +5,7 @@ import jerseyTexture from "../assets/jerseyTexture.png";
 
 import { assetContainersHolder } from "./Viewer";
 import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
+import { switchJersey } from "./Network";
 
 export const setUpButtons = (expZoneButton, scene) => {
   // const expZoneButton = new BABYLON.MeshBuilder.CreatePlane(
@@ -105,7 +106,7 @@ export const spawnJerseyButtons = async (scene) => {
   var hl = new BABYLON.HighlightLayer("hl1", scene);
   await fetch("/jerseyButtons.json").then((response) => {
     response.json().then((data) => {
-      Object.keys(data).forEach((btn) => {
+      Object.keys(data).forEach((btn, jerseyIndex) => {
         const jerseyBTN = BABYLON.MeshBuilder.CreateDisc(btn, {
           radius: 1,
           sideOrientation: BABYLON.Mesh.DOUBLESIDE,
@@ -142,6 +143,7 @@ export const spawnJerseyButtons = async (scene) => {
                 data[e.meshUnderPointer.name].url,
                 scene
               );
+              switchJersey(data[e.meshUnderPointer.name].url);
             }
           )
         );

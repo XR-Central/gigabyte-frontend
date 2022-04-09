@@ -2,7 +2,12 @@ import * as BABYLON from "babylonjs";
 import { io } from "socket.io-client";
 import "babylonjs-loaders";
 import { store } from "../../redux/redux";
-import { addNamePlate, localPlayer, setCharacter } from "./Player";
+import {
+  addNamePlate,
+  applyJerseyToLocalPlayer,
+  localPlayer,
+  setCharacter,
+} from "./Player";
 import Avatar from "../../assets/All in one_05.glb";
 import { session_Ended } from "../../API/API";
 import { landingUrl } from "../../constants/constants";
@@ -27,7 +32,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
       //animations
       remotePlayer.animations.push(...loadedMesh.animationGroups);
       remotePlayer.animations[0].play(true);
-      remotePlayer.scaling = new BABYLON.Vector3(0.1, 0.1, -0.1);
+      remotePlayer.scaling = new BABYLON.Vector3(0.17, 0.17, -0.17);
 
       //nameplate
       addNamePlate(name, remotePlayer, scene, false);
@@ -120,6 +125,31 @@ export const joinRoom = (scene, avatarConfig) => {
     }
   );
 
+  socket.on("jerseySwitched", ({ userId, jerseyUrl }) => {
+    const mesh = scene.getMeshByName(userId);
+    if (mesh) {
+      applyJerseyToLocalPlayer(mesh, jerseyUrl, scene);
+    }
+  });
+
+  socket.on("emoteUsed", ({ userId, animName }) => {
+    console.log("remote user playing anim", animName);
+    const mesh = scene.getMeshByName(userId);
+    if (mesh) {
+      for (let index = 0; index < mesh.animations.length; index++) {
+        const element = mesh.animations[index];
+        if (element.name === animName) {
+          element.play(false);
+          element.onAnimationGroupEndObservable.add(() => {
+            mesh.animations[0].play(true);
+          });
+        } else {
+          element.stop();
+        }
+      }
+    }
+  });
+
   socket.on("newuserjoined", ({ userId, name, avatarConfig }) => {
     spawnRemotePlayer(userId, name, scene, avatarConfig).then(
       (remotePlayer) => {
@@ -163,6 +193,23 @@ export const joinRoom = (scene, avatarConfig) => {
     retries--;
   });
 };
+
+export const switchJersey = (jerseyUrl) => {
+  socket.emit("jerseyChange", {
+    userId: store.getState().UserReducer.userData.UUID,
+    room: store.getState().UserReducer.userData.Room_Id,
+    jerseyUrl: jerseyUrl,
+  });
+};
+
+export const onAnimPlayed = (animName) => {
+  socket.emit("emote", {
+    userId: store.getState().UserReducer.userData.UUID,
+    room: store.getState().UserReducer.userData.Room_Id,
+    animName: animName,
+  });
+};
+
 export const localUserLeave = () => {
   socket.emit("leaveroom");
 };

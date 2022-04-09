@@ -5,6 +5,7 @@ import { stopNavigation } from "./Navigation";
 
 import { joinRoom } from "./Network";
 import * as GUI from "babylonjs-gui";
+import { localPlayerMaxHeight } from "./Viewer";
 
 var inputMap = {};
 
@@ -12,18 +13,16 @@ export let importedanimationGroups = [];
 
 export let localPlayer;
 
-export const spawnLocalPlayer = (name, camera, scene) => {
+export const spawnLocalPlayer = (userid, camera, scene) => {
   BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
     (loadedMesh) => {
       //set config
       const avatarConfig = store.getState().AvatarReducer;
 
-      let secondSkeleton = loadedMesh.skeletons[0];
-
       localPlayer = loadedMesh.meshes[0];
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
-      localPlayer.animations[0].play(true);
+      // localPlayer.animations[0].play(true);
       setCharacter(localPlayer, avatarConfig);
 
       //joinRoom
@@ -33,10 +32,9 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       localPlayer.name = "me";
 
       let freeCam = scene.getCameraByID("FPPCam");
-      console.log(freeCam);
       addNamePlate("Me", localPlayer, scene, true);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
-      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule(name, {}, scene);
+      const colliderMesh = BABYLON.MeshBuilder.CreateCapsule(userid, {}, scene);
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
       colliderMesh.position = new BABYLON.Vector3(-5, 10, 250);
@@ -49,20 +47,7 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       camera.radius = 7.135;
       camera.beta = 1.23;
 
-      let i = -1;
-
       scene.getAnimationGroupByName("idle").play(true);
-
-      //onkeyPressChangeAnium
-      document.addEventListener("keypress", (e) => {
-        if (e.key === "i") {
-          i++;
-          if (i >= 6) {
-            i = 0;
-          }
-          // switchAnimation(secondSkeleton, i);
-        }
-      });
     }
   );
 };
@@ -161,16 +146,6 @@ export const addNamePlate = (name, parent, scene, isLocalUser) => {
   namePlate.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
 };
 
-const startRunning = (player, runningAnim, idleAnim) => {
-  runningAnim.play(false);
-  idleAnim.stop();
-};
-
-const stopRunning = (player, runningAnim, idleAnim) => {
-  idleAnim.play(false);
-  runningAnim.stop();
-};
-
 export const keyboardEvents = (scene) => {
   scene.actionManager = new BABYLON.ActionManager(scene);
   scene.actionManager.registerAction(
@@ -242,6 +217,9 @@ export const inputController = (camera, scene) => {
     -cameraForwardRayPosition.z
   );
   if (inputMap["w"] || inputMap["W"]) {
+    // if (localPlayer.parent.position.y != localPlayerMaxHeight) {
+    //   localPlayer.parent.position.y = localPlayerMaxHeight;
+    // }
     stopNavigation();
     localPlayer.parent.lookAt(
       localPlayer.parent.position.add(cameraForwardRayPositionWithoutY),
@@ -251,9 +229,9 @@ export const inputController = (camera, scene) => {
     );
     localPlayer.parent.moveWithCollisions(
       new BABYLON.Vector3(
-        cameraForwardRayPosition.x * 0.1,
+        cameraForwardRayPosition.x * 0.2,
         0,
-        cameraForwardRayPosition.z * 0.1
+        cameraForwardRayPosition.z * 0.2
       )
     );
     const runningAnim = localPlayer.animations[5];
@@ -261,31 +239,12 @@ export const inputController = (camera, scene) => {
   }
   if (inputMap["s"] || inputMap["S"]) {
     localPlayer.parent.moveWithCollisions(
-      localPlayer.forward.scaleInPlace(-0.1)
+      localPlayer.forward.scaleInPlace(-0.15)
     );
     const runningBackwards = localPlayer.animations[6];
     runningBackwards.play(false);
   }
 };
-
-// function switchAnimation(skeleton, animIndex) {
-//   if (skeleton["animPlaying"]) {
-//     console.log("disposing old anim", skeleton["animPlaying"]);
-//     skeleton["animPlaying"].stop();
-//     skeleton["animPlaying"].dispose();
-//   }
-
-//   let cloneAnim = loadedAnimations[animIndex].clone("clonedAnim", (target) => {
-//     let idx = skeleton.getBoneIndexByName(target.name);
-//     return skeleton.bones[idx];
-//   });
-//   cloneAnim.play(false);
-//   skeleton["animPlaying"] = cloneAnim;
-
-//   cloneAnim.onAnimationGroupEndObservable.add(() => {
-//     cloneAnim.dispose();
-//   });
-// }
 
 export const applyJerseyToLocalPlayer = (player, jersey, scene) => {
   const meshes = player._children[0].getChildren();

@@ -36,6 +36,7 @@ import {
   joinCall,
   leaveCall,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
+import { onAnimPlayed } from "./Network";
 
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
@@ -75,7 +76,7 @@ class Viewer extends Component<Props, {}> {
     engine.runRenderLoop(() => {
       if (scene) {
         if (localPlayer) {
-          if (localPlayer.parent.position.y >= localPlayerMaxHeight) {
+          if (localPlayer.parent.position.y != localPlayerMaxHeight) {
             localPlayer.parent.position.y = localPlayerMaxHeight;
           }
         }
@@ -246,6 +247,7 @@ class Viewer extends Component<Props, {}> {
       const element = localPlayer.animations[index];
       if (element.name === animName) {
         element.play(false);
+        onAnimPlayed(animName);
         element.onAnimationGroupEndObservable.add(() => {
           localPlayer.animations[0].play(true);
         });
