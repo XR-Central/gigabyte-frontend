@@ -12,7 +12,7 @@ import Avatar from "../../assets/All in one_05.glb";
 import { session_Ended } from "../../API/API";
 import { landingUrl } from "../../constants/constants";
 
-const EndPoint = "http://localhost:5000";
+const EndPoint = "https://gigabyte.metaqube.ai";
 
 export const socket = io(EndPoint, {
   transports: ["websocket"],
