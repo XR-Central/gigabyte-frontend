@@ -39,16 +39,15 @@ export const spawnLocalPlayer = (name, camera, scene) => {
       const colliderMesh = BABYLON.MeshBuilder.CreateCapsule(name, {}, scene);
       colliderMesh.checkCollisions = true;
       colliderMesh.isVisible = false;
-      colliderMesh.position = new BABYLON.Vector3(-5, 7.2, 250);
+      colliderMesh.position = new BABYLON.Vector3(-5, 10, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
       localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
 
       camera.lockedTarget = colliderMesh;
       freeCam.parent = colliderMesh;
-      camera.radius = 10;
-      camera.alpha = 1.571;
-      camera.beta = 1.2;
+      camera.radius = 7.135;
+      camera.beta = 1.23;
 
       let i = -1;
 

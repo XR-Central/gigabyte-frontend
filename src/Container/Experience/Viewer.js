@@ -84,8 +84,8 @@ class Viewer extends Component<Props, {}> {
       "Camera",
       1.57,
       1.2,
-      10,
-      new BABYLON.Vector3(-5, 30, 250),
+      7.135,
+      new BABYLON.Vector3(-5, 15, 250),
       this.scene
     );
     this.camera.attachControl(this.canvas, true);
@@ -95,7 +95,7 @@ class Viewer extends Component<Props, {}> {
     this.camera.minZ = 0;
     this.camera.position = new BABYLON.Vector3(-5, 15, 250);
 
-    this.camera.upperRadiusLimit = 10;
+    this.camera.upperRadiusLimit = 8;
     this.camera.lowerRadiusLimit = 0;
 
     this.freeCamera = new BABYLON.FreeCamera(
@@ -135,7 +135,7 @@ class Viewer extends Component<Props, {}> {
         cameraPosition: new BABYLON.Vector3(-5, 15, 250),
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
         cameraAlpha: 1.57,
-        cameraBeta: 1.2,
+        cameraBeta: 1.09,
         localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
         localPlayerMaxHeight: 7.2,
@@ -185,7 +185,9 @@ class Viewer extends Component<Props, {}> {
         assetContainer: loungeAssetContainer,
 
         localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
-        localPlayerRotation: new BABYLON.Vector3(0, 0.12, 0),
+        localPlayerRotation: new BABYLON.Vector3(0, 0, 0),
+        cameraAlpha: 1.571,
+        cameraBeta: 1.281,
         localPlayerMaxHeight: 1.2,
       });
       const stadiumButtonMesh = loungeAssetContainer.meshes.find(
@@ -219,6 +221,8 @@ class Viewer extends Component<Props, {}> {
         assetContainer: fanzoneAssetContainer,
         localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
+        cameraAlpha: 1.63,
+        cameraBeta: 1.281,
         localPlayerMaxHeight: 1.3,
       });
 
@@ -265,8 +269,8 @@ class Viewer extends Component<Props, {}> {
           }
         });
         localPlayerMaxHeight = element.localPlayerMaxHeight;
-        element.assetContainer.scene.cameras[0].alpha = 1.57;
-        element.assetContainer.scene.cameras[0].beta = 1.33;
+        element.assetContainer.scene.cameras[0].alpha = element.cameraAlpha;
+        element.assetContainer.scene.cameras[0].beta = element.cameraBeta;
         element.assetContainer.scene.getMeshByName(
           store.getState().UserReducer.userData.UUID
         ).position = element.localPlayerPosition;
