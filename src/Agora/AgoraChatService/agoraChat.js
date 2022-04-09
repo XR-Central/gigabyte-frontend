@@ -6,6 +6,7 @@ import {
   CHAT_USER_LEFT,
   MESSAGE_RECIEVED,
   MESSAGE_SENT,
+  RESET_CHAT,
 } from "../../redux/actions/agoraChatAction";
 import {
   REMOTE_USER,
@@ -29,10 +30,10 @@ let options = {
 
 let client = null;
 
-export const joinChat = async () => {
+export const joinChat = async (ChannelName) => {
   const userData = store.getState().UserReducer.userData;
   options.uid = userData.UUID + "_" + userData.FirstName;
-  options.ChannelName = store.getState().UserReducer.userData.Room_Id;
+  options.ChannelName = ChannelName;
   // options.uid = (Math.random(0, 1) * 1000).toString();
   // options.ChannelName = "Hell";
   await getchatToken(options.uid).then((result) => {
@@ -95,7 +96,7 @@ const registerListeners = () => {
       case "KICK_USER": {
         if (messageData.id === options.uid) {
           leaveCall().then(async () => {
-            Leave().then(() => {
+            LeaveChat().then(() => {
               alert("You have been Kicked");
               window.location.href = landingUrl;
             });
@@ -127,7 +128,9 @@ export const sendActionMessage = async (msg) => {
   options.Channel.sendMessage({ text: JSON.stringify(msg) });
 };
 
-export const Leave = async () => {
+export const LeaveChat = async () => {
+  store.dispatch(RESET_CHAT());
+  await options.Channel.leave();
   await client.logout();
 };
 

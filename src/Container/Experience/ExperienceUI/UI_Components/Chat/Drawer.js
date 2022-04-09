@@ -7,13 +7,17 @@ import { useSelector } from "react-redux";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { IconButton } from "@mui/material";
 
-function Drawer({ openChat, setopenchat }) {
+function Drawer({
+  openChat,
+  setopenchat,
+  displayMessages,
+  setdisplayMessages,
+}) {
   const [message, setmessage] = useState("");
   const [selectedTab, setselectedTab] = useState(0);
   const messages = useSelector(
     (state) => state.MessageReducer.Messages.message
   );
-  const [displayMessages, setdisplayMessages] = useState([]);
 
   useEffect(() => {
     const temp = [...displayMessages];

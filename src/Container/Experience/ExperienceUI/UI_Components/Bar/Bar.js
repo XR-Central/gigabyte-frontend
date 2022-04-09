@@ -70,8 +70,10 @@ function Bar({
   modalOpen,
   startAnim,
   switchZone,
+  setdisplayMessages,
 }) {
   const [shareOpen, setshareOpen] = useState(false);
+
   const Emoji = () => {
     return (
       <List style={{ padding: 0 }}>
@@ -95,7 +97,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone(e.target.innerText);
+            switchZone(e.target.innerText, setdisplayMessages);
           }}
         >
           Fan Zone
@@ -103,7 +105,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone(e.target.innerText);
+            switchZone(e.target.innerText, setdisplayMessages);
           }}
         >
           Experience Lounge
@@ -111,7 +113,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone(e.target.innerText);
+            switchZone(e.target.innerText, setdisplayMessages);
           }}
         >
           Stadium

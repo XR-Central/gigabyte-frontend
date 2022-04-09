@@ -30,9 +30,14 @@ import {
 import fanZoneVideo from "../assets/Lsg Fan Zone Video.webm";
 import aorusVideo from "../assets/Aorus Zingle.mp4";
 import gigabyteVideo from "../assets/Gigabyte  Zingle.mp4";
+import { UPDATE_ZONE } from "../../redux/actions/userDataAction";
+import { joinChat, LeaveChat } from "../../Agora/AgoraChatService/agoraChat";
+import {
+  joinCall,
+  leaveCall,
+} from "../../Agora/AgoraVideoService/agoraVideoService";
 
 export let assetContainersHolder = [];
-
 var localPlayerMaxHeight = 7.2;
 
 type Props = {
@@ -51,6 +56,7 @@ class Viewer extends Component<Props, {}> {
     this.camera = "";
     this.freeCamera = "";
     this.light = "";
+    this.zoneCallJoined = false;
 
     this.state = {};
   }
@@ -249,7 +255,22 @@ class Viewer extends Component<Props, {}> {
     }
   };
 
-  switchZone = (zoneName) => {
+  switchZone = async (zoneName, setdisplayMessages) => {
+    store.dispatch(UPDATE_ZONE(zoneName));
+    if (zoneName == "Fan Zone") {
+      LeaveChat();
+      setdisplayMessages([]);
+      await joinChat("FanZone");
+      await joinCall("FanZone");
+      this.zoneCallJoined = true;
+    } else if (this.zoneCallJoined) {
+      const roomid = store.getState().UserReducer.userData.Room_Id;
+      await leaveCall();
+      await LeaveChat();
+      setdisplayMessages([]);
+      await joinChat(roomid);
+      this.zoneCallJoined = false;
+    }
     for (let index = 0; index < assetContainersHolder.length; index++) {
       const element = assetContainersHolder[index];
       if (element.name === zoneName) {

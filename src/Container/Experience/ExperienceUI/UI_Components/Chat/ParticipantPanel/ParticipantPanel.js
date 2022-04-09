@@ -19,6 +19,7 @@ function ParticipantPanel() {
   const messageReducer = useSelector(
     (state) => state.MessageReducer.Messages.Users
   );
+  const Zone = useSelector((state) => state.UserReducer.zoneData);
   const RemotevideoReducer = useSelector(
     (state) => state.VideoReducer.remoteUsers
   );
@@ -45,7 +46,7 @@ function ParticipantPanel() {
             </div>
             <div className="controls_container">
               <IconButton
-                disabled={role != "admin"}
+                disabled={role != "admin" || Zone != "Fan Zone"}
                 onClick={() => {
                   if (e != userName) {
                     sendActionMessage({
@@ -58,20 +59,24 @@ function ParticipantPanel() {
                   }
                 }}
               >
-                {e != userName ? (
-                  RemotevideoReducer[e]?.videoMuted ? (
+                {Zone == "Fan Zone" ? (
+                  e != userName ? (
+                    RemotevideoReducer[e]?.videoMuted ? (
+                      <VideocamOffOutlined style={{ color: "red" }} />
+                    ) : (
+                      <VideocamOutlined style={{ color: "grey" }} />
+                    )
+                  ) : localagoraData.videoMuted ? (
                     <VideocamOffOutlined style={{ color: "red" }} />
                   ) : (
                     <VideocamOutlined style={{ color: "grey" }} />
                   )
-                ) : localagoraData.videoMuted ? (
-                  <VideocamOffOutlined style={{ color: "red" }} />
                 ) : (
-                  <VideocamOutlined style={{ color: "grey" }} />
+                  <VideocamOffOutlined style={{ color: "red" }} />
                 )}
               </IconButton>
               <IconButton
-                disabled={role != "admin"}
+                disabled={role != "admin" || Zone != "Fan Zone"}
                 onClick={() => {
                   if (e != userName) {
                     sendActionMessage({
@@ -84,16 +89,20 @@ function ParticipantPanel() {
                   }
                 }}
               >
-                {e != userName ? (
-                  RemotevideoReducer[e]?.audioMuted ? (
+                {Zone == "Fan Zone" ? (
+                  e != userName ? (
+                    RemotevideoReducer[e]?.audioMuted ? (
+                      <MicOffOutlined style={{ color: "red" }} />
+                    ) : (
+                      <MicOutlined style={{ color: "grey" }} />
+                    )
+                  ) : localagoraData.audioMuted ? (
                     <MicOffOutlined style={{ color: "red" }} />
                   ) : (
                     <MicOutlined style={{ color: "grey" }} />
                   )
-                ) : localagoraData.audioMuted ? (
-                  <MicOffOutlined style={{ color: "red" }} />
                 ) : (
-                  <MicOutlined style={{ color: "grey" }} />
+                  <MicOffOutlined style={{ color: "red" }} />
                 )}
               </IconButton>
               {e != userName && role == "admin" && (
