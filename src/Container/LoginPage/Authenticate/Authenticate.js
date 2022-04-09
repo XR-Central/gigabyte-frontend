@@ -35,6 +35,7 @@ function Authenticate({
         inputStyle={{ color: "#CACAD1" }}
         className="otp_input"
         containerStyle={{ gap: "1em" }}
+        isInputNum={true}
       />
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
