@@ -74,7 +74,7 @@ const initialiseAudio = async () => {
       })
     );
     client.publish(localTracks.audioTrack).then(async () => {
-      await toggleAudio();
+      // await toggleAudio();
     });
   } catch {
     store.dispatch(
@@ -99,7 +99,7 @@ const initialiseVideo = async () => {
       })
     );
     client.publish(localTracks.videoTrack).then(async () => {
-      toggleVideo();
+      // toggleVideo();
     });
   } catch (e) {
     console.log(e);

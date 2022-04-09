@@ -61,7 +61,6 @@ function Drawer({ openChat, setopenchat }) {
               message={message}
               setmessage={setmessage}
               setchatopen={setopenchat}
-              setdisplayMessages={setdisplayMessages}
               displayMessages={displayMessages}
             />
             <ChatInput message={message} setmessage={setmessage} />

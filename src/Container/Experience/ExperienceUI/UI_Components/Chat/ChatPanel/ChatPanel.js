@@ -30,8 +30,8 @@ function ChatPanel({ setchatopen, displayMessages }) {
                       </div>
                     ) : (
                       <div className="initials_container">
-                        <Avatar>{e?.id[0]}</Avatar>
-                        <text>{e?.id}</text>
+                        <Avatar>{e?.id.split("_")[1][0]}</Avatar>
+                        <text>{e?.id.split("_")[1]}</text>
                       </div>
                     )}
                   </div>

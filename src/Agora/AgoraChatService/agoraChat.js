@@ -124,7 +124,6 @@ export const sendMessage = (msg) => {
 };
 
 export const sendActionMessage = async (msg) => {
-  console.log("Hello");
   options.Channel.sendMessage({ text: JSON.stringify(msg) });
 };
 

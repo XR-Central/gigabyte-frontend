@@ -16,7 +16,9 @@ import {
 } from "../../../../../../Agora/AgoraVideoService/agoraVideoService";
 
 function ParticipantPanel() {
-  const messageReducer = useSelector((state) => state.MessageReducer);
+  const messageReducer = useSelector(
+    (state) => state.MessageReducer.Messages.Users
+  );
   const RemotevideoReducer = useSelector(
     (state) => state.VideoReducer.remoteUsers
   );
@@ -27,19 +29,14 @@ function ParticipantPanel() {
 
   const role = userReducer.Role;
   const userName = userReducer.UUID + "_" + userReducer.FirstName;
-  const [users, setusers] = useState({});
+
   useEffect(() => {
-    const temp = {};
-    Object.keys(messageReducer.Messages.Users).forEach((e) => {
-      temp[e] = "";
-      setusers(temp);
-    });
-    console.log(users);
+    console.log("Hello");
   }, [messageReducer]);
 
   return (
     <div style={{ overflowY: "auto", maxHeight: "94vh" }}>
-      {Object.keys(users).map((e) => (
+      {Object.keys(messageReducer).map((e) => (
         <>
           <div className="participant_container">
             <div className="name_Container">

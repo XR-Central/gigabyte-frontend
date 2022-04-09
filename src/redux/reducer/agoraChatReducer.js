@@ -12,23 +12,17 @@ export const messageReducer = (state = MessageInitialState, action) => {
         ...state,
       };
       temp.Messages = {
+        ...temp.Messages,
         Users: {
           ...temp.Messages.Users,
           [action.data.id]: "",
         },
       };
-      temp.Messages = {
-        ...temp.Messages,
-        message: {
-          [action.data.id]: {
-            id: action.data.id,
-            isLocal: action.data.isLocal,
-            message: "",
-          },
-        },
+
+      return {
+        ...state,
+        Messages: Object.assign({}, temp.Messages),
       };
-      Object.assign(state.Messages, temp.Messages);
-      return state;
     }
     case "MESSAGE_RECIEVED": {
       let temp = {
@@ -44,8 +38,10 @@ export const messageReducer = (state = MessageInitialState, action) => {
           },
         },
       };
-      Object.assign(state, temp);
-      return state;
+      return {
+        ...state,
+        Messages: Object.assign({}, temp.Messages),
+      };
     }
     case "MESSAGE_SENT": {
       let temp = {
@@ -61,13 +57,23 @@ export const messageReducer = (state = MessageInitialState, action) => {
           },
         },
       };
-      return temp;
+      return {
+        ...state,
+        Messages: Object.assign({}, temp.Messages),
+      };
     }
     case "CHAT_USER_LEFT": {
-      const chatUsers = state.Messages.Users;
-      delete chatUsers[action.data.id];
-      Object.assign(state.Messages.Users, chatUsers);
-      return state;
+      let temp = {
+        ...state,
+      };
+      const users = temp.Messages.Users;
+      delete users[action.data.id];
+      temp.Messages = {
+        ...temp.Messages,
+        Users: Object.assign({}, users),
+      };
+
+      return temp;
     }
     default: {
       return state;
