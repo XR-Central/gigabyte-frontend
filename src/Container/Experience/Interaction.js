@@ -7,45 +7,45 @@ import expZone from "../assets/expZoneButton.png";
 import { assetContainersHolder } from "./Viewer";
 import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
 
-export const setUpButtons = (scene) => {
-  const expZoneButton = new BABYLON.MeshBuilder.CreatePlane(
-    "expZoneButton",
-    {},
-    scene
-  );
-  expZoneButton.position = new BABYLON.Vector3(-8, 12, -126);
-  expZoneButton.rotation.y = Math.PI;
-  expZoneButton.scaling = new BABYLON.Vector3(35, 5, 1);
+export const setUpButtons = (expZoneButton, scene) => {
+  // const expZoneButton = new BABYLON.MeshBuilder.CreatePlane(
+  //   "expZoneButton",
+  //   {},
+  //   scene
+  // );
+  // expZoneButton.position = new BABYLON.Vector3(-8, 12, -126);
+  // expZoneButton.rotation.y = Math.PI;
+  // expZoneButton.scaling = new BABYLON.Vector3(35, 5, 1);
 
-  const mat = new BABYLON.PBRMaterial("expZoneButton", scene);
-  mat.albedoTexture = new BABYLON.Texture(expZone, scene);
-  mat.unlit = true;
-  expZoneButton.material = mat;
+  // const mat = new BABYLON.PBRMaterial("expZoneButton", scene);
+  // mat.albedoTexture = new BABYLON.Texture(expZone, scene);
+  // mat.unlit = true;
+  // expZoneButton.material = mat;
 
   expZoneButton.actionManager = new BABYLON.ActionManager(scene);
-  expZoneButton.actionManager.registerAction(
-    new BABYLON.ExecuteCodeAction(
-      BABYLON.ActionManager.OnPointerOverTrigger,
-      function (evt) {
-        expZoneButton.scaling = new BABYLON.Vector3(36, 5.5, 1.2);
-      }
-    )
-  );
-  //
-  expZoneButton.actionManager.registerAction(
-    new BABYLON.ExecuteCodeAction(
-      BABYLON.ActionManager.OnPointerOutTrigger,
-      function (evt) {
-        expZoneButton.scaling = new BABYLON.Vector3(35, 5, 1);
-      }
-    )
-  );
+  // expZoneButton.actionManager.registerAction(
+  //   new BABYLON.ExecuteCodeAction(
+  //     BABYLON.ActionManager.OnPointerOverTrigger,
+  //     function (evt) {
+  //       expZoneButton.scaling = new BABYLON.Vector3(36, 5.5, 1.2);
+  //     }
+  //   )
+  // );
+  // //
+  // expZoneButton.actionManager.registerAction(
+  //   new BABYLON.ExecuteCodeAction(
+  //     BABYLON.ActionManager.OnPointerOutTrigger,
+  //     function (evt) {
+  //       expZoneButton.scaling = new BABYLON.Vector3(35, 5, 1);
+  //     }
+  //   )
+  // );
   //
   expZoneButton.actionManager.registerAction(
     new BABYLON.ExecuteCodeAction(
       BABYLON.ActionManager.OnPickTrigger,
       function (evt) {
-        switchZone("Lounge");
+        switchZone("Experience Lounge");
       }
     )
   );
@@ -53,23 +53,23 @@ export const setUpButtons = (scene) => {
 
 export const setupStadiumButton = (plane, scene) => {
   plane.actionManager = new BABYLON.ActionManager(scene);
-  plane.actionManager.registerAction(
-    new BABYLON.ExecuteCodeAction(
-      BABYLON.ActionManager.OnPointerOverTrigger,
-      function (evt) {
-        plane.scaling = new BABYLON.Vector3(-4.8, -1.07, -1);
-      }
-    )
-  );
-  //
-  plane.actionManager.registerAction(
-    new BABYLON.ExecuteCodeAction(
-      BABYLON.ActionManager.OnPointerOutTrigger,
-      function (evt) {
-        plane.scaling = new BABYLON.Vector3(-4.5, -1, -1);
-      }
-    )
-  );
+  // plane.actionManager.registerAction(
+  //   new BABYLON.ExecuteCodeAction(
+  //     BABYLON.ActionManager.OnPointerOverTrigger,
+  //     function (evt) {
+  //       plane.scaling = new BABYLON.Vector3(-4.8, -1.07, -1);
+  //     }
+  //   )
+  // );
+  // //
+  // plane.actionManager.registerAction(
+  //   new BABYLON.ExecuteCodeAction(
+  //     BABYLON.ActionManager.OnPointerOutTrigger,
+  //     function (evt) {
+  //       plane.scaling = new BABYLON.Vector3(-4.5, -1, -1);
+  //     }
+  //   )
+  // );
   //
   plane.actionManager.registerAction(
     new BABYLON.ExecuteCodeAction(
@@ -158,11 +158,19 @@ const switchZone = (zoneName) => {
     if (element.name === zoneName) {
       assetContainersHolder.forEach((container) => {
         container.assetContainer.removeAllFromScene();
+        container.assetContainer.transformNodes.forEach((node) => {
+          if (node.name === "btnHolder") {
+            node.setEnabled(false);
+          }
+        });
       });
-      element.assetContainer.addAllToScene();
 
-      //   element.assetContainer.scene.cameras[0].position = element.cameraPosition;
-      //   element.assetContainer.scene.cameras[0].rotation = element.cameraRotation;
+      element.assetContainer.addAllToScene();
+      element.assetContainer.transformNodes.forEach((node) => {
+        if (node.name === "btnHolder") {
+          node.setEnabled(true);
+        }
+      });
       element.assetContainer.scene.cameras[0].alpha = 1.57;
       element.assetContainer.scene.cameras[0].beta = 1.33;
       element.assetContainer.scene.getMeshByName(

@@ -264,7 +264,7 @@ function ExperienceUI({
           margin: "1em",
         }}
       >
-        <button
+        {/* <button
           className="exp_BTN"
           onClick={() => {
             setPerspectiveChange(!perspectiveChange);
@@ -272,7 +272,7 @@ function ExperienceUI({
           }}
         >
           {<img style={{ width: "25px" }} src={camSwitch} />}
-        </button>
+        </button> */}
         <button
           id="Options"
           style={{

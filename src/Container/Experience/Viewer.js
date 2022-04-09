@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Stadium from "../../assets/Stadium.glb";
+import Stadium from "../../assets/Stadium _01_Updated_090424_Test.glb";
 import Lounge from "../../assets/Experience Lounge.glb";
 import FanZone from "../../assets/meetngreet1.glb";
 
@@ -150,7 +150,17 @@ class Viewer extends Component<Props, {}> {
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
       // joinRoom(this.camera, this.scene, {});
-      setUpButtons(this.scene);
+      const experienceZoneButtonMesh1 = assetContainer.meshes.find(
+        (x) => x.name === "Portrait Button.001_primitive0"
+      );
+
+      const experienceZoneButtonMesh2 = assetContainer.meshes.find(
+        (x) => x.name === "Portrait Button.002_primitive0"
+      );
+
+      setUpButtons(experienceZoneButtonMesh1, this.scene);
+      setUpButtons(experienceZoneButtonMesh2, this.scene);
+
       keyboardEvents(this.scene);
       spawnJerseyButtons(this.scene).then((e) => {
         assetContainer.transformNodes.push(e);
@@ -179,7 +189,7 @@ class Viewer extends Component<Props, {}> {
         localPlayerMaxHeight: 1.2,
       });
       const stadiumButtonMesh = loungeAssetContainer.meshes.find(
-        (x) => x.name === "Enter Stadium Button"
+        (x) => x.name === "Portrait Button_primitive0"
       );
       setupStadiumButton(stadiumButtonMesh, this.scene);
       //video
