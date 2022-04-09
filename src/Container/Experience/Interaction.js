@@ -3,7 +3,6 @@ import { store } from "../../redux/redux";
 
 import jerseyTexture from "../assets/jerseyTexture.png";
 
-import expZone from "../assets/expZoneButton.png";
 import { assetContainersHolder } from "./Viewer";
 import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
 
@@ -138,8 +137,11 @@ export const spawnJerseyButtons = async (scene) => {
           new BABYLON.ExecuteCodeAction(
             BABYLON.ActionManager.OnPickTrigger,
             (e) => {
-              console.log(data[e.meshUnderPointer.name].url);
-              applyJerseyToLocalPlayer(localPlayer, "", scene);
+              applyJerseyToLocalPlayer(
+                localPlayer,
+                data[e.meshUnderPointer.name].url,
+                scene
+              );
             }
           )
         );

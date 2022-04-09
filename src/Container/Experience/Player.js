@@ -6,8 +6,6 @@ import { stopNavigation } from "./Navigation";
 import { joinRoom } from "./Network";
 import * as GUI from "babylonjs-gui";
 
-import jersey0 from "../assets/T-Shirt - 1k/Player1_T-Shirt.jpg";
-
 var inputMap = {};
 
 export let importedanimationGroups = [];
@@ -297,7 +295,7 @@ export const applyJerseyToLocalPlayer = (player, jersey, scene) => {
       case "Top":
         if (ch_mesh.name == "Top_4") {
           ch_mesh.setEnabled(true);
-          const tex = new BABYLON.Texture(jersey0, scene, null, false);
+          const tex = new BABYLON.Texture(jersey, scene, null, false);
           ch_mesh.material.albedoColor = BABYLON.Color3.White();
           ch_mesh.material.albedoTexture = tex;
         } else {
