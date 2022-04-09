@@ -1,4 +1,6 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { joinChat } from "../../Agora/AgoraChatService/agoraChat";
+import { joinCall } from "../../Agora/AgoraVideoService/agoraVideoService";
 import LoadingScreen from "../LoadingScreen/LoadingScreen";
 import ExperienceUI from "./ExperienceUI/ExperienceUI";
 import Viewer from "./Viewer";
@@ -21,6 +23,10 @@ function Experience() {
     ref.current.switchCam();
   };
 
+  useEffect(() => {
+    joinCall();
+    joinChat();
+  }, []);
   return (
     <div>
       <Viewer

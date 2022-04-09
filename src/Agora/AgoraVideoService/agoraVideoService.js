@@ -17,7 +17,7 @@ const options = {
 };
 const client = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
 
-AgoraRTC.setLogLevel(3);
+// AgoraRTC.setLogLevel(3);
 const handleErr = (err) => {
   console.log(err);
 };
@@ -26,8 +26,11 @@ let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 
 export const joinCall = async () => {
   container = document.getElementById("container");
-  uid = store.getState().UserReducer.userData.UUID;
+  const userData = store.getState().UserReducer.userData;
+  uid = userData.UUID + "_" + userData.FirstName;
   CHANNEL = store.getState().UserReducer.userData.Room_Id;
+  // uid = (Math.random(0, 1) * 1000).toString();
+  // CHANNEL = "Hell";
   await getVideoToken(uid, CHANNEL).then((data) => {
     console.log(data);
     APP_ID = data.app_id;
@@ -71,7 +74,7 @@ const initialiseAudio = async () => {
       })
     );
     client.publish(localTracks.audioTrack).then(async () => {
-      await toggleAudio();
+      // await toggleAudio();
     });
   } catch {
     store.dispatch(
@@ -96,7 +99,7 @@ const initialiseVideo = async () => {
       })
     );
     client.publish(localTracks.videoTrack).then(async () => {
-      toggleVideo();
+      // toggleVideo();
     });
   } catch (e) {
     console.log(e);
@@ -125,6 +128,7 @@ const handleUserjoined = async (user, mediatype) => {
       })
     );
   } else if (mediatype == "audio") {
+    user.audioTrack.play();
     store.dispatch(
       REMOTE_USER({
         userID: user.uid,

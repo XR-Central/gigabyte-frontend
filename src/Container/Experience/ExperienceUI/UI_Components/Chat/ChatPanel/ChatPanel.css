@@ -10,3 +10,7 @@
   align-items: center;
   gap: 0.5em;
 }
+.messagePanel {
+  overflow-y: auto;
+  max-height: 40em;
+}
