@@ -48,8 +48,6 @@
 .chat_input_holder {
   display: flex;
   width: 100%;
-  position: absolute;
-  bottom: 0;
   justify-content: space-around;
   margin-bottom: 0.5em;
 }

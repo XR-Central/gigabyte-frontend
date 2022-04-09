@@ -1,15 +1,20 @@
 import { CircularProgress } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import OtpInput from "react-otp-input";
 import { useNavigate } from "react-router-dom";
 import { authenticateOTP, sendOTP } from "../../../API/API";
+import {
+  AUTH_SUCCESS,
+  CODE_NOT_REGISTERED,
+  SUCCESS_CODE,
+} from "../../../constants/constants";
 import { ADD_USER_INFO } from "../../../redux/actions/userDataAction";
 import { store } from "../../../redux/redux";
 import "./Authenticate.css";
 
 function Authenticate({
   number,
-  setotpresent,
+  setotpsent,
   setisRegistered,
   loading,
   setloading,
@@ -18,7 +23,15 @@ function Authenticate({
   const [OTP, setOTP] = useState("");
   const [error, seterror] = useState("");
   const handleChange = (otp) => setOTP(otp);
+  const [resetDisabled, setresetDisabled] = useState(false);
 
+  useEffect(() => {
+    if (resetDisabled) {
+      setTimeout(() => {
+        setresetDisabled(false);
+      }, 10000);
+    }
+  }, [resetDisabled]);
   return (
     <>
       <header>Verify using OTP</header>
@@ -36,6 +49,7 @@ function Authenticate({
         className="otp_input"
         containerStyle={{ gap: "1em" }}
         isInputNum={true}
+        shouldAutoFocus={true}
       />
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
       <button
@@ -45,13 +59,13 @@ function Authenticate({
           setloading(true);
           authenticateOTP("+91" + number, OTP).then((e) => {
             console.log(e);
-            if (e.responseCode == "AUTH_SUCCESS_01") {
+            if (e.responseCode == AUTH_SUCCESS) {
               const temp = e;
               delete e["responseCode"];
               delete e["message"];
               store.dispatch(ADD_USER_INFO(temp));
               navigate("/avatar");
-            } else if (e.responseCode == "WARNING_101") {
+            } else if (e.responseCode == CODE_NOT_REGISTERED) {
               setisRegistered(false);
             } else {
               seterror(e.message);
@@ -68,17 +82,29 @@ function Authenticate({
       </button>
       <div
         className="ResendOTP"
+        data-resetdisabled={resetDisabled}
         onClick={() => {
-          sendOTP("+91" + number).then((e) => {
-            if (e.responseCode == "OTP_SUCCESS_01") {
-              alert(e.message);
-              setotpresent(true);
-            }
-            setOTP("");
-          });
+          if (!resetDisabled) {
+            setresetDisabled(true);
+            sendOTP("+91" + number).then((e) => {
+              if (e.responseCode == SUCCESS_CODE) {
+                alert(e.message);
+                setotpsent(true);
+              }
+              setOTP("");
+            });
+          }
         }}
       >
         Resend OTP
+      </div>
+      <div
+        className="ResendOTP"
+        onClick={() => {
+          setotpsent(false);
+        }}
+      >
+        Change Number
       </div>
     </>
   );

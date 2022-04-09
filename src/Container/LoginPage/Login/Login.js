@@ -1,9 +1,10 @@
 import { CircularProgress } from "@mui/material";
 import React, { useState } from "react";
 import { sendOTP } from "../../../API/API";
+import { SUCCESS_CODE } from "../../../constants/constants";
 import "./Login.css";
 
-function Login({ setnumber, setotpresent, number, setloading, loading }) {
+function Login({ setnumber, setotpsent, number, setloading, loading }) {
   const [error, seterror] = useState("");
   return (
     <>
@@ -19,6 +20,7 @@ function Login({ setnumber, setotpresent, number, setloading, loading }) {
       <div className="input_Holder">
         <div>+91</div>
         <input
+          autoFocus={true}
           type={"number"}
           placeholder=""
           onChange={(e) => {
@@ -33,8 +35,8 @@ function Login({ setnumber, setotpresent, number, setloading, loading }) {
         onClick={() => {
           setloading(true);
           sendOTP("+91" + number).then((e) => {
-            if (e.responseCode == "OTP_SUCCESS_01") {
-              setotpresent(true);
+            if (e.responseCode == SUCCESS_CODE) {
+              setotpsent(true);
             } else {
               seterror(e.message);
             }

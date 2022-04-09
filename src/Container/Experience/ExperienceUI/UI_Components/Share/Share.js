@@ -74,7 +74,7 @@ function Share({ onClose }) {
           hashtag="#MetaMelodies"
         >
           <WhatsappIcon round={true}></WhatsappIcon>
-          <div>What's App</div>
+          <div>Whats App</div>
         </WhatsappShareButton>
         <TwitterShareButton
           url={shareurl}
@@ -94,7 +94,7 @@ function Share({ onClose }) {
         </EmailShareButton>
       </div>
       <div style={{ width: "100%", display: "flex" }}>
-        <input className="ShareInput" value={shareurl} />
+        <input className="ShareInput" autoFocus={true} value={shareurl} />
         <button
           className="copyButton"
           onClick={() => {

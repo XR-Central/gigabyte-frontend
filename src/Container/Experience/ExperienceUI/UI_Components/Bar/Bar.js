@@ -157,7 +157,7 @@ function Bar({
         <button
           className="exp_BTN"
           onClick={() => {
-            setopenChat(!openChat);
+            console.log("Selfie");
           }}
         >
           {<img style={{ width: "18px" }} src={camera} />}
@@ -169,7 +169,7 @@ function Bar({
           onClick={(e) => {
             handleClick(e);
             setcontent(Zones);
-            setwidth("6em");
+            setwidth("10em");
             setisBottom(true);
           }}
         >
@@ -189,7 +189,7 @@ function Bar({
           onClick={(e) => {
             handleClick(e);
             setcontent(Emoji);
-            setwidth("6em");
+            setwidth("8em");
             setisBottom(true);
           }}
         >

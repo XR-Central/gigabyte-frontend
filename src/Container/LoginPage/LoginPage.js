@@ -5,7 +5,7 @@ import "./LoginPage.css";
 import UserDetails from "./UserDetails/UserDetails";
 
 function LoginPage() {
-  const [otpsent, setotpresent] = useState(false);
+  const [otpsent, setotpsent] = useState(false);
   const [number, setnumber] = useState("");
   const [isRegistered, setisRegistered] = useState(true);
   const [loading, setloading] = useState(false);
@@ -20,7 +20,7 @@ function LoginPage() {
               setloading={setloading}
               number={number}
               setnumber={setnumber}
-              setotpresent={setotpresent}
+              setotpsent={setotpsent}
             />
           )}
           {otpsent && isRegistered && (
@@ -29,7 +29,7 @@ function LoginPage() {
                 loading={loading}
                 setloading={setloading}
                 setisRegistered={setisRegistered}
-                setotpresent={setotpresent}
+                setotpsent={setotpsent}
                 number={number}
               />
             </>
