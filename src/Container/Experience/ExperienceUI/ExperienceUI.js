@@ -183,6 +183,7 @@ function ExperienceUI({
         modalOpen={openModal}
         startAnim={startAnim}
         switchZone={switchZone}
+        setdisplayMessages={setdisplayMessages}
       />
     </div>
   );

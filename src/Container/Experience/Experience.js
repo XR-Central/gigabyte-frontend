@@ -16,8 +16,8 @@ function Experience() {
     ref.current.startAnimation(name);
   };
 
-  const switchZone = (name) => {
-    ref.current.switchZone(name);
+  const switchZone = (name, setdisplayMessages) => {
+    ref.current.switchZone(name, setdisplayMessages);
   };
 
   const switchCam = () => {
