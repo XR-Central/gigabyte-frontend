@@ -34,7 +34,13 @@ function LoginPage() {
               />
             </>
           )}
-          {!isRegistered && <UserDetails number={number} />}
+          {!isRegistered && (
+            <UserDetails
+              number={number}
+              loading={loading}
+              setloading={setloading}
+            />
+          )}
           <img className="bottom_logo" />
         </div>
       </div>

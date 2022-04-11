@@ -32,6 +32,7 @@ function Authenticate({
       }, 10000);
     }
   }, [resetDisabled]);
+
   return (
     <>
       <header>Verify using OTP</header>

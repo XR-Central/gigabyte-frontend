@@ -20,6 +20,19 @@ function Login({ setnumber, setotpsent, number, setloading, loading }) {
       <div className="input_Holder">
         <div>+91</div>
         <input
+          onKeyUp={(e) => {
+            if (e.key == "Enter" && number != "" && !loading) {
+              setloading(true);
+              sendOTP("+91" + number).then((e) => {
+                if (e.responseCode == SUCCESS_CODE) {
+                  setotpsent(true);
+                } else {
+                  seterror(e.message);
+                }
+                setloading(false);
+              });
+            }
+          }}
           autoFocus={true}
           type={"number"}
           placeholder=""
@@ -47,7 +60,7 @@ function Login({ setnumber, setotpsent, number, setloading, loading }) {
         {loading ? (
           <CircularProgress size={18} style={{ color: "white" }} />
         ) : (
-          " Send OTP"
+          "Send OTP"
         )}
       </button>
     </>

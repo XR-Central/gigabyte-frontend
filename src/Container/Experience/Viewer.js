@@ -36,6 +36,7 @@ import {
   joinCall,
   leaveCall,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
+import { FanZoneName } from "../../constants/constants";
 
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
@@ -223,7 +224,7 @@ class Viewer extends Component<Props, {}> {
       enableNavigation(fanzoneAssetContainer);
 
       assetContainersHolder.push({
-        name: "Fan Zone",
+        name: FanZoneName,
         assetContainer: fanzoneAssetContainer,
         localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
@@ -257,7 +258,8 @@ class Viewer extends Component<Props, {}> {
 
   switchZone = async (zoneName, setdisplayMessages) => {
     store.dispatch(UPDATE_ZONE(zoneName));
-    if (zoneName == "Fan Zone") {
+    this.props.setisLoading(true);
+    if (zoneName == FanZoneName) {
       LeaveChat();
       setdisplayMessages([]);
       await joinChat("FanZone");
@@ -273,7 +275,12 @@ class Viewer extends Component<Props, {}> {
     }
     for (let index = 0; index < assetContainersHolder.length; index++) {
       const element = assetContainersHolder[index];
+      console.log(element.name);
+      console.log(zoneName);
+      console.log(element.name === zoneName);
+
       if (element.name === zoneName) {
+        console.log(element.name);
         assetContainersHolder.forEach((container) => {
           container.assetContainer.removeAllFromScene();
           container.assetContainer.transformNodes.forEach((node) => {
@@ -298,7 +305,7 @@ class Viewer extends Component<Props, {}> {
         element.assetContainer.scene.getMeshByName(
           store.getState().UserReducer.userData.UUID
         ).rotation = element.localPlayerRotation;
-
+        this.props.setisLoading(false);
         return;
       }
     }

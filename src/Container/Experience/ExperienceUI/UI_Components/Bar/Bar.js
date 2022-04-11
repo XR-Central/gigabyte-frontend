@@ -21,7 +21,8 @@ import "./Bar.css";
 import { List, ListItem } from "@mui/material";
 import Share from "../Share/Share";
 import selectShare from "../../assets/shareSelect.png";
-import { landingUrl } from "../../../../../constants/constants";
+import { FanZoneName, landingUrl } from "../../../../../constants/constants";
+import { useSelector } from "react-redux";
 
 const reactions = [
   {
@@ -71,8 +72,10 @@ function Bar({
   startAnim,
   switchZone,
   setdisplayMessages,
+  shareOpen,
+  setshareOpen,
 }) {
-  const [shareOpen, setshareOpen] = useState(false);
+  const Zone = useSelector((state) => state.UserReducer.zoneData);
 
   const Emoji = () => {
     return (
@@ -123,39 +126,42 @@ function Bar({
   };
   return (
     <div>
-      <div className="left_container">
-        <button
-          className="exp_BTN"
-          onClick={() => {
-            toggleVideo();
-          }}
-          style={{
-            backgroundColor: videoMuted ? "white" : "#0156E1",
-          }}
-        >
-          {
-            <img
-              style={{ width: "18px" }}
-              src={videoMuted ? videoOff : videoLogo}
-            />
-          }
-        </button>
+      {Zone == FanZoneName && (
+        <div className="left_container">
+          <button
+            className="exp_BTN"
+            onClick={() => {
+              toggleVideo();
+            }}
+            style={{
+              backgroundColor: videoMuted ? "white" : "#0156E1",
+            }}
+          >
+            {
+              <img
+                style={{ width: "18px" }}
+                src={videoMuted ? videoOff : videoLogo}
+              />
+            }
+          </button>
 
-        <button
-          className="exp_BTN"
-          style={{
-            backgroundColor: audioMuted ? "white" : "#0156E1",
-          }}
-          onClick={() => {
-            toggleAudio();
-          }}
-        >
-          {<img style={{ width: "18px" }} src={audioMuted ? micOff : Mic} />}
-        </button>
-      </div>
+          <button
+            className="exp_BTN"
+            style={{
+              backgroundColor: audioMuted ? "white" : "#0156E1",
+            }}
+            onClick={() => {
+              toggleAudio();
+            }}
+          >
+            {<img style={{ width: "18px" }} src={audioMuted ? micOff : Mic} />}
+          </button>
+        </div>
+      )}
       <div className="right_container">
         <button
           className="exp_BTN"
+          id="mobiledisable"
           onClick={() => {
             console.log("Selfie");
           }}
@@ -202,6 +208,7 @@ function Bar({
           }
         </button>
         <button
+          id="mobiledisable"
           className="exp_BTN"
           onClick={() => {
             setopenChat(!openChat);
@@ -216,6 +223,7 @@ function Bar({
           }
         </button>
         <button
+          id="mobiledisable"
           className="exp_BTN"
           style={{
             backgroundColor: modalOpen && shareOpen ? "#0156E1" : "white",

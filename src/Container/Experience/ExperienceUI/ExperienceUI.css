@@ -1,7 +1,13 @@
 .exp_Container {
   position: fixed;
 }
-
+.option_container {
+  position: fixed;
+  display: flex;
+  gap: 0.5em;
+  right: 0;
+  margin: 1em;
+}
 .exp_BTN {
   margin: 0;
   border: 0;

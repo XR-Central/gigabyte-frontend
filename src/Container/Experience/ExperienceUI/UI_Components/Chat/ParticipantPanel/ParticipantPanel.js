@@ -14,6 +14,7 @@ import {
   toggleAudio,
   toggleVideo,
 } from "../../../../../../Agora/AgoraVideoService/agoraVideoService";
+import { FanZoneName } from "../../../../../../constants/constants";
 
 function ParticipantPanel() {
   const messageReducer = useSelector(
@@ -46,7 +47,7 @@ function ParticipantPanel() {
             </div>
             <div className="controls_container">
               <IconButton
-                disabled={role != "admin" || Zone != "Fan Zone"}
+                disabled={role != "admin" || Zone != FanZoneName}
                 onClick={() => {
                   if (e != userName) {
                     sendActionMessage({
@@ -59,7 +60,7 @@ function ParticipantPanel() {
                   }
                 }}
               >
-                {Zone == "Fan Zone" ? (
+                {Zone == FanZoneName ? (
                   e != userName ? (
                     RemotevideoReducer[e]?.videoMuted ? (
                       <VideocamOffOutlined style={{ color: "red" }} />
@@ -76,7 +77,7 @@ function ParticipantPanel() {
                 )}
               </IconButton>
               <IconButton
-                disabled={role != "admin" || Zone != "Fan Zone"}
+                disabled={role != "admin" || Zone != FanZoneName}
                 onClick={() => {
                   if (e != userName) {
                     sendActionMessage({
@@ -89,7 +90,7 @@ function ParticipantPanel() {
                   }
                 }}
               >
-                {Zone == "Fan Zone" ? (
+                {Zone == FanZoneName ? (
                   e != userName ? (
                     RemotevideoReducer[e]?.audioMuted ? (
                       <MicOffOutlined style={{ color: "red" }} />

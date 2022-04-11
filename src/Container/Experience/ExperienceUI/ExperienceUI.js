@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { joinChat } from "../../../Agora/AgoraChatService/agoraChat";
 import Options from "./assets/options.png";
 import { useSelector } from "react-redux";
-import { joinCall } from "../../../Agora/AgoraVideoService/agoraVideoService";
 import "./ExperienceUI.css";
 import Bar from "./UI_Components/Bar/Bar";
 import Drawer from "./UI_Components/Chat/Drawer";
@@ -12,7 +10,7 @@ import optionsSelected from "./assets/optionsSelected.png";
 import usersLogo from "./assets/usersLogo.png";
 import DialogBox from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
-import camSwitch from "./assets/cameraSwitch.png";
+import Share from "./UI_Components/Share/Share";
 
 function ExperienceUI({
   startAnim,
@@ -20,10 +18,13 @@ function ExperienceUI({
   perspectiveChange,
   setPerspectiveChange,
   switchCam,
+  setopenModal,
+  openModal,
 }) {
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
   );
+  const Zone = useSelector((state) => state.UserReducer.zoneData);
 
   const [content, setcontent] = useState(null);
   const [isBottom, setisBottom] = useState(false);
@@ -33,9 +34,9 @@ function ExperienceUI({
   const [openChat, setopenChat] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
   const [target, settarget] = useState(null);
-  const [openModal, setopenModal] = useState(true);
   const [modalWidth, setmodalWidth] = useState("md");
   const [displayMessages, setdisplayMessages] = useState([]);
+  const [shareOpen, setshareOpen] = useState(false);
 
   const onClose = () => {
     setopenModal(false);
@@ -69,8 +70,34 @@ function ExperienceUI({
   const menu = () => {
     return (
       <List style={{ padding: 0, textTransform: "capitalize" }}>
+        <ListItemButton
+          button
+          onClick={() => {
+            setopenChat(!openChat);
+          }}
+        >
+          Chat
+        </ListItemButton>
+        <ListItemButton button>Take Selfie</ListItemButton>
+        <ListItemButton
+          button
+          onClick={() => {
+            setmodalWidth("xs");
+            setmodalContent(
+              <Share
+                onClose={() => {
+                  setopenModal(false);
+                  setshareOpen(false);
+                }}
+              />
+            );
+            setopenModal(true);
+            setshareOpen(true);
+          }}
+        >
+          Share
+        </ListItemButton>
         <ListItemButton button>LeaderBoard</ListItemButton>
-        <ListItemButton button>CustomiseAvatar</ListItemButton>
         <ListItemButton
           button
           onClick={() => {
@@ -109,15 +136,7 @@ function ExperienceUI({
         <img src={usersLogo} />
         <text>100</text>
       </div>
-      <div
-        style={{
-          position: "fixed",
-          display: "flex",
-          gap: "0.5em",
-          right: "0",
-          margin: "1em",
-        }}
-      >
+      <div className="option_container">
         {/* <button
           className="exp_BTN"
           onClick={() => {
@@ -152,21 +171,6 @@ function ExperienceUI({
           }
         </button>
       </div>
-      <MenuComponent
-        anchorEl={anchorEl}
-        setAnchorEl={setAnchorEl}
-        Content={content}
-        width={width}
-        isBottom={isBottom}
-        handleClose={handleClose}
-      />
-
-      <Drawer
-        openChat={openChat}
-        setopenchat={setopenChat}
-        displayMessages={displayMessages}
-        setdisplayMessages={setdisplayMessages}
-      />
       <Bar
         setopenModal={setopenModal}
         setopenChat={setopenChat}
@@ -183,6 +187,23 @@ function ExperienceUI({
         modalOpen={openModal}
         startAnim={startAnim}
         switchZone={switchZone}
+        setdisplayMessages={setdisplayMessages}
+        shareOpen={shareOpen}
+        setshareOpen={setshareOpen}
+      />
+      <MenuComponent
+        anchorEl={anchorEl}
+        setAnchorEl={setAnchorEl}
+        Content={content}
+        width={width}
+        isBottom={isBottom}
+        handleClose={handleClose}
+      />
+
+      <Drawer
+        openChat={openChat}
+        setopenchat={setopenChat}
+        displayMessages={displayMessages}
         setdisplayMessages={setdisplayMessages}
       />
     </div>

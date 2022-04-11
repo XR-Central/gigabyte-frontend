@@ -123,3 +123,45 @@ export const session_Ended = async (uuid, roomid) => {
   const jsonResult = await result.json();
   return jsonResult;
 };
+export const contact = async (email, name, message, subject) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    user_email: email,
+    user_name: name,
+    message: message,
+    is_subscribed: true,
+    contact_url: "http:adasdasd.com",
+    project_id: "GB_001",
+    subject: subject,
+  });
+
+  const result = await fetch(
+    "https://l9qd9lzorl.execute-api.ap-south-1.amazonaws.com/contactFormAPI",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};
+export const kickUser = async (uuid) => {
+  let headersList = {};
+
+  let bodyContent = JSON.stringify({
+    UUID: uuid,
+  });
+
+  const result = await fetch(
+    "https://gexyw1ew03.execute-api.ap-south-1.amazonaws.com/default/userKickOut",
+    {
+      method: "POST",
+      body: bodyContent,
+      headers: headersList,
+    }
+  );
+  const jsonResult = await result.json();
+  return jsonResult;
+};

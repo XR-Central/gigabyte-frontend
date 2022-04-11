@@ -16,3 +16,8 @@
   display: -webkit-inline-box;
   margin-bottom: 1em;
 }
+@media only screen and (max-width: 1200px) {
+  #mobiledisable {
+    display: none;
+  }
+}

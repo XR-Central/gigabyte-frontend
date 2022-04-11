@@ -23,6 +23,7 @@ function MenuComponent({
           filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
           mt: isBottom ? -1.5 : 1.5,
           width: { width },
+          borderRadius: "0.5em",
           "&:before": {
             content: '""',
             display: "block",

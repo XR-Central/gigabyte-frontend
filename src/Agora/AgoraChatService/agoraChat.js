@@ -1,5 +1,5 @@
 import AgoraRTM from "agora-rtm-sdk";
-import { getchatToken } from "../../API/API";
+import { getchatToken, kickUser } from "../../API/API";
 import { landingUrl } from "../../constants/constants";
 import {
   CHAT_USER_ADDED,
@@ -98,6 +98,7 @@ const registerListeners = () => {
           leaveCall().then(async () => {
             LeaveChat().then(() => {
               alert("You have been Kicked");
+              kickUser(options.uid);
               window.location.href = landingUrl;
             });
           });

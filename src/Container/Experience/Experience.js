@@ -9,6 +9,7 @@ import Viewer from "./Viewer";
 function Experience() {
   const [isLoading, setisLoading] = useState(false);
   const [perspectiveChange, setPerspectiveChange] = useState(true);
+  const [openModal, setopenModal] = useState(true);
 
   const ref = useRef();
 
@@ -44,6 +45,8 @@ function Experience() {
           setPerspectiveChange={setPerspectiveChange}
           perspectiveChange={perspectiveChange}
           switchCam={switchCam}
+          setopenModal={setopenModal}
+          openModal={openModal}
         />
       )}
     </div>
