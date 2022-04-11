@@ -98,7 +98,8 @@ const registerListeners = () => {
           leaveCall().then(async () => {
             LeaveChat().then(async () => {
               alert("You have been Kicked");
-              await kickUser(options.uid);
+              const uid = options.uid.split("_")[0];
+              await kickUser(uid);
               window.location.href = landingUrl;
             });
           });
