@@ -37,6 +37,7 @@ import {
   leaveCall,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
 import { FanZoneName } from "../../constants/constants";
+import { onAnimPlayed } from "./Network";
 
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
@@ -76,7 +77,7 @@ class Viewer extends Component<Props, {}> {
     engine.runRenderLoop(() => {
       if (scene) {
         if (localPlayer) {
-          if (localPlayer.parent.position.y >= localPlayerMaxHeight) {
+          if (localPlayer.parent.position.y != localPlayerMaxHeight) {
             localPlayer.parent.position.y = localPlayerMaxHeight;
           }
         }
@@ -185,6 +186,10 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((loungeAssetContainer) => {
+      const floorMesh = loungeAssetContainer.meshes.find(
+        (mesh) => mesh.name === "Floor"
+      );
+      floorMesh.material.roughness = 0.21;
       enableNavigation(loungeAssetContainer);
 
       assetContainersHolder.push({
@@ -201,6 +206,53 @@ class Viewer extends Component<Props, {}> {
         (x) => x.name === "Portrait Button_primitive0"
       );
       setupStadiumButton(stadiumButtonMesh, this.scene);
+
+      let productMeshes = [];
+
+      const productMesh1 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "48 U Monitor"
+      );
+
+      const productMesh2 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Aero 16"
+      );
+
+      const productMesh3 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "Aorus 15"
+      );
+
+      const productMesh4 = loungeAssetContainer.meshes.find(
+        (x) => x.name === "FV43"
+      );
+
+      productMeshes.push(
+        productMesh1,
+        productMesh2,
+        productMesh3,
+        productMesh4
+      );
+
+      this.spawnInfoButton(
+        productMesh1,
+        { x: 1.5, y: 1.5, z: 1.5 },
+        { x: 0.6, y: 0.4, z: 0.1 }
+      );
+      this.spawnInfoButton(
+        productMesh2,
+        { x: 0.8, y: 0.8, z: 0.8 },
+        { x: 0.2, y: 0.2, z: 0 }
+      );
+      this.spawnInfoButton(
+        productMesh3,
+        { x: 0.8, y: 0.8, z: 0.8 },
+        { x: 0.23, y: 0.3, z: 0 }
+      );
+      this.spawnInfoButton(
+        productMesh4,
+        { x: 1.2, y: 1.2, z: 1.2 },
+        { x: 0.5, y: 0.4, z: 0.1 }
+      );
+
       //video
       let videoPlane = loungeAssetContainer.meshes.find(
         (x) => x.name === "Landscape_02"
@@ -247,6 +299,7 @@ class Viewer extends Component<Props, {}> {
       const element = localPlayer.animations[index];
       if (element.name === animName) {
         element.play(false);
+        onAnimPlayed(animName);
         element.onAnimationGroupEndObservable.add(() => {
           localPlayer.animations[0].play(true);
         });
@@ -258,7 +311,12 @@ class Viewer extends Component<Props, {}> {
 
   switchZone = async (zoneName, setdisplayMessages) => {
     store.dispatch(UPDATE_ZONE(zoneName));
-    this.props.setisLoading(true);
+    if (
+      zoneName === FanZoneName &&
+      store.getState().UserReducer.userData.Role !== "Winner"
+    ) {
+      return;
+    }
     if (zoneName == FanZoneName) {
       LeaveChat();
       setdisplayMessages([]);
@@ -311,6 +369,54 @@ class Viewer extends Component<Props, {}> {
     }
   };
 
+  takeSelfie = () => {
+    BABYLON.ScreenshotTools.CreateScreenshot(
+      this.engine,
+      this.camera,
+      {
+        width: this.engine.getRenderWidth(),
+        height: this.engine.getRenderHeight(),
+      },
+      (selfie) => {
+        this.fade(document.getElementById("studio"), 1000);
+
+        setTimeout(() => {
+          this.download(selfie, "selfie.png");
+        }, 1250);
+      }
+    );
+    // }).then((selfie) => {
+    //   console.log(selfie);
+    //   const blob = selfie.substr(selfie.indexOf(", ") + 1);
+    //   var img = document.createElement("img");
+    //   img.src = selfie;
+    //   BABYLON.Tools.ToBlob(img, (blob) => {
+    //     console.log(blob);
+    //     // BABYLON.Tools.Download(blob, "selfie.png");
+    //   });
+
+    //   document.body.appendChild(img);
+    // });
+  };
+
+  fade = (element, duration) => {
+    (function increment(value = 0) {
+      element.style.opacity = String(value);
+      if (element.style.opacity !== "1") {
+        setTimeout(() => {
+          increment(value + 0.1);
+        }, duration / 10);
+      }
+    })();
+  };
+
+  download = (dataurl, filename) => {
+    const link = document.createElement("a");
+    link.href = dataurl;
+    link.download = filename;
+    link.click();
+  };
+
   switchCam = () => {
     if (this.props.perspectiveChange === true) {
       this.scene.activeCamera = this.freeCamera;
@@ -319,6 +425,42 @@ class Viewer extends Component<Props, {}> {
     } else {
       this.scene.activeCamera = this.camera;
     }
+  };
+
+  spawnInfoButton = (mesh, scale, offset) => {
+    this.scene.debugLayer.show();
+    const infoBTN = BABYLON.MeshBuilder.CreateDisc(
+      "info",
+      { radius: 0.1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
+      this.scene
+    );
+
+    const infoMat = new BABYLON.StandardMaterial("infoMat", this.scene);
+    const tex = new BABYLON.Texture(
+      "/Group 13007.png",
+      this.scene,
+      false,
+      false
+    );
+    infoMat.diffuseTexture = tex;
+    infoMat.opacityTexture = tex;
+    infoMat.emissiveColor = BABYLON.Color3.White();
+
+    infoBTN.material = infoMat;
+
+    infoBTN.actionManager = new BABYLON.ActionManager(this.scene);
+    infoBTN.actionManager.registerAction(
+      new BABYLON.ExecuteCodeAction(
+        BABYLON.ActionManager.OnPickTrigger,
+        function (evt) {
+          console.log(evt.meshUnderPointer);
+        }
+      )
+    );
+
+    infoBTN.parent = mesh;
+    infoBTN.scaling = new BABYLON.Vector3(scale.x, scale.y, scale.z);
+    infoBTN.position = new BABYLON.Vector3(offset.x, offset.y, offset.z);
   };
 
   render() {

@@ -20,6 +20,7 @@ function ExperienceUI({
   switchCam,
   setopenModal,
   openModal,
+  takeSelfie,
 }) {
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
@@ -78,7 +79,14 @@ function ExperienceUI({
         >
           Chat
         </ListItemButton>
-        <ListItemButton button>Take Selfie</ListItemButton>
+        <ListItemButton
+          button
+          onClick={() => {
+            takeSelfie();
+          }}
+        >
+          Take Selfie
+        </ListItemButton>
         <ListItemButton
           button
           onClick={() => {
@@ -187,6 +195,7 @@ function ExperienceUI({
         modalOpen={openModal}
         startAnim={startAnim}
         switchZone={switchZone}
+        takeSelfie={takeSelfie}
         setdisplayMessages={setdisplayMessages}
         shareOpen={shareOpen}
         setshareOpen={setshareOpen}

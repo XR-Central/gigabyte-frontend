@@ -1,10 +1,9 @@
 import * as BABYLON from "babylonjs";
 import { store } from "../../redux/redux";
 
-import jerseyTexture from "../assets/jerseyTexture.png";
-
 import { assetContainersHolder } from "./Viewer";
 import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
+import { switchJersey } from "./Network";
 
 export const setUpButtons = (expZoneButton, scene) => {
   // const expZoneButton = new BABYLON.MeshBuilder.CreatePlane(
@@ -102,27 +101,29 @@ export const setVideo = (videoPlane, url, scene) => {
 
 export const spawnJerseyButtons = async (scene) => {
   const btnHolder = new BABYLON.TransformNode("btnHolder");
-  var hl = new BABYLON.HighlightLayer("hl1", scene);
+  // var hl = new BABYLON.HighlightLayer("hl1", scene);
   await fetch("/jerseyButtons.json").then((response) => {
     response.json().then((data) => {
       Object.keys(data).forEach((btn) => {
-        const jerseyBTN = BABYLON.MeshBuilder.CreateDisc(btn, {
-          radius: 1,
+        const jerseyBTN = BABYLON.MeshBuilder.CreatePlane(btn, {
+          size: 3,
           sideOrientation: BABYLON.Mesh.DOUBLESIDE,
         });
+        jerseyBTN.scaling = new BABYLON.Vector3(2, 0.5, 1);
 
-        hl.addMesh(jerseyBTN, BABYLON.Color3.Green());
+        // hl.addMesh(jerseyBTN, BABYLON.Color3.Green());
+        // hl.innerGlow = false;
 
         jerseyBTN.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
 
         const jerseyMat = new BABYLON.StandardMaterial("jerseyMat", scene);
         jerseyMat.diffuseTexture = new BABYLON.Texture(
-          jerseyTexture,
+          "Group 13006.png",
           scene,
           false,
-          false
+          true
         );
-        jerseyMat.opacityTexture = new BABYLON.Texture(jerseyTexture, scene);
+        jerseyMat.opacityTexture = jerseyMat.diffuseTexture;
         jerseyMat.emissiveColor = BABYLON.Color3.White();
         jerseyBTN.material = jerseyMat;
 
@@ -142,6 +143,7 @@ export const spawnJerseyButtons = async (scene) => {
                 data[e.meshUnderPointer.name].url,
                 scene
               );
+              switchJersey(data[e.meshUnderPointer.name].url);
             }
           )
         );

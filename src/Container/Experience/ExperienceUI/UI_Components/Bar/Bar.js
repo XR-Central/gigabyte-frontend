@@ -71,6 +71,7 @@ function Bar({
   modalOpen,
   startAnim,
   switchZone,
+  takeSelfie,
   setdisplayMessages,
   shareOpen,
   setshareOpen,
@@ -163,6 +164,7 @@ function Bar({
           className="exp_BTN"
           id="mobiledisable"
           onClick={() => {
+            takeSelfie();
             console.log("Selfie");
           }}
         >
