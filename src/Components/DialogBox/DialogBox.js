@@ -1,8 +1,16 @@
 import { Dialog } from "@mui/material";
 import React from "react";
 import "./DialogBox.css";
+import CloseIcon from "@mui/icons-material/Close";
 
-function DialogBox({ Content, open, backgroundColor, maxWidth }) {
+function DialogBox({
+  Content,
+  open,
+  backgroundColor,
+  maxWidth,
+  iframe,
+  setopen,
+}) {
   return (
     <Dialog
       maxWidth={maxWidth ? maxWidth : "xs"}
@@ -18,7 +26,26 @@ function DialogBox({ Content, open, backgroundColor, maxWidth }) {
       }}
       open={open}
     >
-      <div className="Content-Container">{Content}</div>
+      {iframe ? (
+        <>
+          <button
+            className="closeBTN_dialog"
+            onClick={() => {
+              setopen(false);
+            }}
+          >
+            <CloseIcon fontSize="small" style={{ color: "white" }} />
+          </button>
+          <iframe
+            src={Content}
+            frameBorder="0"
+            allowFullScreen={true}
+            className="iframe_class"
+          ></iframe>
+        </>
+      ) : (
+        <div className="Content-Container">{Content}</div>
+      )}
     </Dialog>
   );
 }

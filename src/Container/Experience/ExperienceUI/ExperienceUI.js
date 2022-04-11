@@ -21,30 +21,29 @@ function ExperienceUI({
   setopenModal,
   openModal,
   takeSelfie,
+  setwidth,
+  width,
+  modalWidth,
+  setmodalWidth,
+  isiframe,
+  setisiframe,
+  modalContent,
+  setmodalContent,
 }) {
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
   );
-  const Zone = useSelector((state) => state.UserReducer.zoneData);
 
   const [content, setcontent] = useState(null);
   const [isBottom, setisBottom] = useState(false);
-  const [width, setwidth] = useState(null);
   const [audioMuted, setaudioMuted] = useState(true);
   const [videoMuted, setvideoMuted] = useState(true);
   const [openChat, setopenChat] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
   const [target, settarget] = useState(null);
-  const [modalWidth, setmodalWidth] = useState("md");
   const [displayMessages, setdisplayMessages] = useState([]);
   const [shareOpen, setshareOpen] = useState(false);
 
-  const onClose = () => {
-    setopenModal(false);
-  };
-  const [modalContent, setmodalContent] = useState(
-    <Tutorial onClose={onClose} />
-  );
   useEffect(() => {
     if (VideoReducer.audioMuted != undefined) {
       setaudioMuted(VideoReducer.audioMuted);
@@ -68,6 +67,9 @@ function ExperienceUI({
     settarget(null);
   };
 
+  const onClose = () => {
+    setopenModal(false);
+  };
   const menu = () => {
     return (
       <List style={{ padding: 0, textTransform: "capitalize" }}>
@@ -99,6 +101,7 @@ function ExperienceUI({
                 }}
               />
             );
+            setisiframe(false);
             setopenModal(true);
             setshareOpen(true);
           }}
@@ -112,6 +115,7 @@ function ExperienceUI({
             setmodalWidth("md");
             setmodalContent(<Tutorial onClose={onClose} />);
             setopenModal(true);
+            setisiframe(false);
           }}
         >
           Tutorial
@@ -138,8 +142,9 @@ function ExperienceUI({
         maxWidth={modalWidth}
         backgroundColor={"White"}
         open={openModal}
+        iframe={isiframe}
+        setopen={setopenModal}
       />
-
       <div className="usersCount_container">
         <img src={usersLogo} />
         <text>100</text>

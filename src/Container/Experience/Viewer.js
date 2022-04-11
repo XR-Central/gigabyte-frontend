@@ -46,6 +46,10 @@ type Props = {
   setisLoading: any,
   perspectiveChange: any,
   setPerspectiveChange: any,
+  setisiframe: any,
+  setmodalContent: any,
+  setmodalWidth: any,
+  setopenModal: any,
 };
 
 class Viewer extends Component<Props, {}> {
@@ -423,6 +427,13 @@ class Viewer extends Component<Props, {}> {
     }
   };
 
+  openModal = (url) => {
+    this.props.setopenModal(true);
+    this.props.setisiframe(true);
+    this.props.setmodalWidth("md");
+    this.props.setmodalContent("https://www.youtube.com/embed/6w3X57PHGJ0");
+  };
+
   spawnInfoButton = (mesh, scale, offset) => {
     // this.scene.debugLayer.show();
     const infoBTN = BABYLON.MeshBuilder.CreateDisc(
@@ -443,14 +454,11 @@ class Viewer extends Component<Props, {}> {
     infoMat.emissiveColor = BABYLON.Color3.White();
 
     infoBTN.material = infoMat;
-
     infoBTN.actionManager = new BABYLON.ActionManager(this.scene);
     infoBTN.actionManager.registerAction(
       new BABYLON.ExecuteCodeAction(
         BABYLON.ActionManager.OnPickTrigger,
-        function (evt) {
-          console.log(evt.meshUnderPointer);
-        }
+        this.openModal
       )
     );
 
