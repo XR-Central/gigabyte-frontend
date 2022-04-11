@@ -37,7 +37,7 @@ function ParticipantPanel() {
   }, [messageReducer]);
 
   return (
-    <div style={{ overflowY: "auto", maxHeight: "94vh" }}>
+    <div className="container_participant_root">
       {Object.keys(messageReducer).map((e) => (
         <>
           <div className="participant_container">
@@ -106,7 +106,7 @@ function ParticipantPanel() {
                   <MicOffOutlined style={{ color: "red" }} />
                 )}
               </IconButton>
-              {e != userName && role == "Admin" && (
+              {e != userName && Zone == FanZoneName && role == "Admin" && (
                 <IconButton
                   onClick={() => {
                     sendActionMessage({

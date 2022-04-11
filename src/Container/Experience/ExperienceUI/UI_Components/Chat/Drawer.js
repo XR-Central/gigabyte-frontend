@@ -60,7 +60,7 @@ function Drawer({
           </button>
         </div>
         {selectedTab == 0 && (
-          <>
+          <div style={{ height: "100%" }}>
             <ChatPanel
               message={message}
               setmessage={setmessage}
@@ -68,7 +68,7 @@ function Drawer({
               displayMessages={displayMessages}
             />
             <ChatInput message={message} setmessage={setmessage} />
-          </>
+          </div>
         )}
         {selectedTab == 1 && <ParticipantPanel />}
       </div>

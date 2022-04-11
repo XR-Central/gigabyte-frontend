@@ -12,7 +12,8 @@
 }
 .messagePanel {
   overflow-y: auto;
-  max-height: 40em;
+  height: 93%;
+  max-height: fit-content;
 }
 .Chatinput_container {
   display: flex;

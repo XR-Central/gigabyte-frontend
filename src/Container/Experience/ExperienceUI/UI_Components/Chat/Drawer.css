@@ -71,3 +71,8 @@
   width: 2em;
   cursor: pointer;
 }
+@media only screen and (max-width: 1200px) {
+  .drawer {
+    width: 100vw;
+  }
+}

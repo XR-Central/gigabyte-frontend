@@ -5,6 +5,11 @@
   gap: 1em;
   padding: 1em;
 }
+.container_participant_root {
+  overflow-y: auto;
+  max-height: fit-content;
+  height: 93%;
+}
 .name_Container {
   display: flex;
   align-items: center;
