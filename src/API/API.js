@@ -59,6 +59,7 @@ export const sendOTP = async (number) => {
     }
   );
   const jsonResult = await result.json();
+  console.log(jsonResult);
   return jsonResult;
 };
 

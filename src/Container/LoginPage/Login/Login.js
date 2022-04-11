@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import { sendOTP } from "../../../API/API";
 import { SUCCESS_CODE } from "../../../constants/constants";
 import "./Login.css";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/material.css";
 
 function Login({ setnumber, setotpsent, number, setloading, loading }) {
   const [error, seterror] = useState("");
@@ -17,28 +19,13 @@ function Login({ setnumber, setotpsent, number, setloading, loading }) {
         </span>
         <span> on your mobile number for verification</span>
       </text>
-      <div className="input_Holder">
-        <div>+91</div>
-        <input
-          onKeyUp={(e) => {
-            if (e.key == "Enter" && number != "" && !loading) {
-              setloading(true);
-              sendOTP("+91" + number).then((e) => {
-                if (e.responseCode == SUCCESS_CODE) {
-                  setotpsent(true);
-                } else {
-                  seterror(e.message);
-                }
-                setloading(false);
-              });
-            }
-          }}
-          autoFocus={true}
-          type={"number"}
-          placeholder=""
+      <div>
+        <PhoneInput
+          country={"us"}
           onChange={(e) => {
-            setnumber(e.target.value);
+            setnumber("+" + e);
           }}
+          inputClass="input_class"
         />
       </div>
       {error != "" && <text style={{ color: "#CB2626" }}>*{error} </text>}
@@ -47,7 +34,7 @@ function Login({ setnumber, setotpsent, number, setloading, loading }) {
         className="BTN custom-btn"
         onClick={() => {
           setloading(true);
-          sendOTP("+91" + number).then((e) => {
+          sendOTP(number).then((e) => {
             if (e.responseCode == SUCCESS_CODE) {
               setotpsent(true);
             } else {

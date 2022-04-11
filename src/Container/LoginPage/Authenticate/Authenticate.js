@@ -58,7 +58,7 @@ function Authenticate({
         className="BTN custom-btn"
         onClick={() => {
           setloading(true);
-          authenticateOTP("+91" + number, OTP).then((e) => {
+          authenticateOTP(number, OTP).then((e) => {
             console.log(e);
             if (e.responseCode == AUTH_SUCCESS) {
               const temp = e;
@@ -87,7 +87,7 @@ function Authenticate({
         onClick={() => {
           if (!resetDisabled) {
             setresetDisabled(true);
-            sendOTP("+91" + number).then((e) => {
+            sendOTP(number).then((e) => {
               if (e.responseCode == SUCCESS_CODE) {
                 alert(e.message);
                 setotpsent(true);

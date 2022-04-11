@@ -57,7 +57,7 @@ function UserDetails({ number, loading, setloading }) {
           }
           onClick={() => {
             setloading(true);
-            updateData(firstname, lastname, email, city, "+91" + number)
+            updateData(firstname, lastname, email, city, number)
               .then((e) => {
                 store.dispatch(ADD_USER_INFO(e));
                 navigate("/avatar");

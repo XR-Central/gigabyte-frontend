@@ -1,27 +1,9 @@
-.input_Holder {
-  display: flex;
-  justify-content: center;
-  width: 100%;
+.input_class {
+  width: 20em !important;
 }
-.input_Holder div {
-  border: 1px solid #cacad1;
-  border-top-left-radius: 1em;
-  border-bottom-left-radius: 1em;
-  height: inherit;
-  padding: 1em;
-}
-.input_Holder input {
-  border-right: 1px solid #cacad1;
-  border-top: 1px solid #cacad1;
-  border-bottom: 1px solid #cacad1;
-  border-left: 0;
-  border-top-right-radius: 1em;
-  border-bottom-right-radius: 1em;
-  width: 100%;
-  color: grey;
-  font-weight: 500;
-  font-size: 1em;
-  text-align: start;
-  letter-spacing: 0.5em;
-  padding-left: 1em !important;
+
+@media only screen and (max-width: 1200px) {
+  .input_class {
+    width: 100% !important;
+  }
 }
