@@ -20,6 +20,7 @@ function ExperienceUI({
   perspectiveChange,
   setPerspectiveChange,
   switchCam,
+  takeSelfie,
 }) {
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
@@ -183,6 +184,7 @@ function ExperienceUI({
         modalOpen={openModal}
         startAnim={startAnim}
         switchZone={switchZone}
+        takeSelfie={takeSelfie}
         setdisplayMessages={setdisplayMessages}
       />
     </div>

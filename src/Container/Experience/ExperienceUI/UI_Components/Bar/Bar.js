@@ -70,6 +70,7 @@ function Bar({
   modalOpen,
   startAnim,
   switchZone,
+  takeSelfie,
   setdisplayMessages,
 }) {
   const [shareOpen, setshareOpen] = useState(false);
@@ -157,6 +158,7 @@ function Bar({
         <button
           className="exp_BTN"
           onClick={() => {
+            takeSelfie();
             console.log("Selfie");
           }}
         >

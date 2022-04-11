@@ -359,6 +359,39 @@ class Viewer extends Component<Props, {}> {
     }
   };
 
+  takeSelfie = () => {
+    BABYLON.ScreenshotTools.CreateScreenshot(
+      this.engine,
+      this.camera,
+      {
+        width: this.engine.getRenderWidth(),
+        height: this.engine.getRenderHeight(),
+      },
+      (selfie) => {
+        this.download(selfie, "selfie.png");
+      }
+    );
+    // }).then((selfie) => {
+    //   console.log(selfie);
+    //   const blob = selfie.substr(selfie.indexOf(", ") + 1);
+    //   var img = document.createElement("img");
+    //   img.src = selfie;
+    //   BABYLON.Tools.ToBlob(img, (blob) => {
+    //     console.log(blob);
+    //     // BABYLON.Tools.Download(blob, "selfie.png");
+    //   });
+
+    //   document.body.appendChild(img);
+    // });
+  };
+
+  download = (dataurl, filename) => {
+    const link = document.createElement("a");
+    link.href = dataurl;
+    link.download = filename;
+    link.click();
+  };
+
   switchCam = () => {
     if (this.props.perspectiveChange === true) {
       this.scene.activeCamera = this.freeCamera;

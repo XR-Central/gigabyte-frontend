@@ -20,6 +20,10 @@ function Experience() {
     ref.current.switchZone(name, setdisplayMessages);
   };
 
+  const takeSelfie = () => {
+    ref.current.takeSelfie();
+  };
+
   const switchCam = () => {
     ref.current.switchCam();
   };
@@ -35,6 +39,7 @@ function Experience() {
         ref={ref}
         setPerspectiveChange={setPerspectiveChange}
         perspectiveChange={perspectiveChange}
+        takeSelfie={takeSelfie}
       />
       {isLoading && <LoadingScreen />}
       {!isLoading && (
@@ -44,6 +49,7 @@ function Experience() {
           setPerspectiveChange={setPerspectiveChange}
           perspectiveChange={perspectiveChange}
           switchCam={switchCam}
+          takeSelfie={takeSelfie}
         />
       )}
     </div>
