@@ -306,6 +306,12 @@ class Viewer extends Component<Props, {}> {
 
   switchZone = async (zoneName, setdisplayMessages) => {
     store.dispatch(UPDATE_ZONE(zoneName));
+    if (
+      zoneName === "Fan Zone" &&
+      store.getState().UserReducer.userData.Role !== "Winner"
+    ) {
+      return;
+    }
     if (zoneName == "Fan Zone") {
       LeaveChat();
       setdisplayMessages([]);
