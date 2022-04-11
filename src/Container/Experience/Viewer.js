@@ -185,6 +185,10 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((loungeAssetContainer) => {
+      const floorMesh = loungeAssetContainer.meshes.find(
+        (mesh) => mesh.name === "Floor"
+      );
+      floorMesh.material.roughness = 0.21;
       enableNavigation(loungeAssetContainer);
 
       assetContainersHolder.push({
@@ -229,22 +233,22 @@ class Viewer extends Component<Props, {}> {
 
       this.spawnInfoButton(
         productMesh1,
-        { x: 2, y: 2, z: 2 },
+        { x: 1.5, y: 1.5, z: 1.5 },
         { x: 0.6, y: 0.4, z: 0.1 }
       );
       this.spawnInfoButton(
         productMesh2,
-        { x: 1, y: 1, z: 1 },
-        { x: 0.25, y: 0.2, z: 0 }
+        { x: 0.8, y: 0.8, z: 0.8 },
+        { x: 0.2, y: 0.2, z: 0 }
       );
       this.spawnInfoButton(
         productMesh3,
-        { x: 1, y: 1, z: 1 },
-        { x: 0.25, y: 0.3, z: 0 }
+        { x: 0.8, y: 0.8, z: 0.8 },
+        { x: 0.23, y: 0.3, z: 0 }
       );
       this.spawnInfoButton(
         productMesh4,
-        { x: 1.5, y: 1.5, z: 1.5 },
+        { x: 1.2, y: 1.2, z: 1.2 },
         { x: 0.5, y: 0.4, z: 0.1 }
       );
 
@@ -418,11 +422,25 @@ class Viewer extends Component<Props, {}> {
   };
 
   spawnInfoButton = (mesh, scale, offset) => {
+    this.scene.debugLayer.show();
     const infoBTN = BABYLON.MeshBuilder.CreateDisc(
       "info",
       { radius: 0.1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
       this.scene
     );
+
+    const infoMat = new BABYLON.StandardMaterial("infoMat", this.scene);
+    const tex = new BABYLON.Texture(
+      "/Group 13007.png",
+      this.scene,
+      false,
+      false
+    );
+    infoMat.diffuseTexture = tex;
+    infoMat.opacityTexture = tex;
+    infoMat.emissiveColor = BABYLON.Color3.White();
+
+    infoBTN.material = infoMat;
 
     infoBTN.actionManager = new BABYLON.ActionManager(this.scene);
     infoBTN.actionManager.registerAction(
