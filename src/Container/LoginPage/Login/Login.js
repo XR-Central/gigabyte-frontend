@@ -21,7 +21,7 @@ function Login({ setnumber, setotpsent, number, setloading, loading }) {
       </text>
       <div>
         <PhoneInput
-          country={"us"}
+          country={"in"}
           onChange={(e) => {
             setnumber("+" + e);
           }}

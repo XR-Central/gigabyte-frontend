@@ -33,6 +33,7 @@ function ExperienceUI({
   const VideoReducer = useSelector(
     (state) => state.VideoReducer.localAgoraData
   );
+  const userCount = useSelector((state) => state.UserReducer.userCount);
 
   const [content, setcontent] = useState(null);
   const [isBottom, setisBottom] = useState(false);
@@ -147,7 +148,7 @@ function ExperienceUI({
       />
       <div className="usersCount_container">
         <img src={usersLogo} />
-        <text>100</text>
+        <text>{userCount}</text>
       </div>
       <div className="option_container">
         {/* <button

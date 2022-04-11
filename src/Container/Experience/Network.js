@@ -11,6 +11,7 @@ import {
 import Avatar from "../../assets/All in one_05.glb";
 import { session_Ended } from "../../API/API";
 import { landingUrl } from "../../constants/constants";
+import { UPDATE_USER_COUNT } from "../../redux/actions/userDataAction";
 
 const EndPoint = "https://gigabyte.metaqube.ai";
 
@@ -90,6 +91,7 @@ export const joinRoom = (scene, avatarConfig) => {
         return;
       }
       AllUsers = users;
+      store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
       AllUsers.forEach((element) => {
         if (element.userId !== user_ID) {
           spawnRemotePlayer(
@@ -151,6 +153,8 @@ export const joinRoom = (scene, avatarConfig) => {
   });
 
   socket.on("newuserjoined", ({ userId, name, avatarConfig }) => {
+    AllUsers.push({ userId: userId, name: name, avatarConfig: avatarConfig });
+    store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
     spawnRemotePlayer(userId, name, scene, avatarConfig).then(
       (remotePlayer) => {
         // remotePlayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
@@ -161,6 +165,9 @@ export const joinRoom = (scene, avatarConfig) => {
   socket.on("userleft", ({ userId }) => {
     try {
       scene.getMeshByName(userId).dispose();
+      const arr = AllUsers.filter((e) => e.userId != userId);
+      AllUsers = arr;
+      store.dispatch(UPDATE_USER_COUNT(arr.length));
     } catch (err) {
       console.log("user does not exist");
     }

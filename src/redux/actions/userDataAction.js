@@ -7,3 +7,7 @@ export const UPDATE_ZONE = (userData) => ({
   type: "UPDATE_ZONE",
   data: userData,
 });
+export const UPDATE_USER_COUNT = (userData) => ({
+  type: "UPDATE_USER_COUNT",
+  data: userData,
+});
