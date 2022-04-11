@@ -368,7 +368,11 @@ class Viewer extends Component<Props, {}> {
         height: this.engine.getRenderHeight(),
       },
       (selfie) => {
-        this.download(selfie, "selfie.png");
+        this.fade(document.getElementById("studio"), 1000);
+
+        setTimeout(() => {
+          this.download(selfie, "selfie.png");
+        }, 1250);
       }
     );
     // }).then((selfie) => {
@@ -383,6 +387,17 @@ class Viewer extends Component<Props, {}> {
 
     //   document.body.appendChild(img);
     // });
+  };
+
+  fade = (element, duration) => {
+    (function increment(value = 0) {
+      element.style.opacity = String(value);
+      if (element.style.opacity !== "1") {
+        setTimeout(() => {
+          increment(value + 0.1);
+        }, duration / 10);
+      }
+    })();
   };
 
   download = (dataurl, filename) => {
