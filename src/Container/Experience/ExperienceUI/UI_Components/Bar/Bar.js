@@ -77,6 +77,7 @@ function Bar({
   setshareOpen,
 }) {
   const Zone = useSelector((state) => state.UserReducer.zoneData);
+  const userData = useSelector((state) => state.UserReducer.userData);
 
   const Emoji = () => {
     return (
@@ -130,6 +131,7 @@ function Bar({
       {Zone == FanZoneName && (
         <div className="left_container">
           <button
+            disabled={userData.Role == "Winner"}
             className="exp_BTN"
             onClick={() => {
               toggleVideo();
@@ -147,6 +149,7 @@ function Bar({
           </button>
 
           <button
+            disabled={userData.Role == "Winner"}
             className="exp_BTN"
             style={{
               backgroundColor: audioMuted ? "white" : "#0156E1",

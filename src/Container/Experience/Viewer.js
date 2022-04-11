@@ -310,13 +310,14 @@ class Viewer extends Component<Props, {}> {
   };
 
   switchZone = async (zoneName, setdisplayMessages) => {
-    store.dispatch(UPDATE_ZONE(zoneName));
     if (
-      zoneName === FanZoneName &&
-      store.getState().UserReducer.userData.Role !== "Winner"
+      store.getState().UserReducer.userData.Role == "Visitor" &&
+      zoneName == FanZoneName
     ) {
       return;
     }
+    store.dispatch(UPDATE_ZONE(zoneName));
+    this.props.setisLoading(true);
     if (zoneName == FanZoneName) {
       LeaveChat();
       setdisplayMessages([]);
@@ -333,12 +334,7 @@ class Viewer extends Component<Props, {}> {
     }
     for (let index = 0; index < assetContainersHolder.length; index++) {
       const element = assetContainersHolder[index];
-      console.log(element.name);
-      console.log(zoneName);
-      console.log(element.name === zoneName);
-
       if (element.name === zoneName) {
-        console.log(element.name);
         assetContainersHolder.forEach((container) => {
           container.assetContainer.removeAllFromScene();
           container.assetContainer.transformNodes.forEach((node) => {
@@ -428,7 +424,7 @@ class Viewer extends Component<Props, {}> {
   };
 
   spawnInfoButton = (mesh, scale, offset) => {
-    this.scene.debugLayer.show();
+    // this.scene.debugLayer.show();
     const infoBTN = BABYLON.MeshBuilder.CreateDisc(
       "info",
       { radius: 0.1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },

@@ -47,7 +47,7 @@ function ParticipantPanel() {
             </div>
             <div className="controls_container">
               <IconButton
-                disabled={role != "admin" || Zone != FanZoneName}
+                disabled={role != "Admin" || Zone != FanZoneName}
                 onClick={() => {
                   if (e != userName) {
                     sendActionMessage({
@@ -77,7 +77,7 @@ function ParticipantPanel() {
                 )}
               </IconButton>
               <IconButton
-                disabled={role != "admin" || Zone != FanZoneName}
+                disabled={role != "Admin" || Zone != FanZoneName}
                 onClick={() => {
                   if (e != userName) {
                     sendActionMessage({
