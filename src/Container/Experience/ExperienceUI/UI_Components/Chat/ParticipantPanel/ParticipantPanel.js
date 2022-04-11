@@ -62,10 +62,14 @@ function ParticipantPanel() {
               >
                 {Zone == FanZoneName ? (
                   e != userName ? (
-                    RemotevideoReducer[e]?.videoMuted ? (
-                      <VideocamOffOutlined style={{ color: "red" }} />
+                    RemotevideoReducer[e]?.videoMuted != undefined ? (
+                      RemotevideoReducer[e]?.videoMuted ? (
+                        <VideocamOffOutlined style={{ color: "red" }} />
+                      ) : (
+                        <VideocamOutlined style={{ color: "grey" }} />
+                      )
                     ) : (
-                      <VideocamOutlined style={{ color: "grey" }} />
+                      <VideocamOffOutlined style={{ color: "red" }} />
                     )
                   ) : localagoraData.videoMuted ? (
                     <VideocamOffOutlined style={{ color: "red" }} />
@@ -92,10 +96,14 @@ function ParticipantPanel() {
               >
                 {Zone == FanZoneName ? (
                   e != userName ? (
-                    RemotevideoReducer[e]?.audioMuted ? (
-                      <MicOffOutlined style={{ color: "red" }} />
+                    RemotevideoReducer[e]?.audioMuted != undefined ? (
+                      RemotevideoReducer[e]?.audioMuted ? (
+                        <MicOffOutlined style={{ color: "red" }} />
+                      ) : (
+                        <MicOutlined style={{ color: "grey" }} />
+                      )
                     ) : (
-                      <MicOutlined style={{ color: "grey" }} />
+                      <MicOffOutlined style={{ color: "red" }} />
                     )
                   ) : localagoraData.audioMuted ? (
                     <MicOffOutlined style={{ color: "red" }} />
