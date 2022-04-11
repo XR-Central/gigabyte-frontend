@@ -106,7 +106,7 @@ function ParticipantPanel() {
                   <MicOffOutlined style={{ color: "red" }} />
                 )}
               </IconButton>
-              {e != userName && role == "admin" && (
+              {e != userName && role == "Admin" && (
                 <IconButton
                   onClick={() => {
                     sendActionMessage({

@@ -96,9 +96,9 @@ const registerListeners = () => {
       case "KICK_USER": {
         if (messageData.id === options.uid) {
           leaveCall().then(async () => {
-            LeaveChat().then(() => {
+            LeaveChat().then(async () => {
               alert("You have been Kicked");
-              kickUser(options.uid);
+              await kickUser(options.uid);
               window.location.href = landingUrl;
             });
           });
