@@ -75,6 +75,7 @@ function ExperienceUI({
     return (
       <List style={{ padding: 0, textTransform: "capitalize" }}>
         <ListItemButton
+          id="menuOption"
           button
           onClick={() => {
             setopenChat(!openChat);
@@ -83,6 +84,7 @@ function ExperienceUI({
           Chat
         </ListItemButton>
         <ListItemButton
+          id="menuOption"
           button
           onClick={() => {
             takeSelfie();
@@ -91,6 +93,7 @@ function ExperienceUI({
           Take Selfie
         </ListItemButton>
         <ListItemButton
+          id="menuOption"
           button
           onClick={() => {
             setmodalWidth("xs");
@@ -205,6 +208,7 @@ function ExperienceUI({
         setdisplayMessages={setdisplayMessages}
         shareOpen={shareOpen}
         setshareOpen={setshareOpen}
+        setisiframe={setisiframe}
       />
       <MenuComponent
         anchorEl={anchorEl}

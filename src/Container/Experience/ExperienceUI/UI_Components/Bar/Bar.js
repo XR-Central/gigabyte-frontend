@@ -72,6 +72,7 @@ function Bar({
   startAnim,
   switchZone,
   takeSelfie,
+  setisiframe,
   setdisplayMessages,
   shareOpen,
   setshareOpen,
@@ -235,6 +236,7 @@ function Bar({
           }}
           onClick={() => {
             setmodalWidth("xs");
+            setisiframe(false);
             setmodalContent(
               <Share
                 onClose={() => {

@@ -45,3 +45,11 @@
 .usersCount_container text {
   font-weight: 500;
 }
+#menuOption {
+  display: none;
+}
+@media only screen and (max-width: 1200px) {
+  #menuOption {
+    display: block;
+  }
+}
