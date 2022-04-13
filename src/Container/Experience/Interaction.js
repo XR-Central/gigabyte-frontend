@@ -1,7 +1,7 @@
 import * as BABYLON from "babylonjs";
 import { store } from "../../redux/redux";
 
-import { assetContainersHolder } from "./Viewer";
+import { assetContainersHolder, temp } from "./Viewer";
 import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
 import { switchJersey } from "./Network";
 
@@ -157,34 +157,6 @@ export const spawnJerseyButtons = async (scene) => {
 };
 
 const switchZone = (zoneName) => {
-  for (let index = 0; index < assetContainersHolder.length; index++) {
-    const element = assetContainersHolder[index];
-    if (element.name === zoneName) {
-      assetContainersHolder.forEach((container) => {
-        container.assetContainer.removeAllFromScene();
-        container.assetContainer.transformNodes.forEach((node) => {
-          if (node.name === "btnHolder") {
-            node.setEnabled(false);
-          }
-        });
-      });
-
-      element.assetContainer.addAllToScene();
-      element.assetContainer.transformNodes.forEach((node) => {
-        if (node.name === "btnHolder") {
-          node.setEnabled(true);
-        }
-      });
-      element.assetContainer.scene.cameras[0].alpha = 1.57;
-      element.assetContainer.scene.cameras[0].beta = 1.33;
-      element.assetContainer.scene.getMeshByName(
-        store.getState().UserReducer.userData.UUID
-      ).position = element.localPlayerPosition;
-      element.assetContainer.scene.getMeshByName(
-        store.getState().UserReducer.userData.UUID
-      ).rotation = element.localPlayerRotation;
-
-      return;
-    }
-  }
+  console.log(temp);
+  temp(zoneName, window.setdisplayMessages);
 };

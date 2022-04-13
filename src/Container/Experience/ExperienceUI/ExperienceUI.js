@@ -45,6 +45,8 @@ function ExperienceUI({
   const [displayMessages, setdisplayMessages] = useState([]);
   const [shareOpen, setshareOpen] = useState(false);
 
+  window["setdisplayMessages"] = setdisplayMessages;
+
   useEffect(() => {
     if (VideoReducer.audioMuted != undefined) {
       setaudioMuted(VideoReducer.audioMuted);

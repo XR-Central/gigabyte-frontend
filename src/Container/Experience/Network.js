@@ -20,7 +20,7 @@ export const socket = io(EndPoint, {
   upgrade: false,
 });
 
-let AllUsers = [];
+export let AllUsers = [];
 let currentScene = null;
 
 export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
@@ -51,11 +51,11 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
   );
 };
 
-export const joinRoom = (scene, avatarConfig) => {
+export const joinRoom = (scene, avatarConfig, room) => {
   currentScene = scene;
   const user_ID = store.getState().UserReducer.userData.UUID;
   const user_Name = store.getState().UserReducer.userData.FirstName;
-  const room_ID = store.getState().UserReducer.userData.Room_Id;
+  const room_ID = room;
   currentScene = scene;
 
   socket.on("pingCurrentPos", () => {
@@ -210,9 +210,16 @@ export const switchJersey = (jerseyUrl) => {
 };
 
 export const onAnimPlayed = (animName) => {
+  if (store.getState().UserReducer.zoneData !== "FanZone") {
+    socket.emit("emote", {
+      userId: store.getState().UserReducer.userData.UUID,
+      room: store.getState().UserReducer.userData.Room_Id,
+      animName: animName,
+    });
+  }
   socket.emit("emote", {
     userId: store.getState().UserReducer.userData.UUID,
-    room: store.getState().UserReducer.userData.Room_Id,
+    room: "FanZone",
     animName: animName,
   });
 };

@@ -26,7 +26,11 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       setCharacter(localPlayer, avatarConfig);
 
       //joinRoom
-      joinRoom(scene, avatarConfig);
+      joinRoom(
+        scene,
+        avatarConfig,
+        store.getState().UserReducer.userData.Room_Id
+      );
 
       localPlayer.scaling = new BABYLON.Vector3(0.17, 0.17, -0.17);
       localPlayer.name = "me";

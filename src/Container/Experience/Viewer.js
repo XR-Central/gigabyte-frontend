@@ -25,6 +25,7 @@ import {
   setupStadiumButton,
   setVideo,
   spawnJerseyButtons,
+  viewerRef,
 } from "./Interaction";
 
 import fanZoneVideo from "../assets/Lsg Fan Zone Video.webm";
@@ -37,10 +38,12 @@ import {
   leaveCall,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
 import { FanZoneName } from "../../constants/constants";
-import { onAnimPlayed } from "./Network";
+import { AllUsers, joinRoom, onAnimPlayed, socket } from "./Network";
 
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
+
+export let temp;
 
 type Props = {
   setisLoading: any,
@@ -72,6 +75,9 @@ class Viewer extends Component<Props, {}> {
     this.canvas = canvas;
     this.engine = engine;
     this.scene = scene;
+
+    temp = this.switchZone;
+
     this.setupCamera();
     this.setupLights();
     this.setupStudio();
@@ -239,22 +245,26 @@ class Viewer extends Component<Props, {}> {
       this.spawnInfoButton(
         productMesh1,
         { x: 1.5, y: 1.5, z: 1.5 },
-        { x: 0.6, y: 0.4, z: 0.1 }
+        { x: 0.6, y: 0.4, z: 0.1 },
+        "https://gigabyte-model-products.web.app/F048Monitor.html"
       );
       this.spawnInfoButton(
         productMesh2,
         { x: 0.8, y: 0.8, z: 0.8 },
-        { x: 0.2, y: 0.2, z: 0 }
+        { x: 0.2, y: 0.2, z: 0 },
+        "https://gigabyte-model-products.web.app/Aero16.html"
       );
       this.spawnInfoButton(
         productMesh3,
         { x: 0.8, y: 0.8, z: 0.8 },
-        { x: 0.23, y: 0.3, z: 0 }
+        { x: 0.23, y: 0.3, z: 0 },
+        "https://gigabyte-model-products.web.app/Aorus15.html"
       );
       this.spawnInfoButton(
         productMesh4,
         { x: 1.2, y: 1.2, z: 1.2 },
-        { x: 0.5, y: 0.4, z: 0.1 }
+        { x: 0.5, y: 0.4, z: 0.1 },
+        "https://gigabyte-model-products.web.app/FV43UMonitor.html"
       );
 
       //video
@@ -327,6 +337,17 @@ class Viewer extends Component<Props, {}> {
       setdisplayMessages([]);
       await joinChat("FanZone");
       await joinCall("FanZone");
+      socket.disconnect();
+      await Promise.all(
+        AllUsers.forEach((user) => {
+          this.scene.getMeshByName(user.userId)?.dispose();
+        })
+      );
+
+      AllUsers = [];
+
+      joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
+
       this.zoneCallJoined = true;
     } else if (this.zoneCallJoined) {
       const roomid = store.getState().UserReducer.userData.Room_Id;
@@ -334,6 +355,16 @@ class Viewer extends Component<Props, {}> {
       await LeaveChat();
       setdisplayMessages([]);
       await joinChat(roomid);
+      socket.disconnect();
+      await Promise.all(
+        AllUsers.forEach((user) => {
+          this.scene.getMeshByName(user.userId)?.dispose();
+        })
+      );
+
+      AllUsers = [];
+
+      joinRoom(this.scene, store.getState().AvatarReducer, roomid);
       this.zoneCallJoined = false;
     }
     for (let index = 0; index < assetContainersHolder.length; index++) {
@@ -431,11 +462,10 @@ class Viewer extends Component<Props, {}> {
     this.props.setopenModal(true);
     this.props.setisiframe(true);
     this.props.setmodalWidth("md");
-    this.props.setmodalContent("https://www.youtube.com/embed/6w3X57PHGJ0");
+    this.props.setmodalContent(url);
   };
 
-  spawnInfoButton = (mesh, scale, offset) => {
-    // this.scene.debugLayer.show();
+  spawnInfoButton = (mesh, scale, offset, url) => {
     const infoBTN = BABYLON.MeshBuilder.CreateDisc(
       "info",
       { radius: 0.1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
@@ -456,10 +486,9 @@ class Viewer extends Component<Props, {}> {
     infoBTN.material = infoMat;
     infoBTN.actionManager = new BABYLON.ActionManager(this.scene);
     infoBTN.actionManager.registerAction(
-      new BABYLON.ExecuteCodeAction(
-        BABYLON.ActionManager.OnPickTrigger,
-        this.openModal
-      )
+      new BABYLON.ExecuteCodeAction(BABYLON.ActionManager.OnPickTrigger, () => {
+        this.openModal(url);
+      })
     );
 
     infoBTN.parent = mesh;
