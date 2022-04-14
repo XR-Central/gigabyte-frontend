@@ -134,7 +134,18 @@ function ExperienceUI({
         >
           Tutorial
         </ListItemButton>
-        <ListItemButton button>Help</ListItemButton>
+        <ListItemButton
+          button
+          onClick={() => {
+            setmodalWidth("md");
+            setmodalContent("https://pc-building-game.web.app");
+            setopenModal(true);
+            setisiframe(true);
+          }}
+        >
+          PC Building Game
+        </ListItemButton>
+        <ListItemButton>Help</ListItemButton>
       </List>
     );
   };
