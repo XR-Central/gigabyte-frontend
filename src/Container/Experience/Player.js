@@ -29,6 +29,7 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
       localPlayer.animations[0].play(true);
+      console.log(localPlayer.animations);
       setCharacter(localPlayer, avatarConfig);
 
       //joinRoom

@@ -4,14 +4,14 @@
       "Beard": 5,
       "Eyeglass": 4,
       "Hair": 10,
-      "Top": 5,
+      "Top": 6,
       "Bottom": 1
     },
     "Female": {
       "Beard": 0,
       "Eyeglass": 4,
       "Hair": 5,
-      "Top": 5,
+      "Top": 6,
       "Bottom": 1
     }
   }

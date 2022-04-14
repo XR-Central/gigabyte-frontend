@@ -13,6 +13,7 @@ import Tutorial from "./UI_Components/Tutorial/Tutorial";
 import Share from "./UI_Components/Share/Share";
 
 import { useSnackbar } from "notistack";
+import { store } from "../../../redux/redux";
 
 function ExperienceUI({
   startAnim,
@@ -137,8 +138,9 @@ function ExperienceUI({
         <ListItemButton
           button
           onClick={() => {
-            setmodalWidth("md");
-            setmodalContent("https://pc-building-game.web.app");
+            const userid = store.getState().UserReducer.userData.UUID;
+            setmodalWidth("lg");
+            setmodalContent(`https://pc-building-game.web.app?uid=${userid}`);
             setopenModal(true);
             setisiframe(true);
           }}

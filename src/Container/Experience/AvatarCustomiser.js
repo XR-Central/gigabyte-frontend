@@ -18,7 +18,6 @@ class AvatarCustomiser extends Component<Props, {}> {
     this.camera = "";
     this.light = "";
     this.state = {};
-    this.animationGroups = [];
 
     this.genders = [
       {
@@ -88,8 +87,7 @@ class AvatarCustomiser extends Component<Props, {}> {
         mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
         mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
-        this.animationGroups = animationGroups;
-        mesh[0].animations.push(...this.animationGroups);
+        mesh[0].animations.push(...animationGroups);
         mesh[0].animations[0].play(true);
         const shadow = BABYLON.MeshBuilder.CreateDisc(
           "shadow",
@@ -118,8 +116,7 @@ class AvatarCustomiser extends Component<Props, {}> {
         mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
         mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
-        this.animationGroups = animationGroups;
-        mesh[0].animations.push(...this.animationGroups);
+        mesh[0].animations.push(...animationGroups);
         mesh[0].animations[0].play(true);
         const shadow = BABYLON.MeshBuilder.CreateDisc(
           "shadow",
@@ -130,6 +127,7 @@ class AvatarCustomiser extends Component<Props, {}> {
         shadow.rotation = new BABYLON.Vector3(Math.PI / 2, Math.PI, 0);
         const shadowMat = new BABYLON.StandardMaterial("shadowMat", this.scene);
         shadow.material = shadowMat;
+        this.Holder = mesh[0];
         this.resetCharacter();
       }
     );

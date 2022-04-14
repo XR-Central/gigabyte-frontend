@@ -71,6 +71,7 @@ class Viewer extends Component<Props, {}> {
     this.camera = "";
     this.freeCamera = "";
     this.light = "";
+    this.music = "";
     this.zoneCallJoined = false;
 
     this.state = {};
@@ -280,6 +281,8 @@ class Viewer extends Component<Props, {}> {
         "https://gigabyte-model-products.web.app/FV43UMonitor.html"
       );
 
+      this.startBackgroundMusic();
+
       //video
       let videoPlane = loungeAssetContainer.meshes.find(
         (x) => x.name === "Landscape_02"
@@ -389,9 +392,14 @@ class Viewer extends Component<Props, {}> {
       joinRoom(this.scene, store.getState().AvatarReducer, roomid);
       this.zoneCallJoined = false;
     }
+
+    if (zoneName === "Stadium") {
+      this.startBackgroundMusic();
+    }
     for (let index = 0; index < assetContainersHolder.length; index++) {
       const element = assetContainersHolder[index];
       if (element.name === zoneName) {
+        this.music.stop();
         assetContainersHolder.forEach((container) => {
           container.assetContainer.removeAllFromScene();
           container.assetContainer.transformNodes.forEach((node) => {
@@ -480,11 +488,26 @@ class Viewer extends Component<Props, {}> {
     }
   };
 
+  startBackgroundMusic = () => {
+    this.music = new BABYLON.Sound(
+      "Music",
+      "StadiumCrowd_cXy4P_01.wav",
+      this.scene,
+      null,
+      {
+        loop: true,
+        autoplay: true,
+      }
+    );
+
+    this.music.play();
+  };
+
   openModal = (url) => {
-    this.props.setopenModal(true);
+    this.props.setmodalContent(url);
     this.props.setisiframe(true);
     this.props.setmodalWidth("md");
-    this.props.setmodalContent(url);
+    this.props.setopenModal(true);
   };
 
   spawnInfoButton = (mesh, scale, offset, url) => {
