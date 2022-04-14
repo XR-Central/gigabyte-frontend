@@ -348,6 +348,10 @@ class Viewer extends Component<Props, {}> {
       store.getState().UserReducer.userData.Role == "Visitor" &&
       zoneName == FanZoneName
     ) {
+      window.enqueueSnackbar("Access Denied !", {
+        variant: "info",
+        autoHideDuration: 2000,
+      });
       return;
     }
     store.dispatch(UPDATE_ZONE(zoneName));

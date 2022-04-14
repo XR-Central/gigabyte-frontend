@@ -12,6 +12,8 @@ import DialogBox from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
 import Share from "./UI_Components/Share/Share";
 
+import { useSnackbar } from "notistack";
+
 function ExperienceUI({
   startAnim,
   switchZone,
@@ -45,6 +47,8 @@ function ExperienceUI({
   const [displayMessages, setdisplayMessages] = useState([]);
   const [shareOpen, setshareOpen] = useState(false);
 
+  const { enqueueSnackbar } = useSnackbar();
+
   window["setdisplayMessages"] = setdisplayMessages;
 
   useEffect(() => {
@@ -59,6 +63,10 @@ function ExperienceUI({
       setvideoMuted(true);
     }
   }, [VideoReducer]);
+
+  useEffect(() => {
+    window["enqueueSnackbar"] = enqueueSnackbar;
+  }, []);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
