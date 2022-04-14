@@ -216,8 +216,12 @@ class AvatarCustomiser extends Component<Props, {}> {
   };
 
   changeSkinColor = (color) => {
-    this.scene.getMaterialByName("skin").albedoColor =
-      BABYLON.Color3.FromHexString(color).toLinearSpace();
+    this.Holder._children[0].getChildren().forEach((mesh) => {
+      if (mesh.name === "body_New") {
+        mesh.material.albedoColor =
+          BABYLON.Color3.FromHexString(color).toLinearSpace();
+      }
+    });
   };
 
   render() {
