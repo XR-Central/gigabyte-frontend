@@ -27,31 +27,31 @@ import { useSelector } from "react-redux";
 const reactions = [
   {
     name: "Victory",
-    anim: "victory ",
+    anim: "Victory Idle",
   },
   {
     name: "Dance",
-    anim: "twerk",
+    anim: "Dancing Twerk",
   },
   {
     name: "Hiphop",
-    anim: "hip hop",
+    anim: "Hip Hop Dancing",
   },
   {
     name: "Jumping jacks",
-    anim: "jumping jacks",
+    anim: "Jumping Jacks",
   },
   {
     name: "Reaction",
-    anim: "reaction",
+    anim: "Reacting",
   },
   {
     name: "Clap",
-    anim: "clapping",
+    anim: "Standing Clap",
   },
   {
     name: "Taunt",
-    anim: "taunt ",
+    anim: "Taunt Gesture",
   },
 ];
 

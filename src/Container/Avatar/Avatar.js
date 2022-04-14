@@ -133,19 +133,19 @@ export default function Avatar() {
               <button
                 onClick={() => {
                   setselectedProperty("Gender");
+                  let temp = indexes.Gender;
+
                   const length = Object.keys(data["Gender"]).length;
                   if (indexes.Gender < length - 1) {
-                    let temp = indexes.Gender;
                     temp += 1;
                     indexes.Gender = temp;
                   } else {
-                    let temp = indexes.Gender;
                     temp -= 1;
                     indexes.Gender = temp;
                   }
-                  setGenderIndex(indexes.Gender);
+                  setGenderIndex(temp);
                   resetIndexes();
-                  switchProps(selectedProperty, genderIndex);
+                  switchProps("Gender", temp);
                 }}
               >
                 <img

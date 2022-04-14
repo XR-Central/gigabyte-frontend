@@ -1,6 +1,5 @@
 import * as BABYLON from "babylonjs";
 import { store } from "../../redux/redux";
-import Avatar from "../../assets/All in one_05.glb";
 import { stopNavigation } from "./Navigation";
 
 import { joinRoom } from "./Network";
@@ -14,14 +13,22 @@ export let importedanimationGroups = [];
 export let localPlayer;
 
 export const spawnLocalPlayer = (userid, camera, scene) => {
-  BABYLON.SceneLoader.ImportMeshAsync("", Avatar, "", scene, null).then(
+  const avatarConfig = store.getState().AvatarReducer;
+  let gender = null;
+  if (avatarConfig.Gender === 0) {
+    gender = "male.glb";
+  } else {
+    gender = "female.glb";
+  }
+
+  BABYLON.SceneLoader.ImportMeshAsync("", "/", gender, scene, null).then(
     (loadedMesh) => {
       //set config
-      const avatarConfig = store.getState().AvatarReducer;
 
       localPlayer = loadedMesh.meshes[0];
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
+      console.log(localPlayer.animations);
       localPlayer.animations[0].play(true);
       setCharacter(localPlayer, avatarConfig);
 
@@ -49,7 +56,8 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       camera.lockedTarget = colliderMesh;
       freeCam.parent = colliderMesh;
       camera.radius = 7.135;
-      camera.beta = 1.23;
+      camera.beta = 1.164;
+      camera.alpha = 1.54;
 
       // scene.getAnimationGroupByName("idle").play(true);
     }
@@ -238,7 +246,7 @@ export const inputController = (camera, scene) => {
         cameraForwardRayPosition.z * 0.2
       )
     );
-    const runningAnim = localPlayer.animations[5];
+    const runningAnim = localPlayer.animations[7];
     runningAnim.play(false);
   }
   if (inputMap["s"] || inputMap["S"]) {

@@ -1,12 +1,18 @@
 {
   "Gender": {
     "Male": {
-      "Beard": 1,
+      "Beard": 5,
       "Eyeglass": 4,
       "Hair": 10,
-      "Top": 4,
+      "Top": 5,
       "Bottom": 1
     },
-    "Female": {}
+    "Female": {
+      "Beard": 0,
+      "Eyeglass": 4,
+      "Hair": 7,
+      "Top": 4,
+      "Bottom": 1
+    }
   }
 }

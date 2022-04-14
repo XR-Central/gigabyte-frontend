@@ -5,7 +5,6 @@ import "babylonjs-loaders";
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
 import { SceneLoader } from "babylonjs";
-import BaseModel from "../../assets/All in one_05.glb";
 
 type Props = {};
 
@@ -20,6 +19,16 @@ class AvatarCustomiser extends Component<Props, {}> {
     this.light = "";
     this.state = {};
     this.animationGroups = [];
+
+    this.genders = [
+      {
+        root: "",
+      },
+      {
+        root: "",
+      },
+    ];
+
     this.selectedProps = {
       Gender: 0,
       Beard: 0,
@@ -71,10 +80,12 @@ class AvatarCustomiser extends Component<Props, {}> {
   loadModel = () => {
     SceneLoader.ImportMesh(
       "",
-      BaseModel,
-      "",
+      "/",
+      "male.glb",
       this.scene,
       (mesh, particleSystems, skeleton, animationGroups) => {
+        this.genders[0].root = mesh[0];
+        console.log(this.genders);
         mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
         mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
@@ -91,6 +102,35 @@ class AvatarCustomiser extends Component<Props, {}> {
         const shadowMat = new BABYLON.StandardMaterial("shadowMat", this.scene);
         shadow.material = shadowMat;
         this.Holder = mesh[0];
+        this.resetCharacter();
+      }
+    );
+
+    SceneLoader.ImportMesh(
+      "",
+      "/",
+      "female.glb",
+      this.scene,
+      (mesh, particleSystems, skeleton, animationGroups) => {
+        this.genders[1].root = mesh[0];
+
+        mesh[0].setEnabled(false);
+
+        mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
+        mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
+        mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
+        this.animationGroups = animationGroups;
+        mesh[0].animations.push(...this.animationGroups);
+        mesh[0].animations[0].play(true);
+        const shadow = BABYLON.MeshBuilder.CreateDisc(
+          "shadow",
+          { radius: 7 },
+          this.scene
+        );
+        shadow.parent = mesh[0];
+        shadow.rotation = new BABYLON.Vector3(Math.PI / 2, Math.PI, 0);
+        const shadowMat = new BABYLON.StandardMaterial("shadowMat", this.scene);
+        shadow.material = shadowMat;
         this.resetCharacter();
       }
     );
@@ -139,22 +179,40 @@ class AvatarCustomiser extends Component<Props, {}> {
   };
 
   switchProps = (propName, i) => {
+    console.log(propName, i);
+    if (propName === "Gender") {
+      this.genders[i].root.setEnabled(true);
+      this.Holder.setEnabled(false);
+      this.Holder = this.genders[i].root;
+      this.resetCharacter();
+      return;
+    }
     // this.Holder.getChildMeshes().forEach((ch_mesh) => {
     //   if (ch_mesh.name == propName + `_${this.selectedProps[propName]}`) {
     //     ch_mesh.setEnabled(false);
     //   }
     // });
-    let propMesh =
-      this.scene.getMeshByName(`${propName}_${this.selectedProps[propName]}`) ||
-      this.scene.getTransformNodeByName(
-        `${propName}_${this.selectedProps[propName]}`
-      );
-    propMesh.setEnabled(false);
-    this.selectedProps[propName] = i;
-    propMesh =
-      this.scene.getMeshByName(`${propName}_${i}`) ||
-      this.scene.getTransformNodeByName(`${propName}_${i}`);
-    propMesh.setEnabled(true);
+    this.Holder._children[0].getChildren().forEach((mesh) => {
+      if (mesh.name === `${propName}_${this.selectedProps[propName]}`) {
+        mesh.setEnabled(false);
+        this.selectedProps[propName] = i;
+      }
+
+      if (mesh.name === `${propName}_${i}`) {
+        mesh.setEnabled(true);
+      }
+    });
+
+    // this.scene.getMeshByName(`${propName}_${this.selectedProps[propName]}`) ||
+    //   this.scene.getTransformNodeByName(
+    //     `${propName}_${this.selectedProps[propName]}`
+    //   );
+    // propMesh.setEnabled(false);
+    // this.selectedProps[propName] = i;
+    // propMesh =
+    //   this.scene.getMeshByName(`${propName}_${i}`) ||
+    //   this.scene.getTransformNodeByName(`${propName}_${i}`);
+    // propMesh.setEnabled(true);
   };
 
   changeSkinColor = (color) => {

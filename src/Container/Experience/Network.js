@@ -91,6 +91,7 @@ export const joinRoom = (scene, avatarConfig, room) => {
         return;
       }
       AllUsers = users;
+      console.log(AllUsers);
       store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
       AllUsers.forEach((element) => {
         if (element.userId !== user_ID) {

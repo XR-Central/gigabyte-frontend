@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Stadium from "../../assets/Stadium _01_Updated_090424_Test.glb";
+import Stadium from "../../assets/Stadium_140422.glb";
 import Lounge from "../../assets/Experience Lounge.glb";
 import FanZone from "../../assets/meetngreet1.glb";
 
@@ -38,7 +38,13 @@ import {
   leaveCall,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
 import { FanZoneName } from "../../constants/constants";
-import { AllUsers, joinRoom, onAnimPlayed, socket } from "./Network";
+import {
+  AllUsers,
+  joinRoom,
+  localUserLeave,
+  onAnimPlayed,
+  socket,
+} from "./Network";
 
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
@@ -147,13 +153,14 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((assetContainer) => {
+      assetContainer.meshes[0].position = new BABYLON.Vector3(0, 0, 0);
       assetContainersHolder.push({
         name: "Stadium",
         assetContainer: assetContainer,
-        cameraPosition: new BABYLON.Vector3(-5, 15, 250),
+        // cameraPosition: new BABYLON.Vector3(-5, 15, 250),
         cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
-        cameraAlpha: 1.57,
-        cameraBeta: 1.09,
+        cameraAlpha: 1.54,
+        cameraBeta: 1.164,
         localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
         localPlayerRotation: new BABYLON.Vector3.Zero(),
         localPlayerMaxHeight: 7.2,
@@ -196,6 +203,12 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((loungeAssetContainer) => {
+      loungeAssetContainer.meshes[0].position = new BABYLON.Vector3(
+        200,
+        0,
+        200
+      );
+
       const floorMesh = loungeAssetContainer.meshes.find(
         (mesh) => mesh.name === "Floor"
       );
@@ -206,7 +219,7 @@ class Viewer extends Component<Props, {}> {
         name: "Experience Lounge",
         assetContainer: loungeAssetContainer,
 
-        localPlayerPosition: new BABYLON.Vector3(-0.34, 1.2, 21),
+        localPlayerPosition: new BABYLON.Vector3(200, 1.2, 220),
         localPlayerRotation: new BABYLON.Vector3(0, 0, 0),
         cameraAlpha: 1.571,
         cameraBeta: 1.281,
@@ -287,6 +300,11 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       () => {}
     ).then((fanzoneAssetContainer) => {
+      // fanzoneAssetContainer.meshes[0].position = new BABYLON.Vector3(
+      //   500,
+      //   0,
+      //   500
+      // );
       enableNavigation(fanzoneAssetContainer);
 
       assetContainersHolder.push({
@@ -324,6 +342,8 @@ class Viewer extends Component<Props, {}> {
   };
 
   switchZone = async (zoneName, setdisplayMessages) => {
+    console.log(AllUsers);
+
     if (
       store.getState().UserReducer.userData.Role == "Visitor" &&
       zoneName == FanZoneName
@@ -333,29 +353,30 @@ class Viewer extends Component<Props, {}> {
     store.dispatch(UPDATE_ZONE(zoneName));
     this.props.setisLoading(true);
     if (zoneName == FanZoneName) {
+      console.log("0");
       LeaveChat();
       setdisplayMessages([]);
       await joinChat("FanZone");
       await joinCall("FanZone");
-      socket.disconnect();
-      await Promise.all(
-        AllUsers.forEach((user) => {
+      localUserLeave();
+      if (AllUsers !== undefined) {
+        AllUsers.forEach((user, i) => {
           this.scene.getMeshByName(user.userId)?.dispose();
-        })
-      );
-
-      AllUsers = [];
+          AllUsers.splice(i, 1);
+        });
+      }
 
       joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
 
       this.zoneCallJoined = true;
     } else if (this.zoneCallJoined) {
+      console.log("1");
       const roomid = store.getState().UserReducer.userData.Room_Id;
       await leaveCall();
       await LeaveChat();
       setdisplayMessages([]);
       await joinChat(roomid);
-      socket.disconnect();
+      localUserLeave();
       await Promise.all(
         AllUsers.forEach((user) => {
           this.scene.getMeshByName(user.userId)?.dispose();
