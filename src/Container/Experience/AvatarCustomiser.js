@@ -85,7 +85,6 @@ class AvatarCustomiser extends Component<Props, {}> {
       this.scene,
       (mesh, particleSystems, skeleton, animationGroups) => {
         this.genders[0].root = mesh[0];
-        console.log(this.genders);
         mesh[0].position = new BABYLON.Vector3(-5, -1.5, 0);
         mesh[0].rotation = new BABYLON.Vector3(0, -Math.PI / 2, 0);
         mesh[0].scaling = new BABYLON.Vector3(0.15, 0.15, -0.2);
@@ -179,7 +178,6 @@ class AvatarCustomiser extends Component<Props, {}> {
   };
 
   switchProps = (propName, i) => {
-    console.log(propName, i);
     if (propName === "Gender") {
       this.genders[i].root.setEnabled(true);
       this.Holder.setEnabled(false);

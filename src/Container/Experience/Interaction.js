@@ -157,6 +157,5 @@ export const spawnJerseyButtons = async (scene) => {
 };
 
 const switchZone = (zoneName) => {
-  console.log(temp);
   temp(zoneName, window.setdisplayMessages);
 };

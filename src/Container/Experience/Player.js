@@ -28,7 +28,6 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       localPlayer = loadedMesh.meshes[0];
       importedanimationGroups = loadedMesh.animationGroups;
       localPlayer.animations.push(...importedanimationGroups);
-      console.log(localPlayer.animations);
       localPlayer.animations[0].play(true);
       setCharacter(localPlayer, avatarConfig);
 
@@ -246,6 +245,9 @@ export const inputController = (camera, scene) => {
         cameraForwardRayPosition.z * 0.2
       )
     );
+
+    localPlayer.animations[localPlayer["currentAnim"]]?.stop();
+
     const runningAnim = localPlayer.animations[7];
     runningAnim.play(false);
   }
@@ -253,6 +255,7 @@ export const inputController = (camera, scene) => {
     localPlayer.parent.moveWithCollisions(
       localPlayer.forward.scaleInPlace(-0.15)
     );
+
     const runningBackwards = localPlayer.animations[6];
     runningBackwards.play(false);
   }

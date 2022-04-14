@@ -87,6 +87,8 @@ export const pointerEvents = (scene, camera) => {
                 pointerInfo.pickInfo.pickedPoint.z
               );
 
+              localPlayer.animations[localPlayer["currentAnim"]]?.stop();
+
               break;
             }
           }

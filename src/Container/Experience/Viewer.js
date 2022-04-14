@@ -332,6 +332,7 @@ class Viewer extends Component<Props, {}> {
       if (element.name === animName) {
         element.play(false);
         onAnimPlayed(animName);
+        localPlayer["currentAnim"] = index;
         element.onAnimationGroupEndObservable.add(() => {
           localPlayer.animations[0].play(true);
         });
@@ -342,8 +343,6 @@ class Viewer extends Component<Props, {}> {
   };
 
   switchZone = async (zoneName, setdisplayMessages) => {
-    console.log(AllUsers);
-
     if (
       store.getState().UserReducer.userData.Role == "Visitor" &&
       zoneName == FanZoneName
@@ -357,7 +356,6 @@ class Viewer extends Component<Props, {}> {
     store.dispatch(UPDATE_ZONE(zoneName));
     this.props.setisLoading(true);
     if (zoneName == FanZoneName) {
-      console.log("0");
       LeaveChat();
       setdisplayMessages([]);
       await joinChat("FanZone");
@@ -374,7 +372,6 @@ class Viewer extends Component<Props, {}> {
 
       this.zoneCallJoined = true;
     } else if (this.zoneCallJoined) {
-      console.log("1");
       const roomid = store.getState().UserReducer.userData.Room_Id;
       await leaveCall();
       await LeaveChat();

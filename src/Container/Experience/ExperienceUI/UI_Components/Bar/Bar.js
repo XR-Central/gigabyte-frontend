@@ -169,7 +169,6 @@ function Bar({
           id="mobiledisable"
           onClick={() => {
             takeSelfie();
-            console.log("Selfie");
           }}
         >
           {<img style={{ width: "18px" }} src={camera} />}
