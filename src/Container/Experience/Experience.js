@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import { joinChat } from "../../Agora/AgoraChatService/agoraChat";
+import { getleaderBoard } from "../../API/API";
+import { GET_LEADERBOARD } from "../../redux/actions/userDataAction";
 import { store } from "../../redux/redux";
 import LoadingScreen from "../LoadingScreen/LoadingScreen";
 import ExperienceUI from "./ExperienceUI/ExperienceUI";
@@ -13,6 +16,7 @@ function Experience() {
   const [width, setwidth] = useState(null);
   const [modalWidth, setmodalWidth] = useState("md");
   const [isiframe, setisiframe] = useState(false);
+  const userDataReducer = useSelector((state) => state.UserReducer.userData);
 
   const onClose = () => {
     setopenModal(false);
@@ -21,6 +25,13 @@ function Experience() {
     <Tutorial onClose={onClose} />
   );
 
+  useEffect(() => {
+    if (isiframe && modalContent.includes("https://pc-building-game.web.app")) {
+      getleaderBoard(userDataReducer.UUID).then((e) => {
+        store.dispatch(GET_LEADERBOARD(e));
+      });
+    }
+  }, [openModal]);
   const ref = useRef();
 
   const startAnim = (name) => {
@@ -40,8 +51,10 @@ function Experience() {
   };
 
   useEffect(() => {
-    // joinCall(store.getState().UserReducer.userData.Room_Id);
     joinChat(store.getState().UserReducer.userData.Room_Id);
+    getleaderBoard(userDataReducer.UUID).then((e) => {
+      store.dispatch(GET_LEADERBOARD(e));
+    });
   }, []);
   return (
     <div>

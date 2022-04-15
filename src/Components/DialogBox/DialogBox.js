@@ -1,7 +1,8 @@
 import { Dialog } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import "./DialogBox.css";
 import CloseIcon from "@mui/icons-material/Close";
+import { useSelector } from "react-redux";
 
 function DialogBox({
   Content,
@@ -11,6 +12,7 @@ function DialogBox({
   iframe,
   setopen,
 }) {
+  const userDataReducer = useSelector((state) => state.UserReducer.userData);
   return (
     <Dialog
       maxWidth={maxWidth ? maxWidth : "xs"}

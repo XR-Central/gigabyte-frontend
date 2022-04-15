@@ -8,7 +8,7 @@ import MenuComponent from "../../../Components/Menu/Menu";
 import { List, ListItemButton } from "@mui/material";
 import optionsSelected from "./assets/optionsSelected.png";
 import usersLogo from "./assets/usersLogo.png";
-import DialogBox from "../../../Components/DialogBox/DialogBox";
+import DialogBox, { setonClose } from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
 import Share from "./UI_Components/Share/Share";
 import LeaderBoard from "./UI_Components/LeaderBoard/LeaderBoard";
@@ -19,9 +19,6 @@ import { store } from "../../../redux/redux";
 function ExperienceUI({
   startAnim,
   switchZone,
-  perspectiveChange,
-  setPerspectiveChange,
-  switchCam,
   setopenModal,
   openModal,
   takeSelfie,
@@ -152,18 +149,21 @@ function ExperienceUI({
         >
           Tutorial
         </ListItemButton>
-        <ListItemButton
-          button
-          onClick={() => {
-            const userid = store.getState().UserReducer.userData.UUID;
-            setmodalWidth("lg");
-            setmodalContent(`https://pc-building-game.web.app?uid=${userid}`);
-            setopenModal(true);
-            setisiframe(true);
-          }}
-        >
-          PC Building Game
-        </ListItemButton>
+        {store.getState().UserReducer.leaderBoard?.UserData.totalScore ==
+          999999999 && (
+          <ListItemButton
+            button
+            onClick={() => {
+              const userid = store.getState().UserReducer.userData.UUID;
+              setmodalWidth("lg");
+              setmodalContent(`https://pc-building-game.web.app?uid=${userid}`);
+              setopenModal(true);
+              setisiframe(true);
+            }}
+          >
+            PC Building Game
+          </ListItemButton>
+        )}
         <ListItemButton>Help</ListItemButton>
       </List>
     );

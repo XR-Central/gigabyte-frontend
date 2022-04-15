@@ -6,10 +6,6 @@ import { getleaderBoard } from "../../../../../API/API";
 import { store } from "../../../../../redux/redux";
 import { GET_LEADERBOARD } from "../../../../../redux/actions/userDataAction";
 
-const test = [
-  { Rank: 1, Name: "Surender", Time: "1" },
-  { Rank: 2, Name: "Hardik", Time: "2" },
-];
 export default function LeaderBoard({ onClose }) {
   const userDataReducer = useSelector((state) => state.UserReducer.userData);
   const leaderBoardReducer = useSelector(
@@ -19,7 +15,6 @@ export default function LeaderBoard({ onClose }) {
   useEffect(() => {
     getleaderBoard(userDataReducer.UUID).then((e) => {
       store.dispatch(GET_LEADERBOARD(e));
-      console.log(leaderBoardReducer[0]);
     });
   }, []);
   return (
@@ -37,20 +32,23 @@ export default function LeaderBoard({ onClose }) {
         <div className="leaderboard_columns">
           <header>RANK</header>
           <div className="leaderboard_columns">
-            {leaderBoardReducer?.map((e) => (
-              <text
-                style={{
-                  color:
-                    userDataReducer.FirstName == e.FirstName
-                      ? "#EB5A02"
-                      : "#757575",
-                  fontWeight:
-                    userDataReducer.FirstName == e.FirstName ? "bold" : 400,
-                }}
-              >
-                {e.UserRank}
-              </text>
-            ))}
+            {leaderBoardReducer?.map(
+              (e) =>
+                e.totalScore !== 999999999 && (
+                  <text
+                    style={{
+                      color:
+                        userDataReducer.FirstName == e.FirstName
+                          ? "#EB5A02"
+                          : "#757575",
+                      fontWeight:
+                        userDataReducer.FirstName == e.FirstName ? "bold" : 400,
+                    }}
+                  >
+                    {e.UserRank}
+                  </text>
+                )
+            )}
             {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
               10 && (
               <text
@@ -67,20 +65,23 @@ export default function LeaderBoard({ onClose }) {
         <div className="leaderboard_columns">
           <header>NAME</header>
           <div className="leaderboard_columns">
-            {leaderBoardReducer?.map((e) => (
-              <text
-                style={{
-                  color:
-                    userDataReducer.FirstName == e.FirstName
-                      ? "#EB5A02"
-                      : "#757575",
-                  fontWeight:
-                    userDataReducer.FirstName == e.FirstName ? "bold" : 400,
-                }}
-              >
-                {e.FirstName}
-              </text>
-            ))}
+            {leaderBoardReducer?.map(
+              (e) =>
+                e.totalScore !== 999999999 && (
+                  <text
+                    style={{
+                      color:
+                        userDataReducer.FirstName == e.FirstName
+                          ? "#EB5A02"
+                          : "#757575",
+                      fontWeight:
+                        userDataReducer.FirstName == e.FirstName ? "bold" : 400,
+                    }}
+                  >
+                    {e.FirstName}
+                  </text>
+                )
+            )}
             {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
               10 && (
               <text
@@ -97,22 +98,25 @@ export default function LeaderBoard({ onClose }) {
         <div className="leaderboard_columns">
           <header>TIME</header>
           <div className="leaderboard_columns">
-            {leaderBoardReducer?.map((e) => (
-              <text
-                style={{
-                  color:
-                    userDataReducer.FirstName == e.FirstName
-                      ? "#EB5A02"
-                      : "#757575",
-                  fontWeight:
-                    userDataReducer.FirstName == e.FirstName ? "bold" : 400,
-                }}
-              >
-                {Math.floor(e.totalScore / 60)}m :
-                {Math.floor(e.totalScore % 60)}s :
-                {Math.floor((e.totalScore * 100) % 99)}ms
-              </text>
-            ))}
+            {leaderBoardReducer?.map(
+              (e) =>
+                e.totalScore !== 999999999 && (
+                  <text
+                    style={{
+                      color:
+                        userDataReducer.FirstName == e.FirstName
+                          ? "#EB5A02"
+                          : "#757575",
+                      fontWeight:
+                        userDataReducer.FirstName == e.FirstName ? "bold" : 400,
+                    }}
+                  >
+                    {Math.floor(e.totalScore / 60)}m :
+                    {Math.floor(e.totalScore % 60)}s :
+                    {Math.floor((e.totalScore * 100) % 99)}ms
+                  </text>
+                )
+            )}
             {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
               10 && (
               <text
