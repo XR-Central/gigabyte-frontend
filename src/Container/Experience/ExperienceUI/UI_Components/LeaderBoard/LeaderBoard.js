@@ -108,7 +108,9 @@ export default function LeaderBoard({ onClose }) {
                     userDataReducer.FirstName == e.FirstName ? "bold" : 400,
                 }}
               >
-                {e.totalScore}
+                {Math.floor(e.totalScore / 60)}m :
+                {Math.floor(e.totalScore % 60)}s :
+                {Math.floor((e.totalScore * 100) % 99)}ms
               </text>
             ))}
             {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
