@@ -5,6 +5,7 @@ import LandingPage from "../Container/LandingPage/LandingPage";
 import LoginPage from "../Container/LoginPage/LoginPage";
 import "../Components/Button/Button.css";
 import Avatar from "../Container/Avatar/Avatar";
+import LeaderBoard from "../Container/Experience/ExperienceUI/UI_Components/LeaderBoard/LeaderBoard";
 
 function CustomRoutes() {
   return (

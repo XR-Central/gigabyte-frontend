@@ -11,6 +11,7 @@ import usersLogo from "./assets/usersLogo.png";
 import DialogBox from "../../../Components/DialogBox/DialogBox";
 import Tutorial from "./UI_Components/Tutorial/Tutorial";
 import Share from "./UI_Components/Share/Share";
+import LeaderBoard from "./UI_Components/LeaderBoard/LeaderBoard";
 
 import { useSnackbar } from "notistack";
 import { store } from "../../../redux/redux";
@@ -123,7 +124,23 @@ function ExperienceUI({
         >
           Share
         </ListItemButton>
-        <ListItemButton button>LeaderBoard</ListItemButton>
+        <ListItemButton
+          button
+          onClick={() => {
+            setmodalWidth("md");
+            setmodalContent(
+              <LeaderBoard
+                onClose={() => {
+                  setopenModal(false);
+                }}
+              />
+            );
+            setisiframe(false);
+            setopenModal(true);
+          }}
+        >
+          LeaderBoard
+        </ListItemButton>
         <ListItemButton
           button
           onClick={() => {
