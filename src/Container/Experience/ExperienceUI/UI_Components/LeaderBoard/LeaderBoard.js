@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./LeaderBoard.css";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSelector } from "react-redux";
+import { getleaderBoard } from "../../../../../API/API";
+import { store } from "../../../../../redux/redux";
+import { GET_LEADERBOARD } from "../../../../../redux/actions/userDataAction";
 
 const test = [
   { Rank: 1, Name: "Surender", Time: "1" },
@@ -9,6 +12,16 @@ const test = [
 ];
 export default function LeaderBoard({ onClose }) {
   const userDataReducer = useSelector((state) => state.UserReducer.userData);
+  const leaderBoardReducer = useSelector(
+    (state) => state.UserReducer.leaderBoard.Leaderboard
+  );
+
+  useEffect(() => {
+    getleaderBoard(userDataReducer.UUID).then((e) => {
+      store.dispatch(GET_LEADERBOARD(e));
+      console.log(leaderBoardReducer[0]);
+    });
+  }, []);
   return (
     <div className="leaderBoard_root">
       <button
@@ -24,52 +37,91 @@ export default function LeaderBoard({ onClose }) {
         <div className="leaderboard_columns">
           <header>RANK</header>
           <div className="leaderboard_columns">
-            {test.map((e) => (
+            {leaderBoardReducer?.map((e) => (
               <text
                 style={{
                   color:
-                    userDataReducer.FirstName == e.Name ? "#EB5A02" : "#757575",
+                    userDataReducer.FirstName == e.FirstName
+                      ? "#EB5A02"
+                      : "#757575",
                   fontWeight:
-                    userDataReducer.FirstName == e.Name ? "bold" : 400,
+                    userDataReducer.FirstName == e.FirstName ? "bold" : 400,
                 }}
               >
-                {e.Rank}
+                {e.UserRank}
               </text>
             ))}
+            {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
+              10 && (
+              <text
+                style={{
+                  color: "#EB5A02",
+                  fontWeight: "bold",
+                }}
+              >
+                {store.getState().UserReducer.leaderBoard.UserData.UserRank}
+              </text>
+            )}
           </div>
         </div>
         <div className="leaderboard_columns">
           <header>NAME</header>
           <div className="leaderboard_columns">
-            {test.map((e) => (
+            {leaderBoardReducer?.map((e) => (
               <text
                 style={{
                   color:
-                    userDataReducer.FirstName == e.Name ? "#EB5A02" : "#757575",
+                    userDataReducer.FirstName == e.FirstName
+                      ? "#EB5A02"
+                      : "#757575",
                   fontWeight:
-                    userDataReducer.FirstName == e.Name ? "bold" : 400,
+                    userDataReducer.FirstName == e.FirstName ? "bold" : 400,
                 }}
               >
-                {e.Name}
+                {e.FirstName}
               </text>
             ))}
+            {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
+              10 && (
+              <text
+                style={{
+                  color: "#EB5A02",
+                  fontWeight: "bold",
+                }}
+              >
+                {store.getState().UserReducer.leaderBoard.UserData.FirstName}
+              </text>
+            )}
           </div>
         </div>
         <div className="leaderboard_columns">
           <header>TIME</header>
           <div className="leaderboard_columns">
-            {test.map((e) => (
+            {leaderBoardReducer?.map((e) => (
               <text
                 style={{
                   color:
-                    userDataReducer.FirstName == e.Name ? "#EB5A02" : "#757575",
+                    userDataReducer.FirstName == e.FirstName
+                      ? "#EB5A02"
+                      : "#757575",
                   fontWeight:
-                    userDataReducer.FirstName == e.Name ? "bold" : 400,
+                    userDataReducer.FirstName == e.FirstName ? "bold" : 400,
                 }}
               >
-                {e.Time}
+                {e.totalScore}
               </text>
             ))}
+            {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
+              10 && (
+              <text
+                style={{
+                  color: "#EB5A02",
+                  fontWeight: "bold",
+                }}
+              >
+                {store.getState().UserReducer.leaderBoard.UserData.totalScore}
+              </text>
+            )}
           </div>
         </div>
       </div>

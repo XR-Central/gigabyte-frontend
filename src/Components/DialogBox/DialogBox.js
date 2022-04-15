@@ -34,7 +34,7 @@ function DialogBox({
               setopen(false);
             }}
           >
-            <CloseIcon fontSize="small" style={{ color: "white" }} />
+            <CloseIcon fontSize="small" style={{ color: "black" }} />
           </button>
           <iframe
             src={Content}

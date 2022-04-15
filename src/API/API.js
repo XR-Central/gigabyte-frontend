@@ -166,3 +166,25 @@ export const kickUser = async (uuid) => {
   const jsonResult = await result.json();
   return jsonResult;
 };
+
+export const getleaderBoard = async (uid) => {
+  var myHeaders = new Headers();
+
+  var raw = JSON.stringify({
+    UUID: uid,
+  });
+
+  var requestOptions = {
+    method: "POST",
+    headers: myHeaders,
+    body: raw,
+    redirect: "follow",
+  };
+
+  const result = await fetch(
+    "https://j0rb2hog58.execute-api.ap-south-1.amazonaws.com/default/getLeaderboard",
+    requestOptions
+  ).catch((error) => console.log("error", error));
+  const jsonResult = await result.json();
+  return jsonResult;
+};

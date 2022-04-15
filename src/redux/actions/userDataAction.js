@@ -11,3 +11,7 @@ export const UPDATE_USER_COUNT = (userData) => ({
   type: "UPDATE_USER_COUNT",
   data: userData,
 });
+export const GET_LEADERBOARD = (userData) => ({
+  type: "GET_LEADERBOARD",
+  data: userData,
+});

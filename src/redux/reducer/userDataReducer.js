@@ -2,6 +2,7 @@ const userInitialState = {
   userData: {},
   zoneData: "Stadium",
   userCount: 0,
+  leaderBoard: [],
 };
 
 export const userReducer = (state = userInitialState, action) => {
@@ -19,6 +20,12 @@ export const userReducer = (state = userInitialState, action) => {
       return {
         ...state,
         userCount: action.data,
+      };
+    }
+    case "GET_LEADERBOARD": {
+      return {
+        ...state,
+        leaderBoard: action.data,
       };
     }
     default: {
