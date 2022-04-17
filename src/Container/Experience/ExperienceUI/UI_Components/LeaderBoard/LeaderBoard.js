@@ -49,17 +49,18 @@ export default function LeaderBoard({ onClose }) {
                   </text>
                 )
             )}
-            {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
-              10 && (
-              <text
-                style={{
-                  color: "#EB5A02",
-                  fontWeight: "bold",
-                }}
-              >
-                {store.getState().UserReducer.leaderBoard.UserData.UserRank}
-              </text>
-            )}
+            {store.getState().UserReducer.leaderBoard.UserData?.UserRank > 10 &&
+              store.getState().UserReducer.leaderBoard.UserData?.totalScore !==
+                999999999 && (
+                <text
+                  style={{
+                    color: "#EB5A02",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {store.getState().UserReducer.leaderBoard.UserData.UserRank}
+                </text>
+              )}
           </div>
         </div>
         <div className="leaderboard_columns">
@@ -82,17 +83,18 @@ export default function LeaderBoard({ onClose }) {
                   </text>
                 )
             )}
-            {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
-              10 && (
-              <text
-                style={{
-                  color: "#EB5A02",
-                  fontWeight: "bold",
-                }}
-              >
-                {store.getState().UserReducer.leaderBoard.UserData.FirstName}
-              </text>
-            )}
+            {store.getState().UserReducer.leaderBoard.UserData?.UserRank > 10 &&
+              store.getState().UserReducer.leaderBoard.UserData?.totalScore !==
+                999999999 && (
+                <text
+                  style={{
+                    color: "#EB5A02",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {store.getState().UserReducer.leaderBoard.UserData.FirstName}
+                </text>
+              )}
           </div>
         </div>
         <div className="leaderboard_columns">
@@ -117,17 +119,18 @@ export default function LeaderBoard({ onClose }) {
                   </text>
                 )
             )}
-            {store.getState().UserReducer.leaderBoard.UserData?.UserRank >
-              10 && (
-              <text
-                style={{
-                  color: "#EB5A02",
-                  fontWeight: "bold",
-                }}
-              >
-                {store.getState().UserReducer.leaderBoard.UserData.totalScore}
-              </text>
-            )}
+            {store.getState().UserReducer.leaderBoard.UserData?.UserRank > 10 &&
+              store.getState().UserReducer.leaderBoard.UserData?.totalScore !==
+                999999999 && (
+                <text
+                  style={{
+                    color: "#EB5A02",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {store.getState().UserReducer.leaderBoard.UserData.totalScore}
+                </text>
+              )}
           </div>
         </div>
       </div>
