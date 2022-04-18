@@ -295,7 +295,8 @@ export const addAgoraVideo = (UID, ms) => {
   }
 };
 
-export const disableVideo = (uid) => {
+export const disableVideo = (UID) => {
+  const uid = UID.split("_")[0];
   if (currentScene == null) {
     return;
   }
