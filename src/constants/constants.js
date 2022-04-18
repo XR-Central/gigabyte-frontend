@@ -11,7 +11,7 @@ export const FanZoneName = "Fan Zone";
 export const landingUrl = "https://gigabyte-metaverse.web.app/";
 export const redirecttoLandingPage = (auth) => {
   if (!auth) {
-    window.location.href = landingUrl;
+    window.location.href = "/";
     return;
   }
 };
