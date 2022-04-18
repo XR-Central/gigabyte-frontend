@@ -18,11 +18,12 @@ import {
   toggleVideo,
 } from "../../../../../Agora/AgoraVideoService/agoraVideoService";
 import "./Bar.css";
-import { List, ListItem } from "@mui/material";
+import { List, ListItem, ListItemButton } from "@mui/material";
 import Share from "../Share/Share";
 import selectShare from "../../assets/shareSelect.png";
 import { FanZoneName, landingUrl } from "../../../../../constants/constants";
 import { useSelector } from "react-redux";
+import { store } from "../../../../../redux/redux";
 
 const reactions = [
   {
@@ -124,6 +125,21 @@ function Bar({
         >
           Enter Stadium
         </ListItem>
+        {store.getState().UserReducer.leaderBoard?.UserData.totalScore ==
+          999999999 && (
+          <ListItemButton
+            button
+            onClick={() => {
+              const userid = store.getState().UserReducer.userData.UUID;
+              setmodalWidth("lg");
+              setmodalContent(`https://pc-building-game.web.app?uid=${userid}`);
+              setopenModal(true);
+              setisiframe(true);
+            }}
+          >
+            PC Building Competition
+          </ListItemButton>
+        )}
       </List>
     );
   };

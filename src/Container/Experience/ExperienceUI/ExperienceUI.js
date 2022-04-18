@@ -14,7 +14,6 @@ import Share from "./UI_Components/Share/Share";
 import LeaderBoard from "./UI_Components/LeaderBoard/LeaderBoard";
 
 import { useSnackbar } from "notistack";
-import { store } from "../../../redux/redux";
 
 function ExperienceUI({
   startAnim,
@@ -149,21 +148,7 @@ function ExperienceUI({
         >
           Tutorial
         </ListItemButton>
-        {store.getState().UserReducer.leaderBoard?.UserData.totalScore ==
-          999999999 && (
-          <ListItemButton
-            button
-            onClick={() => {
-              const userid = store.getState().UserReducer.userData.UUID;
-              setmodalWidth("lg");
-              setmodalContent(`https://pc-building-game.web.app?uid=${userid}`);
-              setopenModal(true);
-              setisiframe(true);
-            }}
-          >
-            PC Building Game
-          </ListItemButton>
-        )}
+
         <ListItemButton>Help</ListItemButton>
       </List>
     );
