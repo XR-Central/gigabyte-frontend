@@ -104,7 +104,6 @@ export const joinRoom = (scene, avatarConfig, room) => {
         return;
       }
       AllUsers = users;
-      console.log(AllUsers);
       store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
       AllUsers.forEach((element) => {
         if (element.userId !== user_ID) {
@@ -254,7 +253,6 @@ export const resetAllUsers = () => {
 };
 
 export const addAgoraVideo = (UID, ms) => {
-  console.log(currentScene);
   const uid = UID.split("_")[0];
   let videoPlane;
 
@@ -262,13 +260,10 @@ export const addAgoraVideo = (UID, ms) => {
     return;
   }
   const mesh = currentScene.getMeshByName(uid);
-  console.log(mesh);
   if (ms != undefined && mesh != undefined) {
-    console.log(ms);
     mesh.getChildMeshes().forEach((mesh) => {
       if (mesh.name === "videoPlane") {
         videoPlane = mesh;
-        console.log(videoPlane);
       }
     });
 

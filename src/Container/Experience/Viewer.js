@@ -360,7 +360,6 @@ class Viewer extends Component<Props, {}> {
     store.dispatch(UPDATE_ZONE(zoneName));
     this.props.setisLoading(true);
     if (zoneName == FanZoneName) {
-      console.log("Fan Zone");
       LeaveChat();
       setdisplayMessages([]);
       await joinChat("FanZone");
@@ -460,18 +459,6 @@ class Viewer extends Component<Props, {}> {
         }, 1250);
       }
     );
-    // }).then((selfie) => {
-    //   console.log(selfie);
-    //   const blob = selfie.substr(selfie.indexOf(", ") + 1);
-    //   var img = document.createElement("img");
-    //   img.src = selfie;
-    //   BABYLON.Tools.ToBlob(img, (blob) => {
-    //     console.log(blob);
-    //     // BABYLON.Tools.Download(blob, "selfie.png");
-    //   });
-
-    //   document.body.appendChild(img);
-    // });
   };
 
   fade = (element, duration) => {

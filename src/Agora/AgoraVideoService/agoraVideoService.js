@@ -22,7 +22,7 @@ const options = {
 };
 const client = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
 
-// AgoraRTC.setLogLevel(3);
+AgoraRTC.setLogLevel(3);
 const handleErr = (err) => {
   console.log(err);
 };
@@ -37,7 +37,6 @@ export const joinCall = async (channel) => {
   // uid = (Math.random(0, 1) * 1000).toString();
   // CHANNEL = "Hell";
   await getVideoToken(uid, CHANNEL).then((data) => {
-    console.log(data);
     APP_ID = data.app_id;
     TOKEN = data.token;
   });

@@ -60,7 +60,6 @@ function Authenticate({
         onClick={() => {
           setloading(true);
           authenticateOTP(number, OTP).then((e) => {
-            console.log(e);
             if (e.responseCode == AUTH_SUCCESS) {
               const temp = e;
               delete e["responseCode"];

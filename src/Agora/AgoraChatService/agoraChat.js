@@ -37,7 +37,6 @@ export const joinChat = async (ChannelName) => {
   // options.uid = (Math.random(0, 1) * 1000).toString();
   // options.ChannelName = "Hell";
   await getchatToken(options.uid).then((result) => {
-    console.log(result);
     options.token = result.token;
     options.APP_ID = result.app_id;
     client = AgoraRTM.createInstance(options.APP_ID);
@@ -52,15 +51,12 @@ export const joinChat = async (ChannelName) => {
 };
 
 const registerListeners = () => {
-  client.on("ConnectionStateChanged", (e) => {
-    console.log(e);
-  });
+  client.on("ConnectionStateChanged", (e) => {});
   options.Channel.on("MemberJoined", (id) => {
     store.dispatch(CHAT_USER_ADDED({ id: id, isLocal: false }));
   });
   options.Channel.on("ChannelMessage", (msg, id) => {
     const messageData = JSON.parse(msg.text);
-    console.log(messageData);
     switch (messageData.type) {
       case "TEXT_MESSAGE": {
         store.dispatch(MESSAGE_RECIEVED({ id: id, message: messageData.Data }));
@@ -114,7 +110,6 @@ const registerListeners = () => {
 };
 
 export const sendMessage = (msg) => {
-  console.log(msg);
   if (msg != "") {
     const message = JSON.stringify({
       type: "TEXT_MESSAGE",

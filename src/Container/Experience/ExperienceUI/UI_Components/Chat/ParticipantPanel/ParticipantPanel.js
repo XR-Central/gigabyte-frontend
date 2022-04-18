@@ -32,9 +32,7 @@ function ParticipantPanel() {
   const role = userReducer.Role;
   const userName = userReducer.UUID + "_" + userReducer.FirstName;
 
-  useEffect(() => {
-    console.log("Hello");
-  }, [messageReducer]);
+  useEffect(() => {}, [messageReducer]);
 
   return (
     <div className="container_participant_root">
