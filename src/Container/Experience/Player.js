@@ -63,6 +63,8 @@ export const spawnLocalPlayer = async (userid, camera, scene) => {
       colliderMesh.position = new BABYLON.Vector3(-5, 10, 250);
       colliderMesh.scaling = new BABYLON.Vector3(2, 2.5, 2);
       colliderMesh.addChild(localPlayer);
+      colliderMesh.metadata = { videoAdded: false };
+
       localPlayer.position = new BABYLON.Vector3(0, -0.48, 0);
 
       camera.lockedTarget = colliderMesh;
@@ -95,6 +97,11 @@ export const addNamePlate = (name, parent, scene, isLocalUser) => {
     { radius: 50 },
     scene
   );
+
+  const videoDiscMat = new BABYLON.StandardMaterial("video", scene);
+  videoDisc.material = videoDiscMat;
+
+  videoDiscMat.diffuseColor = BABYLON.Color3.Black();
 
   const children = parent.getChildTransformNodes();
   children.forEach((headRef) => {

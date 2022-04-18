@@ -1,6 +1,10 @@
 import AgoraRTC from "agora-rtc-sdk-ng";
 import { getVideoToken } from "../../API/API";
 import {
+  addAgoraVideo,
+  disableVideo,
+} from "../../Container/Experience/Network";
+import {
   REMOTE_USER,
   UPDATE_LOCAL_AGORA_DATA,
   REMOTE_USER_LEFT,
@@ -92,6 +96,10 @@ const initialiseVideo = async () => {
   try {
     localTracks.videoTrack = await AgoraRTC.createCameraVideoTrack();
     // localTracks.videoTrack.play(document.getElementById("video"));
+    const temp = document.createElement("div");
+    temp.id = uid;
+    container.append(temp);
+    localTracks.videoTrack?.play(temp);
     store.dispatch(
       UPDATE_LOCAL_AGORA_DATA({
         videoMuted: false,
@@ -99,6 +107,7 @@ const initialiseVideo = async () => {
         CamPermission: true,
       })
     );
+
     client.publish(localTracks.videoTrack).then(async () => {
       toggleVideo();
     });
@@ -128,6 +137,8 @@ const handleUserjoined = async (user, mediatype) => {
         videoMuted: false,
       })
     );
+
+    addAgoraVideo(user.uid, user?.videoTrack);
   } else if (mediatype == "audio") {
     user.audioTrack.play();
     store.dispatch(
@@ -149,6 +160,8 @@ const handleUnpublished = (user, mediaType) => {
         videoMuted: true,
       })
     );
+
+    disableVideo(user.uid);
   } else {
     store.dispatch(
       REMOTE_USER({
@@ -182,8 +195,10 @@ const toggleVideo = async () => {
   if (store.getState().VideoReducer.localAgoraData.CamPermission) {
     if (localTracks.videoTrack.enabled) {
       await localTracks.videoTrack.setEnabled(false);
+      disableVideo(uid);
     } else {
       await localTracks.videoTrack.setEnabled(true);
+      addAgoraVideo(uid, localTracks.videoTrack);
     }
     store.dispatch(
       UPDATE_LOCAL_AGORA_DATA({

@@ -41,6 +41,8 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
       remotePlayer.animations[0].play(true);
       remotePlayer.scaling = new BABYLON.Vector3(0.17, 0.17, -0.17);
 
+      remotePlayer.metadata = { videoAdded: false };
+
       //nameplate
       addNamePlate(name, remotePlayer, scene, false);
 
@@ -51,6 +53,11 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
       remotePlayer.onAfterWorldMatrixUpdateObservable.add(() => {
         remotePlayer.animations[7].play(false);
       });
+
+      addAgoraVideo(
+        userId,
+        store.getState().VideoReducer.remoteUsers[userId]?.videoTrack
+      );
 
       return remotePlayer;
     }
@@ -244,4 +251,60 @@ export const localUserLeave = async (userID, roomID) => {
 
 export const resetAllUsers = () => {
   AllUsers = [];
+};
+
+export const addAgoraVideo = (UID, ms) => {
+  console.log(currentScene);
+  const uid = UID.split("_")[0];
+  let videoPlane;
+
+  if (currentScene == null) {
+    return;
+  }
+  const mesh = currentScene.getMeshByName(uid);
+  console.log(mesh);
+  if (ms != undefined && mesh != undefined) {
+    console.log(ms);
+    mesh.getChildMeshes().forEach((mesh) => {
+      if (mesh.name === "videoPlane") {
+        videoPlane = mesh;
+        console.log(videoPlane);
+      }
+    });
+
+    if (!mesh.metadata.videoAdded) {
+      mesh.metadata.videoAdded = true;
+      const videoTexture = new BABYLON.VideoTexture(
+        "VT" + uid,
+        ms?._player?.videoElement,
+        currentScene,
+        true,
+        true,
+        BABYLON.VideoTexture.TRILINEAR_SAMPLINGMODE,
+        { loop: true, autoPlay: true, autoUpdateTexture: true }
+      );
+      videoPlane.material.emissiveTexture = videoTexture;
+    } else {
+      videoPlane.material.emissiveTexture.video.srcObject =
+        ms?._player?.videoElement.srcObject;
+    }
+    videoPlane.material.emissiveTexture.video.onloadedmetadata = () => {
+      videoPlane.material.emissiveTexture.video.play();
+    };
+    videoPlane.setEnabled(true);
+  }
+};
+
+export const disableVideo = (uid) => {
+  if (currentScene == null) {
+    return;
+  }
+  const mesh = currentScene.getMeshByName(uid);
+  if (mesh) {
+    mesh.getChildMeshes().forEach((mesh) => {
+      if (mesh.name === "videoPlane") {
+        mesh.setEnabled(false);
+      }
+    });
+  }
 };
