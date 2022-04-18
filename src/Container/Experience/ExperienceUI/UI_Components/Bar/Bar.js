@@ -106,7 +106,7 @@ function Bar({
             switchZone(e.target.innerText, setdisplayMessages);
           }}
         >
-          Fan Zone
+          {"Enter Meet & Greet"}
         </ListItem>
         <ListItem
           button
@@ -114,7 +114,7 @@ function Bar({
             switchZone(e.target.innerText, setdisplayMessages);
           }}
         >
-          Experience Lounge
+          Enter Experience Lounge
         </ListItem>
         <ListItem
           button
@@ -122,7 +122,7 @@ function Bar({
             switchZone(e.target.innerText, setdisplayMessages);
           }}
         >
-          Stadium
+          Enter Stadium
         </ListItem>
       </List>
     );
@@ -165,22 +165,13 @@ function Bar({
       )}
       <div className="right_container">
         <button
-          className="exp_BTN"
-          id="mobiledisable"
-          onClick={() => {
-            takeSelfie();
-          }}
-        >
-          {<img style={{ width: "18px" }} src={camera} />}
-        </button>
-        <button
           id="Zone"
           style={{ backgroundColor: target == "Zone" ? "#0156E1" : "white" }}
           className="exp_BTN"
           onClick={(e) => {
             handleClick(e);
             setcontent(Zones);
-            setwidth("10em");
+            setwidth("12em");
             setisBottom(true);
           }}
         >
@@ -192,7 +183,15 @@ function Bar({
             />
           }
         </button>
-
+        <button
+          className="exp_BTN"
+          id="mobiledisable"
+          onClick={() => {
+            takeSelfie();
+          }}
+        >
+          {<img style={{ width: "18px" }} src={camera} />}
+        </button>
         <button
           id="Emoji"
           style={{ backgroundColor: target == "Emoji" ? "#0156E1" : "white" }}
