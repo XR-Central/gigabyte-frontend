@@ -183,7 +183,7 @@ function Bar({
         <button
           id="Zone"
           style={{ backgroundColor: target == "Zone" ? "#0156E1" : "white" }}
-          className="exp_BTN"
+          className="exp_BTN blob"
           onClick={(e) => {
             handleClick(e);
             setcontent(Zones);
