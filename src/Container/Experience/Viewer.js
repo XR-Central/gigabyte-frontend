@@ -43,6 +43,7 @@ import {
   joinRoom,
   localUserLeave,
   onAnimPlayed,
+  resetAllUsers,
   socket,
 } from "./Network";
 
@@ -359,17 +360,25 @@ class Viewer extends Component<Props, {}> {
     store.dispatch(UPDATE_ZONE(zoneName));
     this.props.setisLoading(true);
     if (zoneName == FanZoneName) {
+      console.log("Fan Zone");
       LeaveChat();
       setdisplayMessages([]);
       await joinChat("FanZone");
       await joinCall("FanZone");
-      localUserLeave();
+      await localUserLeave(
+        store.getState().UserReducer.userData.UUID,
+        store.getState().UserReducer.userData.Room_Id
+      );
       if (AllUsers !== undefined) {
         AllUsers.forEach((user, i) => {
-          this.scene.getMeshByName(user.userId)?.dispose();
+          if (user.userId != store.getState().UserReducer.userData.UUID) {
+            this.scene.getMeshByName(user.userId)?.dispose();
+          }
           AllUsers.splice(i, 1);
         });
       }
+
+      resetAllUsers();
 
       joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
 
@@ -380,15 +389,20 @@ class Viewer extends Component<Props, {}> {
       await LeaveChat();
       setdisplayMessages([]);
       await joinChat(roomid);
-      localUserLeave();
-      await Promise.all(
-        AllUsers.forEach((user) => {
-          this.scene.getMeshByName(user.userId)?.dispose();
-        })
+      await localUserLeave(
+        store.getState().UserReducer.userData.UUID,
+        store.getState().UserReducer.userData.Room_Id
       );
+      if (AllUsers !== undefined) {
+        AllUsers.forEach((user, i) => {
+          if (user.userId != store.getState().UserReducer.userData.UUID) {
+            this.scene.getMeshByName(user.userId)?.dispose();
+          }
+          AllUsers.splice(i, 1);
+        });
+      }
 
-      AllUsers = [];
-
+      resetAllUsers();
       joinRoom(this.scene, store.getState().AvatarReducer, roomid);
       this.zoneCallJoined = false;
     }

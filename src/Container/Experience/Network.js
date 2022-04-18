@@ -236,6 +236,12 @@ export const onAnimPlayed = (animName) => {
   });
 };
 
-export const localUserLeave = () => {
-  socket.emit("leaveroom");
+export const localUserLeave = async (userID, roomID) => {
+  await session_Ended(userID, roomID).then(() => {
+    socket.emit("leaveroom");
+  });
+};
+
+export const resetAllUsers = () => {
+  AllUsers = [];
 };
