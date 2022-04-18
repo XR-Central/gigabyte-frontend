@@ -18,6 +18,7 @@ function Authenticate({
   setisRegistered,
   loading,
   setloading,
+  setauth,
 }) {
   const navigate = useNavigate();
   const [OTP, setOTP] = useState("");
@@ -65,6 +66,7 @@ function Authenticate({
               delete e["responseCode"];
               delete e["message"];
               store.dispatch(ADD_USER_INFO(temp));
+              setauth(true);
               navigate("/avatar");
             } else if (e.responseCode == CODE_NOT_REGISTERED) {
               setisRegistered(false);

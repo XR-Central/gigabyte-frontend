@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
+import { Navigate } from "react-router-dom";
 import { joinChat } from "../../Agora/AgoraChatService/agoraChat";
 import { getleaderBoard } from "../../API/API";
+import { redirecttoLandingPage } from "../../constants/constants";
 import { GET_LEADERBOARD } from "../../redux/actions/userDataAction";
 import { store } from "../../redux/redux";
 import LoadingScreen from "../LoadingScreen/LoadingScreen";
@@ -9,7 +11,7 @@ import ExperienceUI from "./ExperienceUI/ExperienceUI";
 import Tutorial from "./ExperienceUI/UI_Components/Tutorial/Tutorial";
 import Viewer from "./Viewer";
 
-function Experience() {
+function Experience({ auth }) {
   const [isLoading, setisLoading] = useState(false);
   const [perspectiveChange, setPerspectiveChange] = useState(true);
   const [openModal, setopenModal] = useState(true);
@@ -26,12 +28,14 @@ function Experience() {
   );
 
   useEffect(() => {
+    redirecttoLandingPage(auth);
     if (isiframe && modalContent.includes("https://pc-building-game.web.app")) {
       getleaderBoard(userDataReducer.UUID).then((e) => {
         store.dispatch(GET_LEADERBOARD(e));
       });
     }
   }, [openModal]);
+
   const ref = useRef();
 
   const startAnim = (name) => {

@@ -4,7 +4,7 @@ import Login from "./Login/Login";
 import "./LoginPage.css";
 import UserDetails from "./UserDetails/UserDetails";
 
-function LoginPage() {
+function LoginPage({ setauth }) {
   const [otpsent, setotpsent] = useState(false);
   const [number, setnumber] = useState("");
   const [isRegistered, setisRegistered] = useState(true);
@@ -27,6 +27,7 @@ function LoginPage() {
             <>
               <Authenticate
                 loading={loading}
+                setauth={setauth}
                 setloading={setloading}
                 setisRegistered={setisRegistered}
                 setotpsent={setotpsent}

@@ -25,6 +25,7 @@ import selectMale from "./assets/selectMale.png";
 import female from "./assets/Girl.png";
 import selectfemale from "./assets/selectGirl.png";
 import { Male } from "@mui/icons-material";
+import { redirecttoLandingPage } from "../../constants/constants";
 
 let indexes = {
   Gender: 0,
@@ -39,13 +40,14 @@ let indexes = {
 const resetIndexes = () => {
   indexes = { ...indexes, Beard: 0, Eyeglass: 0, Hair: 0, Top: 0, Bottom: 0 };
 };
-export default function Avatar() {
+export default function Avatar({ auth }) {
   const [data, setdata] = useState();
   const [selectedProperty, setselectedProperty] = useState("");
   const ref = useRef();
   const navigate = useNavigate();
   const [genderIndex, setGenderIndex] = useState(0);
   useEffect(() => {
+    redirecttoLandingPage(auth);
     fetch("/avatarData.json", {})
       .then((res) => res.json())
       .then((data) => {
