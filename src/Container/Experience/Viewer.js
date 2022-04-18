@@ -171,7 +171,9 @@ class Viewer extends Component<Props, {}> {
         store.getState().UserReducer.userData.UUID,
         this.camera,
         this.scene
-      );
+      ).then(() => {
+        this.props.setisLoading(false);
+      });
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
       addWaterShader(this.scene);
@@ -193,7 +195,7 @@ class Viewer extends Component<Props, {}> {
       });
       this.setupLounge();
       this.setupFanZone();
-      this.props.setisLoading(false);
+      this.startBackgroundMusic();
     });
   };
 
@@ -281,8 +283,6 @@ class Viewer extends Component<Props, {}> {
         "https://gigabyte-model-products.web.app/FV43UMonitor.html"
       );
 
-      this.startBackgroundMusic();
-
       //video
       let videoPlane = loungeAssetContainer.meshes.find(
         (x) => x.name === "Landscape_02"
@@ -350,7 +350,7 @@ class Viewer extends Component<Props, {}> {
       store.getState().UserReducer.userData.Role == "Visitor" &&
       zoneName == FanZoneName
     ) {
-      window.enqueueSnackbar("Access Denied !", {
+      window.enqueueSnackbar("Please participate in PC Build Game to enter", {
         variant: "info",
         autoHideDuration: 2000,
       });

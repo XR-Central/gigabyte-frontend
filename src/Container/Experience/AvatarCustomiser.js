@@ -33,7 +33,7 @@ class AvatarCustomiser extends Component<Props, {}> {
       Beard: 0,
       Eyeglass: 0,
       Hair: 0,
-      Top: 0,
+      Top: 1,
       Bottom: 0,
       skinColor: "#B87352",
     };
@@ -145,7 +145,7 @@ class AvatarCustomiser extends Component<Props, {}> {
           break;
         case "Top":
           ch_mesh.setEnabled(false);
-          if (ch_mesh.name.split("_")[1] == 0) {
+          if (ch_mesh.name.split("_")[1] == 1) {
             ch_mesh.setEnabled(true);
           }
           break;

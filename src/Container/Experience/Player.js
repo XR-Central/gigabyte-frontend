@@ -12,7 +12,10 @@ export let importedanimationGroups = [];
 
 export let localPlayer;
 
-export const spawnLocalPlayer = (userid, camera, scene) => {
+let runningAnim;
+let runningBackwardsAnim;
+
+export const spawnLocalPlayer = async (userid, camera, scene) => {
   const avatarConfig = store.getState().AvatarReducer;
   let gender = null;
   if (avatarConfig.Gender === 0) {
@@ -21,7 +24,7 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
     gender = "female.glb";
   }
 
-  BABYLON.SceneLoader.ImportMeshAsync("", "/", gender, scene, null).then(
+  await BABYLON.SceneLoader.ImportMeshAsync("", "/", gender, scene, null).then(
     (loadedMesh) => {
       //set config
 
@@ -43,6 +46,15 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       localPlayer.name = "me";
 
       let freeCam = scene.getCameraByID("FPPCam");
+
+      runningAnim = localPlayer.animations.find(
+        (anim) => anim.name === "Running"
+      );
+
+      runningBackwardsAnim = localPlayer.animations.find(
+        (anim) => anim.name === "Running Backwards"
+      );
+
       addNamePlate("Me", localPlayer, scene, true);
       localPlayer.rotation = new BABYLON.Vector3.Zero();
       const colliderMesh = BABYLON.MeshBuilder.CreateCapsule(userid, {}, scene);
@@ -58,8 +70,6 @@ export const spawnLocalPlayer = (userid, camera, scene) => {
       camera.radius = 7.135;
       camera.beta = 1.164;
       camera.alpha = 1.54;
-
-      // scene.getAnimationGroupByName("idle").play(true);
     }
   );
 };
@@ -173,6 +183,12 @@ export const keyboardEvents = (scene) => {
       BABYLON.ActionManager.OnKeyUpTrigger,
       function (evt) {
         inputMap[evt.sourceEvent.key] = "";
+        if (evt.sourceEvent.key === "w" || evt.sourceEvent.key == "W") {
+          runningAnim.stop();
+        }
+        if (evt.sourceEvent.key == "s" || evt.sourceEvent.key == "S") {
+          runningBackwardsAnim.stop();
+        }
       }
     )
   );
@@ -229,9 +245,6 @@ export const inputController = (camera, scene) => {
     -cameraForwardRayPosition.z
   );
   if (inputMap["w"] || inputMap["W"]) {
-    // if (localPlayer.parent.position.y != localPlayerMaxHeight) {
-    //   localPlayer.parent.position.y = localPlayerMaxHeight;
-    // }
     stopNavigation();
     localPlayer.parent.lookAt(
       localPlayer.parent.position.add(cameraForwardRayPositionWithoutY),
@@ -241,15 +254,14 @@ export const inputController = (camera, scene) => {
     );
     localPlayer.parent.moveWithCollisions(
       new BABYLON.Vector3(
-        cameraForwardRayPosition.x * 0.2,
+        cameraForwardRayPosition.x * 0.02 * scene.getEngine().getDeltaTime(),
         0,
-        cameraForwardRayPosition.z * 0.2
+        cameraForwardRayPosition.z * 0.02 * scene.getEngine().getDeltaTime()
       )
     );
 
     localPlayer.animations[localPlayer["currentAnim"]]?.stop();
 
-    const runningAnim = localPlayer.animations[7];
     runningAnim.play(false);
   }
   if (inputMap["s"] || inputMap["S"]) {
@@ -257,8 +269,7 @@ export const inputController = (camera, scene) => {
       localPlayer.forward.scaleInPlace(-0.15)
     );
 
-    const runningBackwards = localPlayer.animations[6];
-    runningBackwards.play(false);
+    runningBackwardsAnim.play(false);
   }
 };
 

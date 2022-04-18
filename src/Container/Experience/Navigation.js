@@ -99,15 +99,19 @@ export const pointerEvents = (scene, camera) => {
 };
 
 function moveToTarget(objectToMove, pointToMoveTo) {
+  let runningAnim = importedanimationGroups.find(
+    (anim) => anim.name === "Running"
+  );
   var moveVector = pointToMoveTo.subtract(objectToMove.position);
   if (moveVector.length() > 0.1) {
     moveVector = moveVector.normalize();
     moveVector = moveVector.scale(0.08);
-    importedanimationGroups[7].play(false);
+
+    runningAnim.play(false);
     objectToMove.moveWithCollisions(moveVector);
   } else {
     targetLocation = null;
-    importedanimationGroups[7].stop();
+    runningAnim.stop();
   }
 }
 

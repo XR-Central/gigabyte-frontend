@@ -104,7 +104,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone(e.target.innerText, setdisplayMessages);
+            switchZone("Fan Zone", setdisplayMessages);
           }}
         >
           {"Enter Meet & Greet"}
@@ -112,7 +112,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone(e.target.innerText, setdisplayMessages);
+            switchZone("Experience Lounge", setdisplayMessages);
           }}
         >
           Enter Experience Lounge
@@ -120,7 +120,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone(e.target.innerText, setdisplayMessages);
+            switchZone("Stadium", setdisplayMessages);
           }}
         >
           Enter Stadium

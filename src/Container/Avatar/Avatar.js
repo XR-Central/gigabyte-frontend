@@ -32,13 +32,13 @@ let indexes = {
   Beard: 0,
   Eyeglass: 0,
   Hair: 0,
-  Top: 0,
+  Top: 1,
   Bottom: 0,
   skinColor: "#B87352",
 };
 
 const resetIndexes = () => {
-  indexes = { ...indexes, Beard: 0, Eyeglass: 0, Hair: 0, Top: 0, Bottom: 0 };
+  indexes = { ...indexes, Beard: 0, Eyeglass: 0, Hair: 0, Top: 1, Bottom: 0 };
 };
 export default function Avatar({ auth }) {
   const [data, setdata] = useState();
