@@ -540,6 +540,29 @@ class Viewer extends Component<Props, {}> {
     infoBTN.parent = mesh;
     infoBTN.scaling = new BABYLON.Vector3(scale.x, scale.y, scale.z);
     infoBTN.position = new BABYLON.Vector3(offset.x, offset.y, offset.z);
+
+    let initialScale = 1;
+    let finalScale = 1.25;
+
+    const anim = BABYLON.Animation.CreateAndStartAnimation(
+      "infoAnim",
+      infoBTN,
+      "scalingDeterminant",
+      30,
+      30,
+      initialScale,
+      finalScale,
+      BABYLON.Animation.ANIMATIONLOOPMODE_CYCLE,
+      null
+    );
+
+    anim.onAnimationEndObservable.add(() => {
+      if (anim.speedRatio === 1) {
+        anim.speedRatio = -1;
+      } else {
+        anim.speedRatio = 1;
+      }
+    });
   };
 
   render() {
