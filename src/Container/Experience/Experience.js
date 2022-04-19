@@ -13,11 +13,13 @@ import Viewer from "./Viewer";
 
 function Experience({ auth }) {
   const [isLoading, setisLoading] = useState(false);
+  const [LoadingPercent, setLoadingPercent] = useState(0);
   const [perspectiveChange, setPerspectiveChange] = useState(true);
   const [openModal, setopenModal] = useState(true);
   const [width, setwidth] = useState(null);
   const [modalWidth, setmodalWidth] = useState("md");
   const [isiframe, setisiframe] = useState(false);
+  const [firstTime, setFirstTime] = useState(true);
   const userDataReducer = useSelector((state) => state.UserReducer.userData);
 
   const onClose = () => {
@@ -72,8 +74,12 @@ function Experience({ auth }) {
         setisiframe={setisiframe}
         setmodalWidth={setmodalWidth}
         setmodalContent={setmodalContent}
+        setLoadingPercent={setLoadingPercent}
+        setFirstTime={setFirstTime}
       />
-      {isLoading && <LoadingScreen />}
+      {isLoading && (
+        <LoadingScreen firstTime={firstTime} loadingPercent={LoadingPercent} />
+      )}
       {!isLoading && (
         <ExperienceUI
           width={width}

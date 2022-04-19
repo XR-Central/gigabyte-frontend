@@ -11,9 +11,18 @@
   justify-content: center;
   color: white;
 }
-.loading_root text {
+#t-2 {
   position: absolute;
   top: 80%;
+  left: 50%;
+  transform: translate(-50%);
+  text-align: center;
+  width: 100%;
+  padding: 2em;
+}
+#t-1 {
+  position: absolute;
+  top: 75%;
   left: 50%;
   transform: translate(-50%);
   text-align: center;

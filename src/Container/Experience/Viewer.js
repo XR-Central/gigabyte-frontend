@@ -60,6 +60,8 @@ type Props = {
   setmodalContent: any,
   setmodalWidth: any,
   setopenModal: any,
+  setLoadingPercent: any,
+  setFirstTime: any,
 };
 
 class Viewer extends Component<Props, {}> {
@@ -153,7 +155,9 @@ class Viewer extends Component<Props, {}> {
       Stadium,
       "",
       this.scene,
-      () => {}
+      (e) => {
+        this.props.setLoadingPercent(Math.floor((e.loaded / 37379556) * 100));
+      }
     ).then((assetContainer) => {
       assetContainer.meshes[0].position = new BABYLON.Vector3(0, 0, 0);
       assetContainersHolder.push({
@@ -174,6 +178,7 @@ class Viewer extends Component<Props, {}> {
         this.scene
       ).then(() => {
         this.props.setisLoading(false);
+        this.props.setFirstTime(false);
       });
       assetContainer.addAllToScene();
       pointerEvents(this.scene, this.camera);
