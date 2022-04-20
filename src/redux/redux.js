@@ -7,8 +7,12 @@ import { videoReducer } from "./reducer/agoraVideoReducer";
 import { userReducer } from "./reducer/userDataReducer";
 import { avatarReducer } from "./reducer/avatarReducer";
 
-const middleware = [thunk];
-middleware.push(logger);
+let middleware = [];
+if (process.env.NODE_ENV === "development") {
+  middleware = [...middleware, thunk, logger];
+} else {
+  middleware = [...middleware, thunk];
+}
 
 const combinedReducer = combineReducers({
   UserReducer: userReducer,
