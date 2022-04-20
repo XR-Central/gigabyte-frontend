@@ -19,12 +19,14 @@ function UserDetails({ number, loading, setloading }) {
     <>
       <div className="user_input_Holder">
         <input
+          type={"text"}
           placeholder="First Name"
           onChange={(e) => {
             setfirstname(e.target.value);
           }}
         />
         <input
+          type={"text"}
           placeholder="Last Name"
           onChange={(e) => {
             setlastname(e.target.value);
@@ -32,6 +34,7 @@ function UserDetails({ number, loading, setloading }) {
         />
         {invalidMail && <label style={{ color: "red" }}>*Invalid Mail</label>}
         <input
+          type={"text"}
           placeholder="Your Email Address"
           onChange={(e) => {
             const email = e.target.value;
@@ -40,11 +43,23 @@ function UserDetails({ number, loading, setloading }) {
           }}
         />
         <input
+          type={"text"}
           placeholder="City"
           onChange={(e) => {
             setcity(e.target.value);
           }}
         />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            width: "100%",
+            justifyContent: "center",
+          }}
+        >
+          <input type={"checkbox"} />
+          <text>Subscribe for GIGABYTE newsletter</text>
+        </div>
         <button
           className="custom-btn BTN"
           disabled={

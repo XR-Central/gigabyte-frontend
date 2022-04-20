@@ -6,7 +6,7 @@
   justify-content: center;
   gap: 1em;
 }
-.user_input_Holder input {
+.user_input_Holder input[type="text"] {
   border: 1px solid #cacad1;
   border-radius: 1em;
   width: 90%;
