@@ -28,7 +28,7 @@ class AvatarCustomiser extends Component<Props, {}> {
       },
     ];
 
-    this.selectedProps = {
+    this.previousProps = {
       Gender: 0,
       Beard: 0,
       Eyeglass: 0,
@@ -127,7 +127,7 @@ class AvatarCustomiser extends Component<Props, {}> {
         shadow.rotation = new BABYLON.Vector3(Math.PI / 2, Math.PI, 0);
         const shadowMat = new BABYLON.StandardMaterial("shadowMat", this.scene);
         shadow.material = shadowMat;
-        this.Holder = mesh[0];
+        // this.Holder = mesh[0];
         this.resetCharacter();
       }
     );
@@ -183,21 +183,33 @@ class AvatarCustomiser extends Component<Props, {}> {
       this.resetCharacter();
       return;
     }
+    this.Holder._children[0].getChildren().forEach((mesh) => {
+      if (mesh.name == `${propName}_${this.previousProps[propName]}`) {
+        mesh.setEnabled(false);
+      }
+    });
+    this.Holder._children[0].getChildren().forEach((mesh) => {
+      if (mesh.name === `${propName}_${i}`) {
+        mesh.setEnabled(true);
+        this.previousProps[propName] = i;
+      }
+    });
     // this.Holder.getChildMeshes().forEach((ch_mesh) => {
     //   if (ch_mesh.name == propName + `_${this.selectedProps[propName]}`) {
     //     ch_mesh.setEnabled(false);
     //   }
     // });
-    this.Holder._children[0].getChildren().forEach((mesh) => {
-      if (mesh.name === `${propName}_${this.selectedProps[propName]}`) {
-        mesh.setEnabled(false);
-        this.selectedProps[propName] = i;
-      }
 
-      if (mesh.name === `${propName}_${i}`) {
-        mesh.setEnabled(true);
-      }
-    });
+    // this.Holder._children[0].getChildren().forEach((mesh) => {
+    //   if (mesh.name === `${propName}_${this.previousProps[propName]}`) {
+    //     mesh.setEnabled(false);
+    //     this.previousProps[propName] = i;
+    //   }
+
+    //   if (mesh.name === `${propName}_${i}`) {
+    //     mesh.setEnabled(true);
+    //   }
+    // });
 
     // this.scene.getMeshByName(`${propName}_${this.selectedProps[propName]}`) ||
     //   this.scene.getTransformNodeByName(
