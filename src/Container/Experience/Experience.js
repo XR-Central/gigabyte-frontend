@@ -44,16 +44,22 @@ function Experience({ auth }) {
     ref.current.startAnimation(name);
   };
 
-  const switchZone = (name, setdisplayMessages) => {
-    ref.current.switchZone(name, setdisplayMessages);
-  };
-
   const takeSelfie = () => {
     ref.current.takeSelfie();
   };
 
   const switchCam = () => {
     ref.current.switchCam();
+  };
+
+  const setupStadium = (name, setdisplayMessages) => {
+    ref.current.setupStadium(name, setdisplayMessages);
+  };
+  const setupLounge = (name, setdisplayMessages) => {
+    ref.current.setupLounge(name, setdisplayMessages);
+  };
+  const setupFanZone = (name, setdisplayMessages) => {
+    ref.current.setupFanZone(name, setdisplayMessages);
   };
 
   useEffect(() => {
@@ -87,7 +93,9 @@ function Experience({ auth }) {
           setmodalContent={setmodalContent}
           setwidth={setwidth}
           startAnim={startAnim}
-          switchZone={switchZone}
+          setupStadium={setupStadium}
+          setupLounge={setupLounge}
+          setupFanZone={setupFanZone}
           modalWidth={modalWidth}
           setmodalWidth={setmodalWidth}
           setPerspectiveChange={setPerspectiveChange}

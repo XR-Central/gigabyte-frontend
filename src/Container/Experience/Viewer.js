@@ -49,6 +49,9 @@ import {
 
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
+export let currentLoadedModel = null;
+
+export let loadFanzone = null;
 
 export let temp;
 
@@ -75,6 +78,7 @@ class Viewer extends Component<Props, {}> {
     this.freeCamera = "";
     this.light = "";
     this.music = "";
+    loadFanzone = this.setupLounge();
     this.zoneCallJoined = false;
 
     this.state = {};
@@ -90,6 +94,14 @@ class Viewer extends Component<Props, {}> {
 
     this.setupCamera();
     this.setupLights();
+    spawnLocalPlayer(
+      store.getState().UserReducer.userData.UUID,
+      this.camera,
+      this.scene
+    );
+    keyboardEvents(this.scene);
+    pointerEvents(this.scene, this.camera);
+
     this.setupStadium();
     engine.hideLoadingUI();
     this.props.setisLoading(true);
@@ -150,249 +162,19 @@ class Viewer extends Component<Props, {}> {
     this.scene.createDefaultSkybox(envTex, true, 10000);
   };
 
-  setupStadium = () => {
+  setupStadium = async (zoneName, setdisplayMessages) => {
     this.props.setisLoading(true);
+    if (currentLoadedModel) {
+      let childMeshes = currentLoadedModel.getChildMeshes();
+      childMeshes.forEach((mesh) => {
+        mesh?.material?.emissiveTexture?.dispose();
 
-    BABYLON.SceneLoader.ImportMesh(
-      "",
-      Stadium,
-      "",
-      this.scene,
-      (loadedMeshes) => {
-        let rootMesh = loadedMeshes[0];
-        console.log(rootMesh);
-        rootMesh.position = new BABYLON.Vector3.Zero();
-        enableNavigation(rootMesh);
-
-        spawnLocalPlayer(
-          store.getState().UserReducer.userData.UUID,
-          this.camera,
-          this.scene
-        ).then(() => {
-          this.props.setisLoading(false);
-          this.props.setFirstTime(false);
-          localPlayer.parent.position = new BABYLON.Vector3(-5, 7.2, 250);
-          localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
-          localPlayerMaxHeight = 7.2;
-          this.camera.cameraRotation = new BABYLON.Vector3(0, Math.PI, 0);
-          this.camera.alpha = 1.54;
-          this.camera.beta = 1.164;
-        });
-
-        pointerEvents(this.scene, this.camera);
-        // addWaterShader(this.scene);
-        // keyboardEvents(this.scene);
-
-        // spawnJerseyButtons(this.scene);
-
-        // const experienceZoneButtonMesh1 = this.scene.getMeshByName(
-        //   "Portrait Button.001_primitive0"
-        // );
-
-        // const experienceZoneButtonMesh2 = this.scene.getMeshByName(
-        //   "Portrait Button.002_primitive0"
-        // );
-
-        // setUpButtons(experienceZoneButtonMesh1, this.scene);
-        // setUpButtons(experienceZoneButtonMesh2, this.scene);
-
-        this.startBackgroundMusic();
-      },
-      (e) => {
-        console.log(e);
-      },
-      (error) => {
-        console.log(error);
-      }
-    );
-  };
-
-  setupLounge = () => {
-    BABYLON.SceneLoader.ImportMesh(
-      "",
-      Lounge,
-      "",
-      this.scene,
-      (loadedMeshes) => {
-        let rootMesh = loadedMeshes[0];
-      }
-    ).then((loungeAssetContainer) => {
-      loungeAssetContainer.meshes[0].position = new BABYLON.Vector3(
-        200,
-        0,
-        200
-      );
-
-      const floorMesh = loungeAssetContainer.meshes.find(
-        (mesh) => mesh.name === "Floor"
-      );
-      floorMesh.material.roughness = 0.21;
-      enableNavigation(loungeAssetContainer);
-
-      assetContainersHolder.push({
-        name: "Experience Lounge",
-        assetContainer: loungeAssetContainer,
-
-        localPlayerPosition: new BABYLON.Vector3(200, 1.2, 220),
-        localPlayerRotation: new BABYLON.Vector3(0, 0, 0),
-        cameraAlpha: 1.571,
-        cameraBeta: 1.281,
-        localPlayerMaxHeight: 1.2,
+        mesh?.material?.dispose();
       });
-      const stadiumButtonMesh = loungeAssetContainer.meshes.find(
-        (x) => x.name === "Portrait Button_primitive0"
-      );
-      setupStadiumButton(stadiumButtonMesh, this.scene);
-
-      let productMeshes = [];
-
-      const productMesh1 = loungeAssetContainer.meshes.find(
-        (x) => x.name === "48 U Monitor"
-      );
-
-      const productMesh2 = loungeAssetContainer.meshes.find(
-        (x) => x.name === "Aero 16"
-      );
-
-      const productMesh3 = loungeAssetContainer.meshes.find(
-        (x) => x.name === "Aorus 15"
-      );
-
-      const productMesh4 = loungeAssetContainer.meshes.find(
-        (x) => x.name === "FV43"
-      );
-
-      productMeshes.push(
-        productMesh1,
-        productMesh2,
-        productMesh3,
-        productMesh4
-      );
-
-      this.spawnInfoButton(
-        productMesh1,
-        { x: 1.5, y: 1.5, z: 1.5 },
-        { x: 0.6, y: 0.4, z: 0.1 },
-        "https://gigabyte-model-products.web.app/F048Monitor.html"
-      );
-      this.spawnInfoButton(
-        productMesh2,
-        { x: 0.8, y: 0.8, z: 0.8 },
-        { x: 0.2, y: 0.2, z: 0 },
-        "https://gigabyte-model-products.web.app/Aero16.html"
-      );
-      this.spawnInfoButton(
-        productMesh3,
-        { x: 0.8, y: 0.8, z: 0.8 },
-        { x: 0.23, y: 0.3, z: 0 },
-        "https://gigabyte-model-products.web.app/Aorus15.html"
-      );
-      this.spawnInfoButton(
-        productMesh4,
-        { x: 1.2, y: 1.2, z: 1.2 },
-        { x: 0.5, y: 0.4, z: 0.1 },
-        "https://gigabyte-model-products.web.app/FV43UMonitor.html"
-      );
-
-      //video
-      let videoPlane = loungeAssetContainer.meshes.find(
-        (x) => x.name === "Landscape_02"
-      );
-      setVideo(videoPlane, gigabyteVideo, this.scene);
-      videoPlane = loungeAssetContainer.meshes.find(
-        (x) => x.name === "Landscape_03"
-      );
-      setVideo(videoPlane, aorusVideo, this.scene);
-      //videos
-    });
-  };
-
-  setupFanZone = () => {
-    BABYLON.SceneLoader.LoadAssetContainerAsync(
-      FanZone,
-      "",
-      this.scene,
-      () => {}
-    ).then((fanzoneAssetContainer) => {
-      // fanzoneAssetContainer.meshes[0].position = new BABYLON.Vector3(
-      //   500,
-      //   0,
-      //   500
-      // );
-      enableNavigation(fanzoneAssetContainer);
-
-      assetContainersHolder.push({
-        name: FanZoneName,
-        assetContainer: fanzoneAssetContainer,
-        localPlayerPosition: new BABYLON.Vector3(0, 1.3, 3),
-        localPlayerRotation: new BABYLON.Vector3.Zero(),
-        cameraAlpha: 1.63,
-        cameraBeta: 1.281,
-        localPlayerMaxHeight: 1.3,
-      });
-
-      //video
-      let videoPlane = fanzoneAssetContainer.meshes.find(
-        (x) => x.name === "Screen_A"
-      );
-      setVideo(videoPlane, fanZoneVideo, this.scene);
-      //videos
-    });
-  };
-
-  startAnimation = (animName) => {
-    for (let index = 0; index < localPlayer.animations.length; index++) {
-      const element = localPlayer.animations[index];
-      if (element.name === animName) {
-        element.play(false);
-        onAnimPlayed(animName);
-        localPlayer["currentAnim"] = index;
-        element.onAnimationGroupEndObservable.add(() => {
-          localPlayer.animations[0].play(true);
-        });
-      } else {
-        element.stop();
-      }
+      currentLoadedModel.dispose();
+      currentLoadedModel = null;
     }
-  };
-
-  switchZone = async (zoneName, setdisplayMessages) => {
-    if (
-      store.getState().UserReducer.userData.Role == "Visitor" &&
-      zoneName == FanZoneName
-    ) {
-      window.enqueueSnackbar("Please participate in PC Build Game to enter", {
-        variant: "info",
-        autoHideDuration: 2000,
-      });
-      return;
-    }
-    store.dispatch(UPDATE_ZONE(zoneName));
-    this.props.setisLoading(true);
-    if (zoneName == FanZoneName) {
-      LeaveChat();
-      setdisplayMessages([]);
-      await joinChat("FanZone");
-      await joinCall("FanZone");
-      await localUserLeave(
-        store.getState().UserReducer.userData.UUID,
-        store.getState().UserReducer.userData.Room_Id
-      );
-      if (AllUsers !== undefined) {
-        AllUsers.forEach((user, i) => {
-          if (user.userId != store.getState().UserReducer.userData.UUID) {
-            this.scene.getMeshByName(user.userId)?.dispose();
-          }
-          AllUsers.splice(i, 1);
-        });
-      }
-
-      resetAllUsers();
-
-      joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
-
-      this.zoneCallJoined = true;
-    } else if (this.zoneCallJoined) {
+    if (this.zoneCallJoined) {
       const roomid = store.getState().UserReducer.userData.Room_Id;
       await leaveCall();
       await LeaveChat();
@@ -416,39 +198,251 @@ class Viewer extends Component<Props, {}> {
       this.zoneCallJoined = false;
     }
 
-    if (zoneName === "Stadium") {
-      this.startBackgroundMusic();
+    BABYLON.SceneLoader.ImportMesh(
+      "",
+      Stadium,
+      "",
+      this.scene,
+      (loadedMeshes) => {
+        store.dispatch(UPDATE_ZONE(zoneName));
+
+        let rootMesh = loadedMeshes[0];
+        rootMesh.position = new BABYLON.Vector3.Zero();
+        enableNavigation(rootMesh);
+
+        localPlayer.parent.position = new BABYLON.Vector3(-5, 7.2, 250);
+        localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
+        localPlayerMaxHeight = 7.2;
+        this.camera.cameraRotation = new BABYLON.Vector3(0, Math.PI, 0);
+        this.camera.alpha = 1.54;
+        this.camera.beta = 1.164;
+
+        addWaterShader(this.scene);
+
+        spawnJerseyButtons(this.scene);
+
+        const experienceZoneButtonMesh1 = this.scene.getMeshByName(
+          "Portrait Button.001_primitive0"
+        );
+
+        const experienceZoneButtonMesh2 = this.scene.getMeshByName(
+          "Portrait Button.002_primitive0"
+        );
+
+        setUpButtons(experienceZoneButtonMesh1, this.scene);
+        setUpButtons(experienceZoneButtonMesh2, this.scene);
+
+        this.startBackgroundMusic();
+        this.props.setisLoading(false);
+        this.props.setFirstTime(false);
+      },
+      (e) => {
+        console.log(e);
+      },
+      (error) => {
+        console.log(error);
+      }
+    );
+  };
+
+  setupLounge = async (zoneName, setdisplayMessages) => {
+    this.props.setisLoading(true);
+    if (currentLoadedModel) {
+      let childMeshes = currentLoadedModel.getChildMeshes();
+      childMeshes.forEach((mesh) => {
+        mesh?.material?.emissiveTexture?.dispose();
+
+        mesh?.material?.dispose();
+      });
+      currentLoadedModel.dispose();
+      currentLoadedModel = null;
     }
-    for (let index = 0; index < assetContainersHolder.length; index++) {
-      const element = assetContainersHolder[index];
-      if (element.name === zoneName) {
-        this.music.stop();
-        assetContainersHolder.forEach((container) => {
-          container.assetContainer.removeAllFromScene();
-          container.assetContainer.transformNodes.forEach((node) => {
-            if (node.name === "btnHolder") {
-              node.setEnabled(false);
-            }
-          });
+    if (this.zoneCallJoined) {
+      const roomid = store.getState().UserReducer.userData.Room_Id;
+      await leaveCall();
+      await LeaveChat();
+      setdisplayMessages([]);
+      await joinChat(roomid);
+      await localUserLeave(
+        store.getState().UserReducer.userData.UUID,
+        store.getState().UserReducer.userData.Room_Id
+      );
+      if (AllUsers !== undefined) {
+        AllUsers.forEach((user, i) => {
+          if (user.userId != store.getState().UserReducer.userData.UUID) {
+            this.scene.getMeshByName(user.userId)?.dispose();
+          }
+          AllUsers.splice(i, 1);
+        });
+      }
+
+      resetAllUsers();
+      joinRoom(this.scene, store.getState().AvatarReducer, roomid);
+      this.zoneCallJoined = false;
+    }
+
+    BABYLON.SceneLoader.ImportMesh(
+      "",
+      Lounge,
+      "",
+      this.scene,
+      (loadedMeshes) => {
+        store.dispatch(UPDATE_ZONE(zoneName));
+        let rootMesh = loadedMeshes[0];
+        rootMesh.position = new BABYLON.Vector3(200, 0, 200);
+
+        enableNavigation(rootMesh);
+
+        localPlayer.parent.position = new BABYLON.Vector3(200, 1.2, 220);
+        localPlayer.parent.rotation = new BABYLON.Vector3(0, 0, 0);
+        this.camera.alpha = 1.571;
+        this.camera.beta = 1.281;
+        localPlayerMaxHeight = 1.2;
+
+        const floorMesh = this.scene.getMeshByName("Floor");
+        floorMesh.material.roughness = 0.21;
+
+        const stadiumButtonMesh = this.scene.getMeshByName(
+          "Portrait Button_primitive0"
+        );
+        setupStadiumButton(stadiumButtonMesh, this.scene);
+
+        let productMeshes = [
+          {
+            productMesh: "48 U Monitor",
+            scale: { x: 1.5, y: 1.5, z: 1.5 },
+            offset: { x: 0.6, y: 0.4, z: 0.1 },
+            url: "https://gigabyte-model-products.web.app/F048Monitor.html",
+          },
+          {
+            productMesh: "Aero 16",
+            scale: { x: 0.8, y: 0.8, z: 0.8 },
+            offset: { x: 0.2, y: 0.2, z: 0 },
+            url: "https://gigabyte-model-products.web.app/Aero16.html",
+          },
+          {
+            productMesh: "Aorus 15",
+            scale: { x: 0.8, y: 0.8, z: 0.8 },
+            offset: { x: 0.23, y: 0.3, z: 0 },
+            url: "https://gigabyte-model-products.web.app/Aorus15.html",
+          },
+          {
+            productMesh: "FV43",
+            scale: { x: 1.2, y: 1.2, z: 1.2 },
+            offset: { x: 0.5, y: 0.4, z: 0.1 },
+            url: "https://gigabyte-model-products.web.app/FV43UMonitor.html",
+          },
+        ];
+
+        productMeshes.forEach((mesh) => {
+          this.spawnInfoButton(
+            mesh.productMesh,
+            mesh.scale,
+            mesh.offset,
+            mesh.url
+          );
         });
 
-        element.assetContainer.addAllToScene();
-        element.assetContainer.transformNodes.forEach((node) => {
-          if (node.name === "btnHolder") {
-            node.setEnabled(true);
-          }
-        });
-        localPlayerMaxHeight = element.localPlayerMaxHeight;
-        element.assetContainer.scene.cameras[0].alpha = element.cameraAlpha;
-        element.assetContainer.scene.cameras[0].beta = element.cameraBeta;
-        element.assetContainer.scene.getMeshByName(
-          store.getState().UserReducer.userData.UUID
-        ).position = element.localPlayerPosition;
-        element.assetContainer.scene.getMeshByName(
-          store.getState().UserReducer.userData.UUID
-        ).rotation = element.localPlayerRotation;
+        setVideo("Landscape_02", gigabyteVideo, this.scene);
+
+        setVideo("Landscape_03", aorusVideo, this.scene);
+
         this.props.setisLoading(false);
-        return;
+      },
+      (e) => {
+        console.log(e);
+      },
+      (error) => {
+        console.log(error);
+      }
+    );
+  };
+
+  setupFanZone = async (zoneName, setdisplayMessages) => {
+    this.props.setisLoading(true);
+    if (currentLoadedModel) {
+      let childMeshes = currentLoadedModel.getChildMeshes();
+      childMeshes.forEach((mesh) => {
+        mesh?.material?.emissiveTexture?.dispose();
+
+        mesh?.material?.dispose();
+      });
+      currentLoadedModel.dispose();
+      currentLoadedModel = null;
+    }
+    if (
+      store.getState().UserReducer.userData.Role == "Visitor" &&
+      zoneName == FanZoneName
+    ) {
+      window.enqueueSnackbar(
+        "Participate in Lucky Draw to win a chance to meet your stars",
+        {
+          variant: "info",
+          autoHideDuration: 2000,
+        }
+      );
+      return;
+    }
+    store.dispatch(UPDATE_ZONE(FanZoneName));
+
+    if (zoneName == FanZoneName) {
+      LeaveChat();
+      setdisplayMessages([]);
+      await joinChat("FanZone");
+      await joinCall("FanZone");
+      await localUserLeave(
+        store.getState().UserReducer.userData.UUID,
+        store.getState().UserReducer.userData.Room_Id
+      );
+      if (AllUsers !== undefined) {
+        AllUsers.forEach((user, i) => {
+          if (user.userId != store.getState().UserReducer.userData.UUID) {
+            this.scene.getMeshByName(user.userId)?.dispose();
+          }
+          AllUsers.splice(i, 1);
+        });
+      }
+
+      resetAllUsers();
+
+      joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
+
+      this.zoneCallJoined = true;
+    }
+
+    BABYLON.SceneLoader.ImportMesh(
+      "",
+      FanZone,
+      "",
+      this.scene,
+      (loadedMeshes) => {
+        let rootMesh = loadedMeshes[0];
+        enableNavigation(rootMesh);
+        localPlayer.parent.position = new BABYLON.Vector3(0, 1.3, 3);
+        localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
+        this.camera.alpha = 1.63;
+        this.camera.beta = 1.281;
+        localPlayerMaxHeight = 1.3;
+
+        setVideo("Screen_A", fanZoneVideo, this.scene);
+
+        this.props.setisLoading(false);
+      }
+    );
+  };
+
+  startAnimation = (animName) => {
+    for (let index = 0; index < localPlayer.animations.length; index++) {
+      const element = localPlayer.animations[index];
+      if (element.name === animName) {
+        element.play(false);
+        onAnimPlayed(animName);
+        localPlayer["currentAnim"] = index;
+        element.onAnimationGroupEndObservable.add(() => {
+          localPlayer.animations[0].play(true);
+        });
+      } else {
+        element.stop();
       }
     }
   };
@@ -522,6 +516,7 @@ class Viewer extends Component<Props, {}> {
   };
 
   spawnInfoButton = (mesh, scale, offset, url) => {
+    let parentMesh = this.scene.getMeshByName(mesh);
     const infoBTN = BABYLON.MeshBuilder.CreateDisc(
       "info",
       { radius: 0.1, sideOrientation: BABYLON.Mesh.DOUBLESIDE },
@@ -547,7 +542,7 @@ class Viewer extends Component<Props, {}> {
       })
     );
 
-    infoBTN.parent = mesh;
+    infoBTN.parent = parentMesh;
     infoBTN.scaling = new BABYLON.Vector3(scale.x, scale.y, scale.z);
     infoBTN.position = new BABYLON.Vector3(offset.x, offset.y, offset.z);
 

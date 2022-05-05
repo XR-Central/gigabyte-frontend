@@ -72,6 +72,9 @@ function Bar({
   modalOpen,
   startAnim,
   switchZone,
+  setupStadium,
+  setupLounge,
+  setupFanZone,
   takeSelfie,
   setisiframe,
   setdisplayMessages,
@@ -104,15 +107,17 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone("Fan Zone", setdisplayMessages);
+            // switchZone("Fan Zone", setdisplayMessages);
+            setupFanZone("Fan Zone", setdisplayMessages);
           }}
         >
-          {"Enter Meet & Greet"}
+          {"Meet & Greet LSG Players"}
         </ListItem>
         <ListItem
           button
           onClick={(e) => {
-            switchZone("Experience Lounge", setdisplayMessages);
+            // switchZone("Experience Lounge", setdisplayMessages);
+            setupLounge("Experience Lounge", setdisplayMessages);
           }}
         >
           Enter Experience Lounge
@@ -120,7 +125,8 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            switchZone("Stadium", setdisplayMessages);
+            // switchZone("Stadium", setdisplayMessages);
+            setupStadium("Stadium", setdisplayMessages);
           }}
         >
           Enter Stadium

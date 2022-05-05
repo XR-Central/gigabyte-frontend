@@ -94,9 +94,11 @@ export const setVideo = (videoPlane, url, scene) => {
       muted: true,
     }
   );
-  videoPlane.material = new BABYLON.PBRMaterial("", scene);
-  videoPlane.material.albedoTexture = videoTex;
-  videoPlane.material.unlit = true;
+
+  let mesh = scene.getMeshByName(videoPlane);
+  mesh.material = new BABYLON.PBRMaterial("", scene);
+  mesh.material.albedoTexture = videoTex;
+  mesh.material.unlit = true;
 };
 
 export const spawnJerseyButtons = async (scene) => {

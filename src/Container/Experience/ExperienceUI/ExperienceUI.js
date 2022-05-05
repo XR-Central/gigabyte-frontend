@@ -18,6 +18,9 @@ import { useSnackbar } from "notistack";
 function ExperienceUI({
   startAnim,
   switchZone,
+  setupStadium,
+  setupLounge,
+  setupFanZone,
   setopenModal,
   openModal,
   takeSelfie,
@@ -228,7 +231,9 @@ function ExperienceUI({
         setmodalWidth={setmodalWidth}
         modalOpen={openModal}
         startAnim={startAnim}
-        switchZone={switchZone}
+        setupStadium={setupStadium}
+        setupLounge={setupLounge}
+        setupFanZone={setupFanZone}
         takeSelfie={takeSelfie}
         setdisplayMessages={setdisplayMessages}
         shareOpen={shareOpen}

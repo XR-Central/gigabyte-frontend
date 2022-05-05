@@ -26,7 +26,7 @@ let currentScene = null;
 export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
   let gender = null;
   if (avatarConfig.Gender === 0) {
-    gender = "male.glb";
+    gender = "male_final.glb";
   } else {
     gender = "female.glb";
   }

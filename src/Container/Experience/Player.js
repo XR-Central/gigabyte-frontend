@@ -19,7 +19,7 @@ export const spawnLocalPlayer = async (userid, camera, scene) => {
   const avatarConfig = store.getState().AvatarReducer;
   let gender = null;
   if (avatarConfig.Gender === 0) {
-    gender = "male.glb";
+    gender = "male_final.glb";
   } else {
     gender = "female.glb";
   }
