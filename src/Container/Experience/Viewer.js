@@ -2,7 +2,7 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Stadium from "../../assets/Stadium_140422.glb";
+import Stadium from "../../assets/Gigabyte  Updated Stadium.glb";
 import Lounge from "../../assets/Experience Lounge.glb";
 import FanZone from "../../assets/meetngreet1.glb";
 
@@ -156,7 +156,7 @@ class Viewer extends Component<Props, {}> {
       "",
       this.scene,
       (e) => {
-        this.props.setLoadingPercent(Math.floor((e.loaded / 37379556) * 100));
+        this.props.setLoadingPercent(Math.floor((e.loaded / 16916480) * 100));
       }
     ).then((assetContainer) => {
       assetContainer.meshes[0].position = new BABYLON.Vector3(0, 0, 0);
