@@ -1,49 +1,23 @@
 import * as BABYLON from "babylonjs";
 import { store } from "../../redux/redux";
 
-import { assetContainersHolder, temp } from "./Viewer";
+import {
+  assetContainersHolder,
+  loadExpLounge,
+  loadStadium,
+  temp,
+} from "./Viewer";
 import { applyJerseyToLocalPlayer, localPlayer } from "./Player";
 import { switchJersey } from "./Network";
 
 export const setUpButtons = (expZoneButton, scene) => {
-  // const expZoneButton = new BABYLON.MeshBuilder.CreatePlane(
-  //   "expZoneButton",
-  //   {},
-  //   scene
-  // );
-  // expZoneButton.position = new BABYLON.Vector3(-8, 12, -126);
-  // expZoneButton.rotation.y = Math.PI;
-  // expZoneButton.scaling = new BABYLON.Vector3(35, 5, 1);
-
-  // const mat = new BABYLON.PBRMaterial("expZoneButton", scene);
-  // mat.albedoTexture = new BABYLON.Texture(expZone, scene);
-  // mat.unlit = true;
-  // expZoneButton.material = mat;
-
   expZoneButton.actionManager = new BABYLON.ActionManager(scene);
-  // expZoneButton.actionManager.registerAction(
-  //   new BABYLON.ExecuteCodeAction(
-  //     BABYLON.ActionManager.OnPointerOverTrigger,
-  //     function (evt) {
-  //       expZoneButton.scaling = new BABYLON.Vector3(36, 5.5, 1.2);
-  //     }
-  //   )
-  // );
-  // //
-  // expZoneButton.actionManager.registerAction(
-  //   new BABYLON.ExecuteCodeAction(
-  //     BABYLON.ActionManager.OnPointerOutTrigger,
-  //     function (evt) {
-  //       expZoneButton.scaling = new BABYLON.Vector3(35, 5, 1);
-  //     }
-  //   )
-  // );
-  //
+
   expZoneButton.actionManager.registerAction(
     new BABYLON.ExecuteCodeAction(
       BABYLON.ActionManager.OnPickTrigger,
       function (evt) {
-        switchZone("Experience Lounge");
+        loadExpLounge();
       }
     )
   );
@@ -51,29 +25,12 @@ export const setUpButtons = (expZoneButton, scene) => {
 
 export const setupStadiumButton = (plane, scene) => {
   plane.actionManager = new BABYLON.ActionManager(scene);
-  // plane.actionManager.registerAction(
-  //   new BABYLON.ExecuteCodeAction(
-  //     BABYLON.ActionManager.OnPointerOverTrigger,
-  //     function (evt) {
-  //       plane.scaling = new BABYLON.Vector3(-4.8, -1.07, -1);
-  //     }
-  //   )
-  // );
-  // //
-  // plane.actionManager.registerAction(
-  //   new BABYLON.ExecuteCodeAction(
-  //     BABYLON.ActionManager.OnPointerOutTrigger,
-  //     function (evt) {
-  //       plane.scaling = new BABYLON.Vector3(-4.5, -1, -1);
-  //     }
-  //   )
-  // );
-  //
+
   plane.actionManager.registerAction(
     new BABYLON.ExecuteCodeAction(
       BABYLON.ActionManager.OnPickTrigger,
       function (evt) {
-        switchZone("Stadium");
+        loadStadium();
       }
     )
   );
@@ -102,15 +59,19 @@ export const setVideo = (videoPlane, url, scene) => {
 };
 
 export const spawnJerseyButtons = async (scene) => {
-  const btnHolder = new BABYLON.TransformNode("btnHolder");
+  const btnHolder = new BABYLON.TransformNode("btnHolder", scene);
   // var hl = new BABYLON.HighlightLayer("hl1", scene);
   await fetch("/jerseyButtons.json").then((response) => {
     response.json().then((data) => {
       Object.keys(data).forEach((btn) => {
-        const jerseyBTN = BABYLON.MeshBuilder.CreatePlane(btn, {
-          size: 3,
-          sideOrientation: BABYLON.Mesh.DOUBLESIDE,
-        });
+        const jerseyBTN = BABYLON.MeshBuilder.CreatePlane(
+          btn,
+          {
+            size: 3,
+            sideOrientation: BABYLON.Mesh.DOUBLESIDE,
+          },
+          scene
+        );
         jerseyBTN.scaling = new BABYLON.Vector3(2, 0.5, 1);
 
         // hl.addMesh(jerseyBTN, BABYLON.Color3.Green());

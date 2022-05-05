@@ -2,7 +2,8 @@ import React, { Component } from "react";
 import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
-import Stadium from "../../assets/Gigabyte  Updated Stadium.glb";
+import Stadium from "../../assets/Gigabyte Stadium System Optimized.glb";
+import stadiumMob from "../../assets/Stadium Mobile Optimized.glb";
 import Lounge from "../../assets/Gigabyte Experience Lounge_01.glb";
 import FanZone from "../../assets/meetngreet1.glb";
 
@@ -47,11 +48,14 @@ import {
   socket,
 } from "./Network";
 
+import DeviceDetector from "device-detector-js";
+
 export let assetContainersHolder = [];
 var localPlayerMaxHeight = 7.2;
 export let currentLoadedModel = null;
 
-export let loadFanzone = null;
+export let loadStadium = null;
+export let loadExpLounge = null;
 
 export let temp;
 
@@ -76,9 +80,11 @@ class Viewer extends Component<Props, {}> {
     this.scene = "";
     this.camera = "";
     this.freeCamera = "";
+    this.device = null;
+    loadStadium = this.setupStadium;
+    loadExpLounge = this.setupLounge;
     this.light = "";
     this.music = "";
-    loadFanzone = this.setupLounge();
     this.zoneCallJoined = false;
 
     this.state = {};
@@ -99,10 +105,10 @@ class Viewer extends Component<Props, {}> {
       this.camera,
       this.scene
     );
-    keyboardEvents(this.scene);
-    pointerEvents(this.scene, this.camera);
 
     this.setupStadium();
+    keyboardEvents(this.scene);
+    pointerEvents(this.scene, this.camera);
     engine.hideLoadingUI();
     this.props.setisLoading(true);
 
@@ -145,6 +151,10 @@ class Viewer extends Component<Props, {}> {
     );
 
     this.freeCamera.attachControl(this.canvas, true);
+
+    const deviceDetector = new DeviceDetector();
+    const userAgent = window.navigator.userAgent;
+    this.device = deviceDetector.parse(userAgent);
   };
 
   setupLights = () => {
@@ -155,58 +165,56 @@ class Viewer extends Component<Props, {}> {
     );
     light.intensity = 0.7;
 
-    var envTex = new BABYLON.CubeTexture(
-      "https://playground.babylonjs.com/textures/environment.env",
-      this.scene
-    );
-    this.scene.createDefaultSkybox(envTex, true, 10000);
+    const images = [
+      "./skybox/nx.jpg",
+      "./skybox/py.jpg",
+      "./skybox/nz.jpg",
+      "./skybox/px.jpg",
+      "./skybox/ny.jpg",
+      "./skybox/pz.jpg",
+    ];
+
+    const envTex = new BABYLON.CubeTexture.CreateFromImages(images, this.scene);
+    this.scene.environmentIntensity = 1.6;
+
+    const skybox = this.scene.createDefaultSkybox(envTex, true, 10000);
+    skybox.material.reflectionTexture.rotationY = 3;
   };
 
   setupStadium = async (zoneName, setdisplayMessages) => {
     this.props.setisLoading(true);
     if (currentLoadedModel) {
       let childMeshes = currentLoadedModel.getChildMeshes();
+      let node = this.scene.getTransformNodeByName("btnHolder");
+      if (node) {
+        node.dispose();
+      }
       childMeshes.forEach((mesh) => {
         mesh?.material?.emissiveTexture?.dispose();
-
         mesh?.material?.dispose();
       });
       currentLoadedModel.dispose();
       currentLoadedModel = null;
     }
-    if (this.zoneCallJoined) {
-      const roomid = store.getState().UserReducer.userData.Room_Id;
-      await leaveCall();
-      await LeaveChat();
-      setdisplayMessages([]);
-      await joinChat(roomid);
-      await localUserLeave(
-        store.getState().UserReducer.userData.UUID,
-        store.getState().UserReducer.userData.Room_Id
-      );
-      if (AllUsers !== undefined) {
-        AllUsers.forEach((user, i) => {
-          if (user.userId != store.getState().UserReducer.userData.UUID) {
-            this.scene.getMeshByName(user.userId)?.dispose();
-          }
-          AllUsers.splice(i, 1);
-        });
-      }
 
-      resetAllUsers();
-      joinRoom(this.scene, store.getState().AvatarReducer, roomid);
-      this.zoneCallJoined = false;
+    let model = null;
+    if (this.device.device.type === "desktop") {
+      model = Stadium;
+    } else {
+      console.log("smartphone");
+      model = stadiumMob;
     }
 
     BABYLON.SceneLoader.ImportMesh(
       "",
-      Stadium,
+      model,
       "",
       this.scene,
       (loadedMeshes) => {
         store.dispatch(UPDATE_ZONE(zoneName));
 
         let rootMesh = loadedMeshes[0];
+        currentLoadedModel = rootMesh;
         rootMesh.position = new BABYLON.Vector3.Zero();
         enableNavigation(rootMesh);
 
@@ -232,9 +240,11 @@ class Viewer extends Component<Props, {}> {
         setUpButtons(experienceZoneButtonMesh1, this.scene);
         setUpButtons(experienceZoneButtonMesh2, this.scene);
 
-        this.startBackgroundMusic();
+        // this.startBackgroundMusic();
         this.props.setisLoading(false);
         this.props.setFirstTime(false);
+
+        // this.scene.debugLayer.show();
       },
       (e) => {
         console.log(e);
@@ -243,12 +253,40 @@ class Viewer extends Component<Props, {}> {
         console.log(error);
       }
     );
+
+    if (this.zoneCallJoined) {
+      const roomid = store.getState().UserReducer.userData.Room_Id;
+      await leaveCall();
+      await LeaveChat();
+      setdisplayMessages([]);
+      await joinChat(roomid);
+      await localUserLeave(
+        store.getState().UserReducer.userData.UUID,
+        store.getState().UserReducer.userData.Room_Id
+      );
+      if (AllUsers !== undefined) {
+        AllUsers.forEach((user, i) => {
+          if (user.userId != store.getState().UserReducer.userData.UUID) {
+            this.scene.getMeshByName(user.userId)?.dispose();
+          }
+          AllUsers.splice(i, 1);
+        });
+      }
+
+      resetAllUsers();
+      joinRoom(this.scene, store.getState().AvatarReducer, roomid);
+      this.zoneCallJoined = false;
+    }
   };
 
   setupLounge = async (zoneName, setdisplayMessages) => {
     this.props.setisLoading(true);
     if (currentLoadedModel) {
       let childMeshes = currentLoadedModel.getChildMeshes();
+      let node = this.scene.getTransformNodeByName("btnHolder");
+      if (node) {
+        node.dispose();
+      }
       childMeshes.forEach((mesh) => {
         mesh?.material?.emissiveTexture?.dispose();
 
@@ -289,6 +327,8 @@ class Viewer extends Component<Props, {}> {
       (loadedMeshes) => {
         store.dispatch(UPDATE_ZONE(zoneName));
         let rootMesh = loadedMeshes[0];
+        currentLoadedModel = rootMesh;
+
         rootMesh.position = new BABYLON.Vector3(200, 0, 200);
 
         enableNavigation(rootMesh);
@@ -362,6 +402,10 @@ class Viewer extends Component<Props, {}> {
     this.props.setisLoading(true);
     if (currentLoadedModel) {
       let childMeshes = currentLoadedModel.getChildMeshes();
+      let node = this.scene.getTransformNodeByName("btnHolder");
+      if (node) {
+        node.dispose();
+      }
       childMeshes.forEach((mesh) => {
         mesh?.material?.emissiveTexture?.dispose();
 
@@ -417,6 +461,8 @@ class Viewer extends Component<Props, {}> {
       this.scene,
       (loadedMeshes) => {
         let rootMesh = loadedMeshes[0];
+        currentLoadedModel = rootMesh;
+
         enableNavigation(rootMesh);
         localPlayer.parent.position = new BABYLON.Vector3(0, 1.3, 3);
         localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
@@ -496,7 +542,7 @@ class Viewer extends Component<Props, {}> {
   startBackgroundMusic = () => {
     this.music = new BABYLON.Sound(
       "Music",
-      "StadiumCrowd_cXy4P_01.wav",
+      "/StadiumCrowd_cXy4P_01.wav",
       this.scene,
       null,
       {

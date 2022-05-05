@@ -19,6 +19,7 @@
     "babylonjs-loaders": "^4.2.2",
     "babylonjs-materials": "^4.2.2",
     "cannon": "^0.6.2",
+    "device-detector-js": "^3.0.3",
     "emoji-picker-react": "^3.5.1",
     "notistack": "^2.0.4",
     "react": "^17.0.2",

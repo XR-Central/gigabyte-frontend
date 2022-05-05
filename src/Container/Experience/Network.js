@@ -8,7 +8,6 @@ import {
   localPlayer,
   setCharacter,
 } from "./Player";
-import Avatar from "../../assets/All in one_05.glb";
 import { session_Ended } from "../../API/API";
 import { landingUrl } from "../../constants/constants";
 import { UPDATE_USER_COUNT } from "../../redux/actions/userDataAction";
