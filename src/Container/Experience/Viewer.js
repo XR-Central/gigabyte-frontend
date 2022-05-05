@@ -3,7 +3,7 @@ import * as BABYLON from "babylonjs";
 import "babylonjs-loaders";
 
 import Stadium from "../../assets/Gigabyte  Updated Stadium.glb";
-import Lounge from "../../assets/Experience Lounge.glb";
+import Lounge from "../../assets/Gigabyte Experience Lounge_01.glb";
 import FanZone from "../../assets/meetngreet1.glb";
 
 import BabylonScene from "./Scene";
@@ -90,7 +90,7 @@ class Viewer extends Component<Props, {}> {
 
     this.setupCamera();
     this.setupLights();
-    this.setupStudio();
+    this.setupStadium();
     engine.hideLoadingUI();
     this.props.setisLoading(true);
 
@@ -150,67 +150,72 @@ class Viewer extends Component<Props, {}> {
     this.scene.createDefaultSkybox(envTex, true, 10000);
   };
 
-  setupStudio = () => {
-    BABYLON.SceneLoader.LoadAssetContainerAsync(
+  setupStadium = () => {
+    this.props.setisLoading(true);
+
+    BABYLON.SceneLoader.ImportMesh(
+      "",
       Stadium,
       "",
       this.scene,
+      (loadedMeshes) => {
+        let rootMesh = loadedMeshes[0];
+        console.log(rootMesh);
+        rootMesh.position = new BABYLON.Vector3.Zero();
+        enableNavigation(rootMesh);
+
+        spawnLocalPlayer(
+          store.getState().UserReducer.userData.UUID,
+          this.camera,
+          this.scene
+        ).then(() => {
+          this.props.setisLoading(false);
+          this.props.setFirstTime(false);
+          localPlayer.parent.position = new BABYLON.Vector3(-5, 7.2, 250);
+          localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
+          localPlayerMaxHeight = 7.2;
+          this.camera.cameraRotation = new BABYLON.Vector3(0, Math.PI, 0);
+          this.camera.alpha = 1.54;
+          this.camera.beta = 1.164;
+        });
+
+        pointerEvents(this.scene, this.camera);
+        // addWaterShader(this.scene);
+        // keyboardEvents(this.scene);
+
+        // spawnJerseyButtons(this.scene);
+
+        // const experienceZoneButtonMesh1 = this.scene.getMeshByName(
+        //   "Portrait Button.001_primitive0"
+        // );
+
+        // const experienceZoneButtonMesh2 = this.scene.getMeshByName(
+        //   "Portrait Button.002_primitive0"
+        // );
+
+        // setUpButtons(experienceZoneButtonMesh1, this.scene);
+        // setUpButtons(experienceZoneButtonMesh2, this.scene);
+
+        this.startBackgroundMusic();
+      },
       (e) => {
-        this.props.setLoadingPercent(Math.floor((e.loaded / 16916480) * 100));
+        console.log(e);
+      },
+      (error) => {
+        console.log(error);
       }
-    ).then((assetContainer) => {
-      assetContainer.meshes[0].position = new BABYLON.Vector3(0, 0, 0);
-      assetContainersHolder.push({
-        name: "Stadium",
-        assetContainer: assetContainer,
-        // cameraPosition: new BABYLON.Vector3(-5, 15, 250),
-        cameraRotation: new BABYLON.Vector3(0, Math.PI, 0),
-        cameraAlpha: 1.54,
-        cameraBeta: 1.164,
-        localPlayerPosition: new BABYLON.Vector3(-5, 7.2, 250),
-        localPlayerRotation: new BABYLON.Vector3.Zero(),
-        localPlayerMaxHeight: 7.2,
-      });
-      enableNavigation(assetContainer);
-      spawnLocalPlayer(
-        store.getState().UserReducer.userData.UUID,
-        this.camera,
-        this.scene
-      ).then(() => {
-        this.props.setisLoading(false);
-        this.props.setFirstTime(false);
-      });
-      assetContainer.addAllToScene();
-      pointerEvents(this.scene, this.camera);
-      addWaterShader(this.scene);
-      // joinRoom(this.camera, this.scene, {});
-      const experienceZoneButtonMesh1 = assetContainer.meshes.find(
-        (x) => x.name === "Portrait Button.001_primitive0"
-      );
-
-      const experienceZoneButtonMesh2 = assetContainer.meshes.find(
-        (x) => x.name === "Portrait Button.002_primitive0"
-      );
-
-      setUpButtons(experienceZoneButtonMesh1, this.scene);
-      setUpButtons(experienceZoneButtonMesh2, this.scene);
-
-      keyboardEvents(this.scene);
-      spawnJerseyButtons(this.scene).then((e) => {
-        assetContainer.transformNodes.push(e);
-      });
-      this.setupLounge();
-      this.setupFanZone();
-      this.startBackgroundMusic();
-    });
+    );
   };
 
   setupLounge = () => {
-    BABYLON.SceneLoader.LoadAssetContainerAsync(
+    BABYLON.SceneLoader.ImportMesh(
+      "",
       Lounge,
       "",
       this.scene,
-      () => {}
+      (loadedMeshes) => {
+        let rootMesh = loadedMeshes[0];
+      }
     ).then((loungeAssetContainer) => {
       loungeAssetContainer.meshes[0].position = new BABYLON.Vector3(
         200,
