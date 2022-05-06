@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "metaversegigabyte",
     "public": "build",
     "ignore": [
       "firebase.json",
