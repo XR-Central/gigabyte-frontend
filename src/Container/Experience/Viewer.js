@@ -5,7 +5,9 @@ import "babylonjs-loaders";
 import Stadium from "../../assets/Gigabyte Stadium System Optimized.glb";
 import stadiumMob from "../../assets/Stadium Mobile Optimized.glb";
 import Lounge from "../../assets/Gigabyte Experience Lounge_01.glb";
+import loungeMob from "../../assets/Gigabyte  Mobile Experience Lounge.glb";
 import FanZone from "../../assets/meetngreet1.glb";
+import fanZoneMob from "../../assets/MeetnGreet_Mobile.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
@@ -100,6 +102,7 @@ class Viewer extends Component<Props, {}> {
 
     this.setupCamera();
     this.setupLights();
+
     spawnLocalPlayer(
       store.getState().UserReducer.userData.UUID,
       this.camera,
@@ -107,6 +110,7 @@ class Viewer extends Component<Props, {}> {
     );
 
     this.setupStadium();
+
     keyboardEvents(this.scene);
     pointerEvents(this.scene, this.camera);
     engine.hideLoadingUI();
@@ -143,6 +147,14 @@ class Viewer extends Component<Props, {}> {
 
     this.camera.upperRadiusLimit = 8;
     this.camera.lowerRadiusLimit = 0;
+
+    this.camera.keysUp.pop(38);
+    this.camera.keysDown.pop(40);
+    this.camera.keysLeft.pop(37);
+    this.camera.keysRight.pop(39);
+
+    this.camera.keysLeft.push(68);
+    this.camera.keysRight.push(65);
 
     this.freeCamera = new BABYLON.FreeCamera(
       "FPPCam",
@@ -201,7 +213,6 @@ class Viewer extends Component<Props, {}> {
     if (this.device.device.type === "desktop") {
       model = Stadium;
     } else {
-      console.log("smartphone");
       model = stadiumMob;
     }
 
@@ -319,9 +330,17 @@ class Viewer extends Component<Props, {}> {
       this.zoneCallJoined = false;
     }
 
+    let loungeModel = null;
+    if (this.device.device.type === "desktop") {
+      loungeModel = Lounge;
+    } else {
+      console.log("smartphone");
+      loungeModel = loungeMob;
+    }
+
     BABYLON.SceneLoader.ImportMesh(
       "",
-      Lounge,
+      loungeModel,
       "",
       this.scene,
       (loadedMeshes) => {
@@ -399,7 +418,19 @@ class Viewer extends Component<Props, {}> {
   };
 
   setupFanZone = async (zoneName, setdisplayMessages) => {
-    this.props.setisLoading(true);
+    if (
+      store.getState().UserReducer.userData.Role == "Visitor" &&
+      zoneName == FanZoneName
+    ) {
+      window.enqueueSnackbar(
+        "Participate in Lucky Draw to win a chance to meet your stars",
+        {
+          variant: "info",
+          autoHideDuration: 2000,
+        }
+      );
+      return;
+    }
     if (currentLoadedModel) {
       let childMeshes = currentLoadedModel.getChildMeshes();
       let node = this.scene.getTransformNodeByName("btnHolder");
@@ -414,22 +445,12 @@ class Viewer extends Component<Props, {}> {
       currentLoadedModel.dispose();
       currentLoadedModel = null;
     }
-    if (
-      store.getState().UserReducer.userData.Role == "Visitor" &&
-      zoneName == FanZoneName
-    ) {
-      window.enqueueSnackbar(
-        "Participate in Lucky Draw to win a chance to meet your stars",
-        {
-          variant: "info",
-          autoHideDuration: 2000,
-        }
-      );
-      return;
-    }
+
     store.dispatch(UPDATE_ZONE(FanZoneName));
 
     if (zoneName == FanZoneName) {
+      this.props.setisLoading(true);
+
       LeaveChat();
       setdisplayMessages([]);
       await joinChat("FanZone");
@@ -454,9 +475,17 @@ class Viewer extends Component<Props, {}> {
       this.zoneCallJoined = true;
     }
 
+    let fanZoneModel = null;
+    if (this.device.device.type === "desktop") {
+      fanZoneModel = FanZone;
+    } else {
+      console.log("smartphone");
+      fanZoneModel = fanZoneMob;
+    }
+
     BABYLON.SceneLoader.ImportMesh(
       "",
-      FanZone,
+      fanZoneModel,
       "",
       this.scene,
       (loadedMeshes) => {

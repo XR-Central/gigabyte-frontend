@@ -33,7 +33,12 @@ function Tutorial({ onClose }) {
           <text>To move around</text>
         </div>
       </div>
-      <button className="BTN custom-btn" onClick={onClose}>
+      <button
+        className="BTN custom-btn"
+        onClick={() => {
+          onClose();
+        }}
+      >
         Proceed
       </button>
     </div>

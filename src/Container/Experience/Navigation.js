@@ -42,6 +42,7 @@ let targetLocation = null;
 export const stopNavigation = () => {
   targetLocation = null;
 };
+
 export const pointerEvents = (scene, camera) => {
   scene.registerBeforeRender(function () {
     if (targetLocation) {
@@ -101,7 +102,7 @@ function moveToTarget(objectToMove, pointToMoveTo) {
   var moveVector = pointToMoveTo.subtract(objectToMove.position);
   if (moveVector.length() > 0.1) {
     moveVector = moveVector.normalize();
-    moveVector = moveVector.scale(0.08);
+    moveVector = moveVector.scale(0.15);
 
     runningAnim.play(false);
     objectToMove.moveWithCollisions(moveVector);

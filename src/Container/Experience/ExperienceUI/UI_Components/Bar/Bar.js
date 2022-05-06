@@ -125,12 +125,12 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            // switchZone("Stadium", setdisplayMessages);
             setupStadium("Stadium", setdisplayMessages);
           }}
         >
           Enter Stadium
         </ListItem>
+
         {store.getState().UserReducer.leaderBoard?.UserData.totalScore ==
           999999999 && (
           <ListItemButton
