@@ -19,7 +19,6 @@ function ChatInput({ message, setmessage }) {
         )}
         <div className="chat_input_holder">
           <input
-            autoFocus={true}
             className="chat_input"
             value={message}
             onChange={(e) => {

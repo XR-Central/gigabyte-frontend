@@ -28,7 +28,6 @@ function ParticipantPanel() {
     (state) => state.VideoReducer.localAgoraData
   );
   const userReducer = useSelector((state) => state.UserReducer.userData);
-
   const role = userReducer.Role;
   const userName = userReducer.UUID + "_" + userReducer.FirstName;
 
@@ -43,88 +42,90 @@ function ParticipantPanel() {
               <Avatar>{e.split("_")[1][0]}</Avatar>
               <text>{e.split("_")[1]}</text>
             </div>
-            <div className="controls_container">
-              <IconButton
-                disabled={role != "Admin" || Zone != FanZoneName}
-                onClick={() => {
-                  if (e != userName) {
-                    sendActionMessage({
-                      type: "CAMERA_OFF_USER",
-                      id: e,
-                      videoMuted: false,
-                    });
-                  } else {
-                    toggleVideo();
-                  }
-                }}
-              >
-                {Zone == FanZoneName ? (
-                  e != userName ? (
-                    RemotevideoReducer[e]?.videoMuted != undefined ? (
-                      RemotevideoReducer[e]?.videoMuted ? (
-                        <VideocamOffOutlined style={{ color: "red" }} />
-                      ) : (
-                        <VideocamOutlined style={{ color: "grey" }} />
-                      )
-                    ) : (
-                      <VideocamOffOutlined style={{ color: "red" }} />
-                    )
-                  ) : localagoraData.videoMuted ? (
-                    <VideocamOffOutlined style={{ color: "red" }} />
-                  ) : (
-                    <VideocamOutlined style={{ color: "grey" }} />
-                  )
-                ) : (
-                  <VideocamOffOutlined style={{ color: "red" }} />
-                )}
-              </IconButton>
-              <IconButton
-                disabled={role != "Admin" || Zone != FanZoneName}
-                onClick={() => {
-                  if (e != userName) {
-                    sendActionMessage({
-                      type: "MUTE_USER",
-                      id: e,
-                      audioMuted: false,
-                    });
-                  } else {
-                    toggleAudio();
-                  }
-                }}
-              >
-                {Zone == FanZoneName ? (
-                  e != userName ? (
-                    RemotevideoReducer[e]?.audioMuted != undefined ? (
-                      RemotevideoReducer[e]?.audioMuted ? (
-                        <MicOffOutlined style={{ color: "red" }} />
-                      ) : (
-                        <MicOutlined style={{ color: "grey" }} />
-                      )
-                    ) : (
-                      <MicOffOutlined style={{ color: "red" }} />
-                    )
-                  ) : localagoraData.audioMuted ? (
-                    <MicOffOutlined style={{ color: "red" }} />
-                  ) : (
-                    <MicOutlined style={{ color: "grey" }} />
-                  )
-                ) : (
-                  <MicOffOutlined style={{ color: "red" }} />
-                )}
-              </IconButton>
-              {e != userName && Zone == FanZoneName && role == "Admin" && (
+            {Zone == "Fan Zone" && (
+              <div className="controls_container">
                 <IconButton
+                  disabled={role != "Admin" || Zone != FanZoneName}
                   onClick={() => {
-                    sendActionMessage({
-                      type: "KICK_USER",
-                      id: e,
-                    });
+                    if (e != userName) {
+                      sendActionMessage({
+                        type: "CAMERA_OFF_USER",
+                        id: e,
+                        videoMuted: false,
+                      });
+                    } else {
+                      toggleVideo();
+                    }
                   }}
                 >
-                  <LogoutIcon style={{ color: "grey" }} />
+                  {Zone == FanZoneName ? (
+                    e != userName ? (
+                      RemotevideoReducer[e]?.videoMuted != undefined ? (
+                        RemotevideoReducer[e]?.videoMuted ? (
+                          <VideocamOffOutlined style={{ color: "red" }} />
+                        ) : (
+                          <VideocamOutlined style={{ color: "grey" }} />
+                        )
+                      ) : (
+                        <VideocamOffOutlined style={{ color: "red" }} />
+                      )
+                    ) : localagoraData.videoMuted ? (
+                      <VideocamOffOutlined style={{ color: "red" }} />
+                    ) : (
+                      <VideocamOutlined style={{ color: "grey" }} />
+                    )
+                  ) : (
+                    <VideocamOffOutlined style={{ color: "red" }} />
+                  )}
                 </IconButton>
-              )}
-            </div>
+                <IconButton
+                  disabled={role != "Admin" || Zone != FanZoneName}
+                  onClick={() => {
+                    if (e != userName) {
+                      sendActionMessage({
+                        type: "MUTE_USER",
+                        id: e,
+                        audioMuted: false,
+                      });
+                    } else {
+                      toggleAudio();
+                    }
+                  }}
+                >
+                  {Zone == FanZoneName ? (
+                    e != userName ? (
+                      RemotevideoReducer[e]?.audioMuted != undefined ? (
+                        RemotevideoReducer[e]?.audioMuted ? (
+                          <MicOffOutlined style={{ color: "red" }} />
+                        ) : (
+                          <MicOutlined style={{ color: "grey" }} />
+                        )
+                      ) : (
+                        <MicOffOutlined style={{ color: "red" }} />
+                      )
+                    ) : localagoraData.audioMuted ? (
+                      <MicOffOutlined style={{ color: "red" }} />
+                    ) : (
+                      <MicOutlined style={{ color: "grey" }} />
+                    )
+                  ) : (
+                    <MicOffOutlined style={{ color: "red" }} />
+                  )}
+                </IconButton>
+                {e != userName && Zone == FanZoneName && role == "Admin" && (
+                  <IconButton
+                    onClick={() => {
+                      sendActionMessage({
+                        type: "KICK_USER",
+                        id: e,
+                      });
+                    }}
+                  >
+                    <LogoutIcon style={{ color: "grey" }} />
+                  </IconButton>
+                )}
+              </div>
+            )}
           </div>
         </>
       ))}
