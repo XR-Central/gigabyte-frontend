@@ -210,10 +210,13 @@ class Viewer extends Component<Props, {}> {
     }
 
     let model = null;
+    let number = 0;
     if (this.device.device.type === "desktop") {
       model = Stadium;
+      number = 16908644;
     } else {
       model = stadiumMob;
+      number = 8466432;
     }
 
     BABYLON.SceneLoader.ImportMesh(
@@ -259,6 +262,7 @@ class Viewer extends Component<Props, {}> {
       },
       (e) => {
         console.log(e);
+        this.props.setLoadingPercent(Math.floor((e.loaded / number) * 100));
       },
       (error) => {
         console.log(error);

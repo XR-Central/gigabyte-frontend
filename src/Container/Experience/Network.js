@@ -22,6 +22,9 @@ export const socket = io(EndPoint, {
 export let AllUsers = [];
 let currentScene = null;
 
+let runningAnim;
+let runningBackwardsAnim;
+
 export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
   let gender = null;
   if (avatarConfig.Gender === 0) {
@@ -42,6 +45,14 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 
       remotePlayer.metadata = { videoAdded: false };
 
+      runningAnim = remotePlayer.animations.find(
+        (anim) => anim.name === "Running"
+      );
+
+      runningBackwardsAnim = remotePlayer.animations.find(
+        (anim) => anim.name === "Running Backwards"
+      );
+
       //nameplate
       addNamePlate(name, remotePlayer, scene, false);
 
@@ -50,7 +61,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 
       //anim
       remotePlayer.onAfterWorldMatrixUpdateObservable.add(() => {
-        remotePlayer.animations[7].play(false);
+        runningAnim.play(false);
       });
 
       addAgoraVideo(
@@ -166,12 +177,14 @@ export const joinRoom = (scene, avatarConfig, room) => {
 
   socket.on("newuserjoined", ({ userId, name, avatarConfig }) => {
     AllUsers.push({ userId: userId, name: name, avatarConfig: avatarConfig });
+    console.log(AllUsers);
+    store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
+
     window.enqueueSnackbar(`${name} Joined !`, {
       variant: "info",
       autoHideDuration: 2000,
     });
 
-    store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
     spawnRemotePlayer(userId, name, scene, avatarConfig).then(
       (remotePlayer) => {
         // remotePlayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
