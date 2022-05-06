@@ -2,13 +2,9 @@ import * as BABYLON from "babylonjs";
 import reticleImg from "../assets/Reticle.png";
 import { importedanimationGroups, localPlayer } from "./Player";
 
-export const enableNavigation = (assetContainer) => {
-  for (
-    let index = 0;
-    index < assetContainer.meshes[0]._children.length;
-    index++
-  ) {
-    const element = assetContainer.meshes[0]._children[index];
+export const enableNavigation = (rootMesh) => {
+  for (let index = 0; index < rootMesh._children.length; index++) {
+    const element = rootMesh._children[index];
     if (element.name === "navmesh") {
       element.checkCollisions = true;
       element.metadata.tag = "navigationFloor";
