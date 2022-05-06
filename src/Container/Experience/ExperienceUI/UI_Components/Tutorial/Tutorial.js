@@ -27,9 +27,9 @@ function Tutorial({ onClose }) {
           <text>To go to location</text>
         </div>
 
-        <div className="block_container">
+        <div className="block_container" id="mobiledisable">
           <img style={{ width: "80%" }} src={keys} />
-          <h3>Arrow keys</h3>
+          <h3>WASD keys</h3>
           <text>To move around</text>
         </div>
       </div>
