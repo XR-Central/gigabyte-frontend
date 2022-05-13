@@ -11,6 +11,7 @@ import {
 import { session_Ended } from "../../API/API";
 import { landingUrl } from "../../constants/constants";
 import { UPDATE_USER_COUNT } from "../../redux/actions/userDataAction";
+import { MiscellaneousServices } from "@mui/icons-material";
 
 const EndPoint = "https://gigabyte.metaqube.ai";
 
@@ -32,7 +33,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
   } else {
     gender = "female.glb";
   }
-  BABYLON.SceneLoader.ImportMeshAsync("", "/", gender, scene, null).then(
+  await BABYLON.SceneLoader.ImportMeshAsync("", "/", gender, scene, null).then(
     (loadedMesh) => {
       const remotePlayer = loadedMesh.meshes[0];
       remotePlayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
@@ -75,13 +76,16 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 };
 
 export const joinRoom = (scene, avatarConfig, room) => {
+  if (!socket.connected) {
+    socket.connect();
+  }
   currentScene = scene;
   const user_ID = store.getState().UserReducer.userData.UUID;
   const user_Name = store.getState().UserReducer.userData.FirstName;
   const room_ID = room;
   currentScene = scene;
 
-  socket.on("pingCurrentPos", () => {
+  socket.on("sendCurrentPos", () => {
     const user = scene.getMeshByName(user_ID);
     if (user) {
       const newPosition = {
@@ -158,7 +162,6 @@ export const joinRoom = (scene, avatarConfig, room) => {
   });
 
   socket.on("emoteUsed", ({ userId, animName }) => {
-    console.log("remote user playing anim", animName);
     const mesh = scene.getMeshByName(userId);
     if (mesh) {
       for (let index = 0; index < mesh.animations.length; index++) {
@@ -177,7 +180,6 @@ export const joinRoom = (scene, avatarConfig, room) => {
 
   socket.on("newuserjoined", ({ userId, name, avatarConfig }) => {
     AllUsers.push({ userId: userId, name: name, avatarConfig: avatarConfig });
-    console.log(AllUsers);
     store.dispatch(UPDATE_USER_COUNT(AllUsers.length));
 
     window.enqueueSnackbar(`${name} Joined !`, {
@@ -187,6 +189,7 @@ export const joinRoom = (scene, avatarConfig, room) => {
 
     spawnRemotePlayer(userId, name, scene, avatarConfig).then(
       (remotePlayer) => {
+        socket.emit("pingCurrentPos", { room_ID: room_ID });
         // remotePlayer.position = new BABYLON.Vector3(-0.1, 1.4, 19.4);
       }
     );
@@ -254,13 +257,27 @@ export const onAnimPlayed = (animName) => {
   });
 };
 
-export const localUserLeave = async (userID, roomID) => {
-  await session_Ended(userID, roomID).then(() => {
-    socket.emit("leaveroom");
-  });
+export const localUserLeave = async (userID, roomID, scene) => {
+  socket.removeAllListeners();
+  socket.disconnect();
+  socket.emit("leaveroom");
+  session_Ended(userID, roomID);
+
+  //delete all players
+  if (AllUsers !== undefined) {
+    await Promise.all([
+      AllUsers.forEach((user, i) => {
+        if (user.userId != store.getState().UserReducer.userData.UUID) {
+          scene.getMeshByName(user.userId)?.dispose();
+        }
+        AllUsers.splice(i, 1);
+      }),
+    ]);
+  }
+  resetAllUsers();
 };
 
-export const resetAllUsers = () => {
+const resetAllUsers = () => {
   AllUsers = [];
 };
 

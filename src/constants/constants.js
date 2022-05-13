@@ -8,7 +8,7 @@ export const CODE_NOT_REGISTERED = "WARNING_101";
 
 export const FanZoneName = "Fan Zone";
 
-export const landingUrl = "https://gigabyte-metaverse.web.app/";
+export const landingUrl = "https://gigabyte-fanexperience.metaqube.ai/";
 export const redirecttoLandingPage = (auth) => {
   if (!auth) {
     window.location.href = "/";

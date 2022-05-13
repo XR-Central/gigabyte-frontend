@@ -6,8 +6,8 @@ import Stadium from "../../assets/Gigabyte Stadium System Optimized.glb";
 import stadiumMob from "../../assets/Stadium Mobile Optimized.glb";
 import Lounge from "../../assets/Gigabyte Experience Lounge_01.glb";
 import loungeMob from "../../assets/Gigabyte  Mobile Experience Lounge.glb";
-import FanZone from "../../assets/meetngreet1.glb";
-import fanZoneMob from "../../assets/MeetnGreet_Mobile.glb";
+import FanZone from "../../assets/MeetnGreet_Laptop1.glb";
+import fanZoneMob from "../../assets/MeetnGreet_Mobile1.glb";
 
 import BabylonScene from "./Scene";
 import type { SceneEventArgs } from "./Scene";
@@ -41,14 +41,7 @@ import {
   leaveCall,
 } from "../../Agora/AgoraVideoService/agoraVideoService";
 import { FanZoneName } from "../../constants/constants";
-import {
-  AllUsers,
-  joinRoom,
-  localUserLeave,
-  onAnimPlayed,
-  resetAllUsers,
-  socket,
-} from "./Network";
+import { joinRoom, localUserLeave, onAnimPlayed } from "./Network";
 
 import DeviceDetector from "device-detector-js";
 
@@ -193,7 +186,7 @@ class Viewer extends Component<Props, {}> {
     skybox.material.reflectionTexture.rotationY = 3;
   };
 
-  setupStadium = async (zoneName, setdisplayMessages) => {
+  setupStadium = async (setdisplayMessages) => {
     this.props.setisLoading(true);
     if (currentLoadedModel) {
       let childMeshes = currentLoadedModel.getChildMeshes();
@@ -225,7 +218,7 @@ class Viewer extends Component<Props, {}> {
       "",
       this.scene,
       (loadedMeshes) => {
-        store.dispatch(UPDATE_ZONE(zoneName));
+        store.dispatch(UPDATE_ZONE("Stadium"));
 
         let rootMesh = loadedMeshes[0];
         currentLoadedModel = rootMesh;
@@ -277,24 +270,15 @@ class Viewer extends Component<Props, {}> {
       await joinChat(roomid);
       await localUserLeave(
         store.getState().UserReducer.userData.UUID,
-        store.getState().UserReducer.userData.Room_Id
+        "FanZone",
+        this.scene
       );
-      if (AllUsers !== undefined) {
-        AllUsers.forEach((user, i) => {
-          if (user.userId != store.getState().UserReducer.userData.UUID) {
-            this.scene.getMeshByName(user.userId)?.dispose();
-          }
-          AllUsers.splice(i, 1);
-        });
-      }
-
-      resetAllUsers();
       joinRoom(this.scene, store.getState().AvatarReducer, roomid);
       this.zoneCallJoined = false;
     }
   };
 
-  setupLounge = async (zoneName, setdisplayMessages) => {
+  setupLounge = async (setdisplayMessages) => {
     this.props.setisLoading(true);
     if (currentLoadedModel) {
       let childMeshes = currentLoadedModel.getChildMeshes();
@@ -310,28 +294,17 @@ class Viewer extends Component<Props, {}> {
       currentLoadedModel.dispose();
       currentLoadedModel = null;
     }
+    const roomid = store.getState().UserReducer.userData.Room_Id;
     if (this.zoneCallJoined) {
-      const roomid = store.getState().UserReducer.userData.Room_Id;
       await leaveCall();
       await LeaveChat();
       setdisplayMessages([]);
       await joinChat(roomid);
       await localUserLeave(
         store.getState().UserReducer.userData.UUID,
-        store.getState().UserReducer.userData.Room_Id
+        "FanZone",
+        this.scene
       );
-      if (AllUsers !== undefined) {
-        AllUsers.forEach((user, i) => {
-          if (user.userId != store.getState().UserReducer.userData.UUID) {
-            this.scene.getMeshByName(user.userId)?.dispose();
-          }
-          AllUsers.splice(i, 1);
-        });
-      }
-
-      resetAllUsers();
-      joinRoom(this.scene, store.getState().AvatarReducer, roomid);
-      this.zoneCallJoined = false;
     }
 
     let loungeModel = null;
@@ -348,13 +321,15 @@ class Viewer extends Component<Props, {}> {
       "",
       this.scene,
       (loadedMeshes) => {
-        store.dispatch(UPDATE_ZONE(zoneName));
+        store.dispatch(UPDATE_ZONE("Experience Lounge"));
         let rootMesh = loadedMeshes[0];
         currentLoadedModel = rootMesh;
 
         rootMesh.position = new BABYLON.Vector3(200, 0, 200);
 
         enableNavigation(rootMesh);
+        joinRoom(this.scene, store.getState().AvatarReducer, roomid);
+        this.zoneCallJoined = false;
 
         localPlayer.parent.position = new BABYLON.Vector3(200, 1.2, 220);
         localPlayer.parent.rotation = new BABYLON.Vector3(0, 0, 0);
@@ -421,11 +396,8 @@ class Viewer extends Component<Props, {}> {
     );
   };
 
-  setupFanZone = async (zoneName, setdisplayMessages) => {
-    if (
-      store.getState().UserReducer.userData.Role == "Visitor" &&
-      zoneName == FanZoneName
-    ) {
+  setupFanZone = async (setdisplayMessages) => {
+    if (store.getState().UserReducer.userData.Role == "Visitor") {
       window.enqueueSnackbar(
         "Participate in Lucky Draw to win a chance to meet your stars",
         {
@@ -450,34 +422,20 @@ class Viewer extends Component<Props, {}> {
       currentLoadedModel = null;
     }
 
-    store.dispatch(UPDATE_ZONE(FanZoneName));
+    store.dispatch(UPDATE_ZONE("Fan Zone"));
 
-    if (zoneName == FanZoneName) {
-      this.props.setisLoading(true);
+    this.props.setisLoading(true);
 
-      LeaveChat();
-      setdisplayMessages([]);
-      await joinChat("FanZone");
-      await joinCall("FanZone");
-      await localUserLeave(
-        store.getState().UserReducer.userData.UUID,
-        store.getState().UserReducer.userData.Room_Id
-      );
-      if (AllUsers !== undefined) {
-        AllUsers.forEach((user, i) => {
-          if (user.userId != store.getState().UserReducer.userData.UUID) {
-            this.scene.getMeshByName(user.userId)?.dispose();
-          }
-          AllUsers.splice(i, 1);
-        });
-      }
+    await localUserLeave(
+      store.getState().UserReducer.userData.UUID,
+      store.getState().UserReducer.userData.Room_Id,
+      this.scene
+    );
 
-      resetAllUsers();
-
-      joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
-
-      this.zoneCallJoined = true;
-    }
+    LeaveChat();
+    setdisplayMessages([]);
+    await joinChat("FanZone");
+    await joinCall("FanZone");
 
     let fanZoneModel = null;
     if (this.device.device.type === "desktop") {
@@ -497,7 +455,18 @@ class Viewer extends Component<Props, {}> {
         currentLoadedModel = rootMesh;
 
         enableNavigation(rootMesh);
-        localPlayer.parent.position = new BABYLON.Vector3(0, 1.3, 3);
+        joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
+        this.zoneCallJoined = true;
+
+        const generateRandomPosition = (min, max) => {
+          return Math.random() * (max - min) + min;
+        };
+
+        localPlayer.parent.position = new BABYLON.Vector3(
+          generateRandomPosition(-3, 3),
+          1.3,
+          3 + +generateRandomPosition(-3, 3)
+        );
         localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
         this.camera.alpha = 1.63;
         this.camera.beta = 1.281;

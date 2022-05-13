@@ -108,7 +108,7 @@ function Bar({
           button
           onClick={(e) => {
             // switchZone("Fan Zone", setdisplayMessages);
-            setupFanZone("Fan Zone", setdisplayMessages);
+            setupFanZone(setdisplayMessages);
           }}
         >
           {"Meet & Greet LSG Players"}
@@ -117,7 +117,7 @@ function Bar({
           button
           onClick={(e) => {
             // switchZone("Experience Lounge", setdisplayMessages);
-            setupLounge("Experience Lounge", setdisplayMessages);
+            setupLounge(setdisplayMessages);
           }}
         >
           Enter Experience Lounge
@@ -125,7 +125,7 @@ function Bar({
         <ListItem
           button
           onClick={(e) => {
-            setupStadium("Stadium", setdisplayMessages);
+            setupStadium(setdisplayMessages);
           }}
         >
           Enter Stadium
