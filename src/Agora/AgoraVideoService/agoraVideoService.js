@@ -32,7 +32,8 @@ let { APP_ID, TOKEN, CHANNEL, uid, container } = options;
 export const joinCall = async (channel) => {
   container = document.getElementById("container");
   const userData = store.getState().UserReducer.userData;
-  uid = userData.UUID + "_" + userData.FirstName;
+  const fn = userData.FirstName.replaceAll(" ", "");
+  uid = userData.UUID + "_" + fn;
   CHANNEL = channel;
   // uid = (Math.random(0, 1) * 1000).toString();
   // CHANNEL = "Hell";
