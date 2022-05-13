@@ -62,7 +62,7 @@ export const spawnRemotePlayer = async (userId, name, scene, avatarConfig) => {
 
       //anim
       remotePlayer.onAfterWorldMatrixUpdateObservable.add(() => {
-        runningAnim.play(false);
+        // runningAnim.play(false);
       });
 
       addAgoraVideo(
@@ -215,7 +215,7 @@ export const joinRoom = (scene, avatarConfig, room) => {
         rot,
         mesh.rotation.z
       );
-      // mesh.animations[5].play(false);
+      mesh.animations[6].play(false);
     }
   });
 
