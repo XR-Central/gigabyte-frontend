@@ -68,11 +68,11 @@ export const spawnLocalPlayer = async (userid, camera, scene) => {
 
       camera.lockedTarget = colliderMesh;
       freeCam.parent = colliderMesh;
-      camera.radius = 7.135;
+      camera.radius = 9;
       camera.beta = 1.164;
       camera.alpha = 1.54;
-      camera.upperRadiusLimit = 7.135;
-      camera.lowerRadiusLimit = 7.135;
+      camera.upperRadiusLimit = 9;
+      camera.lowerRadiusLimit = 9;
     }
   );
 };
