@@ -305,6 +305,7 @@ class Viewer extends Component<Props, {}> {
         "FanZone",
         this.scene
       );
+      joinRoom(this.scene, store.getState().AvatarReducer, roomid);
     }
 
     let loungeModel = null;
@@ -328,7 +329,7 @@ class Viewer extends Component<Props, {}> {
         rootMesh.position = new BABYLON.Vector3(200, 0, 200);
 
         enableNavigation(rootMesh);
-        joinRoom(this.scene, store.getState().AvatarReducer, roomid);
+
         this.zoneCallJoined = false;
 
         localPlayer.parent.position = new BABYLON.Vector3(200, 1.2, 220);
