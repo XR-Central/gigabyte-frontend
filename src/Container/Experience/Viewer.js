@@ -408,76 +408,7 @@ class Viewer extends Component<Props, {}> {
       );
       return;
     }
-    if (currentLoadedModel) {
-      let childMeshes = currentLoadedModel.getChildMeshes();
-      let node = this.scene.getTransformNodeByName("btnHolder");
-      if (node) {
-        node.dispose();
-      }
-      childMeshes.forEach((mesh) => {
-        mesh?.material?.emissiveTexture?.dispose();
-
-        mesh?.material?.dispose();
-      });
-      currentLoadedModel.dispose();
-      currentLoadedModel = null;
-    }
-
-    store.dispatch(UPDATE_ZONE("Fan Zone"));
-
-    this.props.setisLoading(true);
-
-    await localUserLeave(
-      store.getState().UserReducer.userData.UUID,
-      store.getState().UserReducer.userData.Room_Id,
-      this.scene
-    );
-
-    LeaveChat();
-    setdisplayMessages([]);
-    await joinChat("FanZone");
-    await joinCall("FanZone");
-
-    let fanZoneModel = null;
-    if (this.device.device.type === "desktop") {
-      fanZoneModel = FanZone;
-    } else {
-      console.log("smartphone");
-      fanZoneModel = fanZoneMob;
-    }
-
-    BABYLON.SceneLoader.ImportMesh(
-      "",
-      fanZoneModel,
-      "",
-      this.scene,
-      (loadedMeshes) => {
-        let rootMesh = loadedMeshes[0];
-        currentLoadedModel = rootMesh;
-
-        enableNavigation(rootMesh);
-        joinRoom(this.scene, store.getState().AvatarReducer, "FanZone");
-        this.zoneCallJoined = true;
-
-        const generateRandomPosition = (min, max) => {
-          return Math.random() * (max - min) + min;
-        };
-
-        localPlayer.parent.position = new BABYLON.Vector3(
-          generateRandomPosition(-3, 3),
-          1.3,
-          3 + +generateRandomPosition(-3, 3)
-        );
-        localPlayer.parent.rotation = new BABYLON.Vector3.Zero();
-        this.camera.alpha = 1.63;
-        this.camera.beta = 1.281;
-        localPlayerMaxHeight = 1.3;
-
-        setVideo("Screen_A", fanZoneVideo, this.scene);
-
-        this.props.setisLoading(false);
-      }
-    );
+    window.open("https://gigabyte-meetngreet.web.app");
   };
 
   startAnimation = (animName) => {
