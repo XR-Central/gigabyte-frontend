@@ -13,7 +13,7 @@ export const getchatToken = async (uid) => {
   };
 
   const result = await fetch(
-    "https://d5q2x0p901.execute-api.ap-south-1.amazonaws.com/default/GIGABYTE_AgoraRTMToken",
+    "https://us-central1-xrcentraltech-demo.cloudfunctions.net/AgoraRTMTokenGigaByte",
     requestOptions
   ).catch((error) => console.log("error", error));
   const jsonResult = await result.json();
@@ -36,7 +36,7 @@ export const getVideoToken = async (uid, channelName) => {
   };
 
   const result = await fetch(
-    "https://ld8kxn4ct2.execute-api.ap-south-1.amazonaws.com/default/GIGABYTE_AgoraRTCToken",
+    "https://us-central1-xrcentraltech-demo.cloudfunctions.net/AgoraRTCTokenGigaByte",
     requestOptions
   ).catch((error) => console.log("error", error));
   const jsonResult = await result.json();
